@@ -74,6 +74,12 @@ export const DEMOS = {
     { file: "agro-1.jpg", line: "Pesagem mesmo sem internet" },
     { file: "agro-2.jpg", line: "E o ganho de cada animal na lista" },
   ] },
+  portal: { name: "Pode Deixar", steps: [
+    { file: "portal-0.jpg", line: "O cliente vê a conta e paga pelo celular" },
+    { file: "portal-1.jpg", line: "Pagou, a baixa aparece na hora" },
+    { file: "portal-2.jpg", line: "A empresa responde em um lugar só" },
+    { file: "portal-3.jpg", line: "O mesmo portal, com a cara do seu ramo" },
+  ] },
   clinica: { name: "Já Te Chamo", steps: [
     { file: "clinica-0.jpg", line: "O paciente acompanha a fila no celular" },
     { file: "clinica-1.jpg", line: "A recepção chama e prioriza" },

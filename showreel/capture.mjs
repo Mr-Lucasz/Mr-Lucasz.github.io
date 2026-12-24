@@ -91,6 +91,12 @@ const SHOTS = {
     { fixed: true, run: all(press("#net", 4000), press("[data-k=\"4\"]", 100), press("[data-k=\"5\"]", 100), press("[data-k=\"0\"]")) },
     { fixed: true, run: all(press("#form .go", 4000), scrollTop(".main")) },
   ],
+  portal: [
+    { fixed: true, run: demo("portal") },
+    { fixed: true, run: all(press("#pay"), press("#pix [value=paid]", 4000)) },
+    { fixed: true, run: press("[data-view=empresa]") },
+    { fixed: true, run: all(press("[data-view=cliente]"), press("[data-kind=coleta]", 1500)) },
+  ],
   clinica: [
     { fixed: true, run: demo("clinica") },
     { fixed: true, run: press("[data-view=recepcao]") },

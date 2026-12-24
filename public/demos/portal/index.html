@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Portal do cliente para provedores, coleta de resíduos, academias, advocacia, cartões e contabilidade: boleto, documentos e pedidos sem ligar. Demonstração da Prumo7, com dados fictícios.">
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Pode Deixar | Demonstração Prumo7</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root { --ink: #231a2e; --tone: #ff9ec0; --soft: #f4f1f5; --line: #dcd5df; --ok: #176344; --nav: #fff; --nav-ink: #5b5166; --nav-on: #231a2e; --nav-on-ink: #fff; }
+body { background: #fff; color: var(--ink); font: 400 17px/1.45 Gabarito, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; } header strong { font-size: 27px; font-weight: 900; letter-spacing: -.035em; }
+.kinds { background: var(--ink); color: #fff; } .kinds .wrap { display: flex; align-items: center; gap: 16px; } .kinds .tags { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; scrollbar-width: none; } .kinds button { flex: none; min-height: 44px; padding: 0 15px; border-radius: 22px; font-weight: 600; } .kinds button:hover { background: #41364e; } .kinds [aria-pressed=true], .kinds [aria-pressed=true]:hover { background: var(--tone); color: var(--ink); }
+.btn { min-height: 54px; padding: 0 24px; border-radius: 27px; background: var(--ink); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.15; } .btn:hover { background: #44375a; } .btn.alt { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); } .btn.alt:hover { background: var(--soft); } .btn:disabled { background: var(--line); color: #5b5166; cursor: default; }
+.hero { background: var(--tone); transition: background .4s; } .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 24px 64px; align-items: start; } .hi { padding-block: 64px; } .hi h1 { max-width: 11em; font-size: clamp(46px, 6.3vw, 86px); line-height: .95; margin-bottom: 18px; } .hi p { max-width: 30em; margin-bottom: 26px; font-size: 21px; }
+.bill { position: relative; align-self: end; margin: 52px 0 -56px; padding: 28px 28px 44px; background: #fff; transform: rotate(2deg); filter: drop-shadow(0 14px 0 rgba(35, 26, 46, .16)); mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 24px 12px repeat-x; }
+.bill h2 { font-size: 24px; padding-bottom: 14px; border-bottom: 2px dashed var(--line); } .bill dl { display: grid; grid-template-columns: 1fr auto; gap: 7px 14px; padding: 16px 0; } .bill dd { font-weight: 600; text-align: right; } .bill .total { display: block; font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -.04em; } .bars { height: 54px; margin-top: 20px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, #fff 0 5px, var(--ink) 0 6px, #fff 0 10px, var(--ink) 0 14px, #fff 0 17px); }
+.paid { position: absolute; right: 26px; bottom: 58px; padding: 6px 18px 8px; border: 5px solid var(--ok); border-radius: 12px; background: #fff; color: var(--ok); font-size: 42px; font-weight: 900; line-height: 1; transform: rotate(-11deg); animation: stamp .3s ease-in; } @keyframes stamp { from { opacity: 0; transform: rotate(-11deg) scale(1.8); } }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 36px; padding-block: 96px 48px; } .facts dt { color: #5b5166; } .facts dd { font-size: clamp(25px, 2.8vw, 36px); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 64px; padding-bottom: 80px; } .two h2 { font-size: 38px; margin-bottom: 14px; }
+.docs button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center; width: 100%; min-height: 76px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; } .docs button:hover b { text-decoration: underline; text-underline-offset: 4px; } .docs svg { width: 40px; height: 48px; } .docs b { display: block; font-size: 20px; line-height: 1.15; } .docs span:last-child { font-weight: 600; }
+.ask { padding: 28px; border-radius: 22px; background: var(--soft); } .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; } .topics button { min-height: 46px; padding: 6px 16px; border-radius: 23px; background: #fff; font-weight: 600; } .topics [aria-pressed=true] { background: var(--tone); } .ask label { display: block; margin-bottom: 6px; font-weight: 600; } textarea { display: block; width: 100%; min-height: 92px; margin-bottom: 14px; padding: 13px 15px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: inherit; font: inherit; resize: vertical; } .ask .btn { width: 100%; }
+.mine { padding-bottom: 90px; } .mine h2 { font-size: 38px; margin-bottom: 14px; } .talk { max-width: 780px; padding: 20px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .talk h3 { font-size: 23px; margin-bottom: 4px; } .talk .back { width: fit-content; max-width: 100%; margin-top: 12px; padding: 13px 18px; border-radius: 4px 20px 20px; background: var(--tone); font-weight: 500; } .talk .wait { margin-top: 6px; font-weight: 600; }
+.top { background: var(--tone); transition: background .4s; } .top .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 56px; align-items: end; padding-block: 40px; } .top h1 { font-size: clamp(42px, 5vw, 64px); } .top dl { display: flex; gap: 48px; } .top dl div { display: flex; flex-direction: column-reverse; } .top dd { font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+.desk { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 36px 48px; align-items: start; padding-block: 36px 64px; } .queue { display: grid; gap: 8px; } .queue button { display: block; width: 100%; padding: 16px 18px; border-radius: 16px; background: var(--soft); text-align: left; } .queue button:hover { background: #ebe5ee; } .queue [aria-pressed=true], .queue [aria-pressed=true]:hover { background: var(--ink); color: #fff; } .queue b { display: block; font-size: 20px; line-height: 1.2; }
+.open { padding: 28px 32px 32px; border-radius: 22px; box-shadow: inset 0 0 0 2px var(--line); overflow-wrap: anywhere; } .open h2 { font-size: 34px; margin-bottom: 6px; } .open blockquote { margin: 20px 0; padding: 16px 20px; border-radius: 4px 20px 20px; background: var(--soft); font-size: 19px; } .open label { display: block; margin-bottom: 6px; font-weight: 600; } .open .sent { width: fit-content; max-width: 100%; margin-left: auto; padding: 16px 20px; border-radius: 20px 4px 20px 20px; background: var(--tone); font-size: 19px; }
+.owe { padding-bottom: 90px; } .owe h2 { font-size: 38px; margin-bottom: 8px; } .owe li { display: grid; grid-template-columns: minmax(0, 1fr) 190px 130px 170px; gap: 4px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .owe b { font-size: 20px; } .owe .val { font-weight: 700; text-align: right; } .owe .btn { min-height: 48px; padding: 0 16px; font-size: 17px; }
+dialog { width: min(440px, calc(100vw - 32px)); border-radius: 24px; background: #fff; } dialog form { padding: 28px; } dialog h2 { font-size: 32px; margin-bottom: 8px; } dialog p { margin-bottom: 18px; } dialog .total { display: block; margin-bottom: 18px; font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: -.04em; } dialog .btn { width: 100%; margin-top: 10px; } .paper { margin-bottom: 8px; padding: 24px 22px; background: var(--soft); } .paper dt { color: #5b5166; } .paper dd { margin-bottom: 10px; font-size: 19px; font-weight: 600; } .paper dd:last-child { margin: 0; }
+@media (max-width: 1000px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) 330px; gap: 24px 32px; } .two, .desk { grid-template-columns: minmax(0, 1fr); } .owe li { grid-template-columns: minmax(0, 1fr) auto 150px; } .owe li span:nth-child(2) { grid-row: 2; } .owe .btn { grid-area: 1 / 3 / 3 / 4; } }
+@media (max-width: 760px) {
+  header .wrap { min-height: 60px; } .kinds .wrap { padding-right: 0; } .kinds .wrap > span { display: none; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; } .hi { padding-block: 30px 8px; } .hi h1 { font-size: clamp(42px, 13vw, 58px); margin-bottom: 12px; } .hi p { margin-bottom: 18px; font-size: 18px; } .hi .btn { width: 100%; } .bill { margin: 18px 6px -34px; padding: 22px 22px 36px; transform: rotate(1.2deg); } .bill .bars { height: 40px; } .paid { bottom: 24px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 62px 40px; } .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); } .facts dd { font-size: 21px; text-align: right; }
+  .two { gap: 40px; padding-bottom: 48px; } .two h2, .mine h2, .owe h2 { font-size: 33px; } .ask { margin-inline: -16px; padding: 28px 16px; border-radius: 0; } .mine, .owe { padding-bottom: 48px; }
+  .top .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 28px; } .top dl { gap: 28px; } .top dd { font-size: 40px; } .desk { gap: 20px; padding-block: 20px 40px; } .open { padding: 22px 18px; } .open .btn { width: 100%; }
+  .owe li { grid-template-columns: minmax(0, 1fr) auto; } .owe .btn { grid-area: 3 / 1 / 4 / 3; margin-top: 8px; } .owe .val { grid-area: 1 / 2 / 3 / 3; }
+}
+</style>
+</head>
+<body class="has-views" data-demo="Pode Deixar, portal do cliente">
+<header><div class="wrap"><strong>Pode Deixar</strong><nav class="views" aria-label="Visões"><button data-view="cliente" data-icon="phone">Cliente</button><button data-view="empresa" data-icon="board">Empresa</button></nav></div></header>
+<div class="kinds"><div class="wrap"><span>Ver como</span><div class="tags" id="kinds" role="group" aria-label="Ramo da empresa"></div></div></div>
+<main>
+<section id="cliente">
+<div class="hero"><div class="wrap"><div class="hi"><h1 id="hello" aria-live="polite"></h1><p id="about"></p><button class="btn" id="pay">Pagar com Pix</button></div>
+<div class="bill"><h2 id="billname"></h2><dl id="lines"></dl><b class="total" id="total"></b><div class="bars" aria-hidden="true"></div><span class="paid" id="stamp" hidden>Pago</span></div></div></div>
+<dl class="wrap facts" id="facts"></dl>
+<div class="wrap two"><div><h2>Documentos</h2><div class="docs" id="docs"></div></div>
+<form class="ask" id="ask"><h2>Precisa de algo?</h2><div class="topics" id="topics" role="group" aria-label="Assunto"></div><label for="text">Conte em poucas palavras</label><textarea id="text" maxlength="300"></textarea><button class="btn">Enviar pedido</button></form></div>
+<div class="wrap mine"><h2>Seus pedidos</h2><div id="mine" aria-live="polite"></div></div>
+</section>
+<section id="empresa" hidden>
+<div class="top"><div class="wrap"><h1>Quem espera resposta</h1><dl><div><dt>pedidos abertos</dt><dd id="waiting"></dd></div><div><dt>a receber</dt><dd id="due"></dd></div></dl></div></div>
+<div class="wrap desk"><div class="queue" id="queue"></div><div class="open" id="open" aria-live="polite"></div></div>
+<div class="wrap owe"><h2>Pagamentos</h2><ul id="owe"></ul></div>
+</section>
+</main>
+<dialog id="pix" aria-labelledby="pixname"><form method="dialog"><h2 id="pixname">Pagar com Pix</h2><b class="total" id="pixtotal"></b><p>No sistema real, o código sai do seu banco e a baixa é automática. Aqui nada é cobrado.</p><button class="btn" value="paid">Simular pagamento</button><button class="btn alt" value="">Voltar</button></form></dialog>
+<dialog id="doc" aria-labelledby="docname"><form method="dialog"><h2 id="docname"></h2><dl class="paper" id="paper"></dl><p>Documento de demonstração, sem valor.</p><button class="btn">Fechar</button></form></dialog>
+<script type="module">
+import { $, $$, money, nextDays, shortDay, toast, views } from "../kit/kit.js";
+
+const soon = nextDays(8);
+const past = (days) => new Date(Date.now() - days * 864e5).toLocaleDateString("pt-BR");
+// Cada ramo troca cor, conta, situação, documentos e assuntos. O resto do portal é o mesmo.
+const KINDS = {
+  internet: { label: "Internet", tone: "#ff9ec0", who: "Davi Moreira", bill: "Fatura de internet", lines: [["500 mega", 99.9], ["Roteador extra", 15]],
+    about: "Fatura, contrato e visita do técnico, sem esperar no telefone.",
+    facts: [["Sinal agora", "Funcionando"], ["Plano", "500 mega"], ["Visita técnica", "Nenhuma"]],
+    docs: ["Contrato de internet", "Fatura anterior", "Declaração de quitação"], topics: ["Mudar de endereço", "Sinal fraco", "Trocar de plano"],
+    asks: [["Rosa Teles", "Sinal fraco", "No quarto dos fundos a internet cai toda noite."], ["Padaria Trigal", "Trocar de plano", "Queremos um plano maior para as duas máquinas de cartão."]] },
+  coleta: { label: "Coleta e resíduos", tone: "#b9dc55", who: "Lívia Prado", bill: "Coleta do mês", lines: [["4 coletas", 720], ["Destinação", 260]],
+    about: "Coletas, certificados e boletos da sua empresa em um lugar só.",
+    facts: [["Próxima coleta", shortDay(soon[2])], ["Coletado no mês", "1.240 kg"], ["Certificado", "Pronto"]],
+    docs: ["Certificado de destinação", "Comprovante de coleta", "Contrato de coleta"], topics: ["Coleta extra", "Segunda via", "Mudar o dia"],
+    asks: [["Oficina Beira-Rio", "Coleta extra", "Juntamos muito pneu esta semana. Dá para passar antes?"], ["Mercado Ipê", "Segunda via", "Preciso do certificado do mês passado para a fiscalização."]] },
+  academia: { label: "Academia", tone: "#ffa552", who: "Caio Bastos", bill: "Mensalidade", lines: [["Plano trimestral", 109.9], ["Aula de luta", 40]],
+    about: "Mensalidade, treino e aulas no celular, sem fila na recepção.",
+    facts: [["Treino de hoje", "Pernas"], ["Aulas reservadas", "2"], ["Avaliação física", shortDay(soon[4])]],
+    docs: ["Ficha de treino", "Contrato do plano", "Avaliação física"], topics: ["Trancar o plano", "Mudar o treino", "Reservar aula"],
+    asks: [["Nina Farias", "Trancar o plano", "Vou viajar em janeiro e queria trancar por 30 dias."], ["Jonas Pires", "Mudar o treino", "Machuquei o ombro. Consegue ajustar minha ficha?"]] },
+  advocacia: { label: "Advocacia", tone: "#e8c66a", who: "Helena Duarte", bill: "Honorários", lines: [["Parcela 4 de 10", 450]],
+    about: "O andamento do processo em português claro, com os documentos junto.",
+    facts: [["Seu processo", "Aguarda audiência"], ["Audiência", shortDay(soon[6])], ["Falta enviar", "1 documento"]],
+    docs: ["Resumo do processo", "Contrato de honorários", "Procuração"], topics: ["Dúvida no processo", "Enviar documento", "Marcar conversa"],
+    asks: [["Otávio Reis", "Dúvida no processo", "O que quer dizer 'concluso para decisão'?"], ["Celina Couto", "Marcar conversa", "Posso ir ao escritório na quinta à tarde?"]] },
+  cartao: { label: "Cartão de benefícios", tone: "#b3a5ff", who: "Bento Salles", bill: "Plano do cartão", lines: [["Cartão titular", 24.9], ["2 dependentes", 19.8]],
+    about: "Saldo, extrato e rede credenciada sem ligar para a central.",
+    facts: [["Saldo", money(412.6)], ["Última compra", money(38.9)], ["Rede perto de você", "38 lojas"]],
+    docs: ["Extrato do cartão", "Lista da rede credenciada", "Carteirinha dos dependentes"], topics: ["Perdi o cartão", "Compra que não fiz", "Pôr dependente"],
+    asks: [["Marta Lemos", "Perdi o cartão", "Perdi o cartão ontem. Já dá para bloquear?"], ["Ivo Rangel", "Pôr dependente", "Minha filha nasceu e quero incluir no plano."]] },
+  contabilidade: { label: "Contabilidade", tone: "#8accf5", who: "Teresa Vidal", bill: "Honorários do mês", lines: [["Contabilidade", 480], ["Folha, 7 pessoas", 210]],
+    about: "Guias, folha e documentos da sua empresa, com aviso do que falta.",
+    facts: [["Guia do mês", "Disponível"], ["Falta enviar", "Extrato bancário"], ["Funcionários", "7"]],
+    docs: ["Guia de imposto", "Folha de pagamento", "Balancete"], topics: ["Contratar alguém", "Enviar extrato", "Dúvida em imposto"],
+    asks: [["Ateliê Buriti", "Contratar alguém", "Vou contratar uma costureira. O que preciso mandar?"], ["Sorveteria Polo", "Dúvida em imposto", "A guia deste mês veio maior. Por quê?"]] },
+};
+const DEBTS = [["Rosa Teles", 3], ["Jonas Pires", 8], ["Marta Lemos", 12]];
+const safe = (text) => text.replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const sum = (kind) => KINDS[kind].lines.reduce((total, line) => total + line[1], 0);
+// Cada ramo guarda o próprio andamento enquanto a página estiver aberta.
+const state = Object.fromEntries(Object.entries(KINDS).map(([id, kind]) => [id, { paid: false, reminded: [], topic: 0, picked: 0, asks: kind.asks.map(([who, topic, text]) => ({ who, topic, text })) }]));
+let kind = new URLSearchParams(location.search).get("ramo");
+if (!Object.hasOwn(KINDS, kind ?? "")) kind = "internet";
+
+function render() {
+  const info = KINDS[kind];
+  const now = state[kind];
+  const first = info.who.split(" ")[0];
+  document.documentElement.style.setProperty("--tone", info.tone);
+  $$("#kinds button").forEach((button) => button.setAttribute("aria-pressed", button.dataset.kind === kind));
+  const chip = $("#kinds [aria-pressed=true]");
+  $("#kinds").scrollLeft = chip.offsetLeft - $("#kinds").offsetLeft - 16;
+  $("#hello").textContent = now.paid ? `Tudo em dia, ${first}.` : `${first}, sua conta vence ${soon[1].toLocaleDateString("pt-BR", { weekday: "long" }).replace("-feira", "")}.`;
+  $("#about").textContent = info.about;
+  $("#pay").textContent = now.paid ? "Conta paga" : "Pagar com Pix";
+  $("#pay").disabled = now.paid;
+  $("#billname").textContent = info.bill;
+  $("#lines").innerHTML = [...info.lines.map(([name, value]) => [name, money(value)]), ["Vence", shortDay(soon[1])]].map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join("");
+  $("#total").textContent = $("#pixtotal").textContent = money(sum(kind));
+  $("#stamp").hidden = !now.paid;
+  $("#facts").innerHTML = info.facts.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join("");
+  $("#docs").innerHTML = info.docs.map((name, i) => `<button data-doc="${i}"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M2 2h25l11 11v33H2z" fill="var(--tone)"/><path d="M27 2v11h11z" fill="var(--ink)"/><path d="M9 23h22M9 30h22M9 37h13" stroke="var(--ink)" stroke-width="3"/></svg><span><b>${name}</b>${past(4 + i * 26)}</span><span>Abrir</span></button>`).join("");
+  $("#topics").innerHTML = info.topics.map((name, i) => `<button type="button" data-topic="${i}" aria-pressed="${i === now.topic}">${name}</button>`).join("");
+  const mine = now.asks.filter((ask) => ask.mine);
+  $("#mine").innerHTML = mine.map((ask) => `<div class="talk"><h3>${ask.topic}</h3><p>${safe(ask.text)}</p>${ask.reply ? `<p class="back">${safe(ask.reply)}</p>` : '<p class="wait">Recebido. A equipe já viu.</p>'}</div>`).join("") || "<p>Nada em aberto. Quando você pedir algo, a resposta chega aqui.</p>";
+  const debts = DEBTS.map(([who, late], i) => ({ who, value: sum(kind), when: `Venceu há ${late} dias`, id: i }));
+  if (!now.paid) debts.push({ who: info.who, value: sum(kind), when: `Vence ${shortDay(soon[1])}`, id: 3 });
+  $("#waiting").textContent = now.asks.filter((ask) => !ask.reply).length;
+  $("#due").textContent = money(debts.reduce((total, debt) => total + debt.value, 0), 0);
+  $("#queue").innerHTML = now.asks.map((ask, i) => `<button data-ask="${i}" aria-pressed="${i === now.picked}"><b>${ask.topic}</b>${ask.who}, ${ask.reply ? "respondido" : ask.mine ? "agora" : "hoje cedo"}</button>`).join("");
+  const ask = now.asks[now.picked];
+  $("#open").innerHTML = `<h2>${ask.topic}</h2><p>${ask.who}</p><blockquote>${safe(ask.text)}</blockquote>${ask.reply ? `<p class="sent">${safe(ask.reply)}</p>` : `<form id="reply"><label for="answer">Sua resposta</label><textarea id="answer" maxlength="300">Oi, ${ask.who.split(" ")[0]}! Já estamos cuidando disso e avisamos por aqui até amanhã.</textarea><button class="btn">Responder</button></form>`}`;
+  $("#owe").innerHTML = debts.map((debt) => { const sent = now.reminded.includes(debt.id); return `<li><b>${debt.who}</b><span>${debt.when}</span><span class="val">${money(debt.value)}</span><button class="btn alt" data-remind="${debt.id}" ${sent ? "disabled" : ""}>${sent ? "Avisado" : "Lembrar"}</button></li>`; }).join("");
+}
+
+$("#kinds").innerHTML = Object.entries(KINDS).map(([id, { label }]) => `<button data-kind="${id}">${label}</button>`).join("");
+$("#kinds").addEventListener("click", (event) => {
+  if (!event.target.dataset.kind) return;
+  kind = event.target.dataset.kind;
+  history.replaceState(null, "", `?ramo=${kind}${location.hash}`);
+  $("#text").value = "";
+  render();
+});
+$("#pay").addEventListener("click", () => { $("#pix").returnValue = ""; $("#pix").showModal(); });
+$("#pix").addEventListener("close", () => {
+  if ($("#pix").returnValue !== "paid") return;
+  state[kind].paid = true;
+  render();
+  scrollTo({ top: 0 });
+  toast("Pagamento simulado. A empresa já vê a baixa.");
+});
+$("#docs").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-doc]");
+  if (!button) return;
+  const info = KINDS[kind];
+  $("#docname").textContent = info.docs[button.dataset.doc];
+  $("#paper").innerHTML = [["Cliente", info.who], ["Emitido em", past(4 + button.dataset.doc * 26)], ["Referente a", info.bill]].map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join("");
+  $("#doc").showModal();
+});
+$("#topics").addEventListener("click", (event) => {
+  if (!event.target.dataset.topic) return;
+  state[kind].topic = +event.target.dataset.topic;
+  render();
+  $(`[data-topic="${state[kind].topic}"]`).focus();
+});
+$("#ask").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = $("#text").value.trim();
+  if (!text) { toast("Escreva o que você precisa."); $("#text").focus(); return; }
+  const now = state[kind];
+  now.asks.unshift({ who: KINDS[kind].who, topic: KINDS[kind].topics[now.topic], text, mine: true });
+  now.picked = 0;
+  $("#text").value = "";
+  render();
+  toast("Pedido enviado. Abra Empresa para responder.");
+});
+$("#queue").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-ask]");
+  if (!button) return;
+  state[kind].picked = +button.dataset.ask;
+  render();
+  $(`[data-ask="${state[kind].picked}"]`).focus({ preventScroll: true });
+  if (innerWidth <= 1000) $("#open").scrollIntoView({ block: "center" });
+});
+$("#open").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const reply = $("#answer").value.trim();
+  if (!reply) { toast("Escreva a resposta."); return; }
+  const now = state[kind];
+  const ask = now.asks[now.picked];
+  ask.reply = reply;
+  render();
+  toast(ask.mine ? "Resposta enviada. Veja em Cliente." : `${ask.who} já recebeu a resposta.`);
+});
+$("#owe").addEventListener("click", (event) => {
+  if (!event.target.dataset.remind) return;
+  state[kind].reminded.push(+event.target.dataset.remind);
+  render();
+  toast("Lembrete simulado. Ninguém recebeu mensagem.");
+});
+render();
+views();
+</script>
+</body>
+</html>
