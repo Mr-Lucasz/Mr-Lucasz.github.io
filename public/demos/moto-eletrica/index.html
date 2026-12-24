@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Loja de motos elétricas com cálculo de economia e autonomia. Demonstração da Prumo7, com dados fictícios.">
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Zunido | Demonstração Prumo7</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root { --ink: #10153a; --blue: #2b3bff; --ice: #e4eaf7; --coral: #ff5a3c; --white: #fff; }
+body { background: var(--ice); color: var(--ink); font: 400 17px/1.5 "Instrument Sans", sans-serif; }
+h1, h2, h3, .num { font-family: Syne, sans-serif; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-weight: 600; }
+.top b { font: 800 30px/1 Syne; }
+.stage { display: grid; grid-template-columns: 1fr 1.25fr; gap: 30px; align-items: center; padding-bottom: 56px; }
+.stage h1 { font-size: clamp(46px, 6.6vw, 92px); }
+.stage p { font-size: 19px; margin: 20px 0 24px; max-width: 36ch; }
+.photo { position: relative; border-radius: 28px; overflow: hidden; background: #d2d6df; }
+.photo img { width: 100%; height: clamp(300px, 44vw, 560px); object-fit: cover; }
+.swap { display: flex; flex-wrap: wrap; gap: 8px; }
+.swap button { padding: 11px 18px; border-radius: 12px; background: var(--white); font-weight: 700; }
+.swap [aria-pressed=true] { background: var(--blue); color: #fff; }
+.spec { display: flex; flex-wrap: wrap; gap: 16px 34px; margin: 28px 0; }
+.spec dt { font-size: 15px; } .spec dd { font: 800 32px/1.1 Syne; }
+.go { display: inline-block; padding: 15px 26px; border-radius: 12px; background: var(--coral); color: #210a04; font-weight: 700; text-decoration: none; font-size: 18px; }
+.go:hover { background: #ff7359; }
+.calc { background: var(--blue); color: #fff; padding: 62px 0; }
+.calc .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.calc h2 { font-size: clamp(36px, 4.6vw, 62px); margin-bottom: 30px; }
+.calc label { display: grid; gap: 6px; margin-bottom: 22px; font-weight: 600; font-size: 18px; }
+input[type=range] { width: 100%; accent-color: var(--coral); height: 30px; }
+.calc .num { font-size: clamp(56px, 8.4vw, 120px); display: block; margin: 8px 0 20px; }
+.bars { display: grid; gap: 12px; }
+.bars div { position: relative; height: 46px; border-radius: 9px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.bars i { position: absolute; inset: 0 auto 0 0; background: #aeb6ff; transition: width .3s; border-radius: 9px; }
+.bars div:last-child i { background: var(--coral); }
+.bars span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #10153a; }
+.ride { padding: 62px 0 80px; }
+.ride h2 { font-size: clamp(34px, 4.4vw, 58px); margin-bottom: 26px; }
+.slots { display: grid; gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 9px; }
+.row button { padding: 11px 17px; border-radius: 10px; background: #fff; font-weight: 600; }
+.row [aria-pressed=true] { background: var(--ink); color: #fff; }
+.slots .go { justify-self: start; margin-top: 8px; border: 0; }
+@media (max-width: 800px) { .stage, .calc .wrap { grid-template-columns: 1fr; gap: 26px; } .photo { order: -1; } }
+</style>
+</head>
+<body data-demo="Loja de motos elétricas Zunido">
+<div class="wrap"><header class="top"><b>Zunido</b><a href="#teste">Agendar teste</a></header>
+<section class="stage"><div><h1 id="name"></h1><p id="desc"></p><div class="swap" id="swap" role="group" aria-label="Modelo"></div><dl class="spec" id="spec"></dl><a class="go" href="#teste">Quero testar</a></div><div class="photo"><img id="photo" alt=""></div></section></div>
+<section class="calc"><div class="wrap"><div><h2>Quanto você deixa de gastar?</h2><label><span>Você roda <output id="kmo"></output> por dia</span><input type="range" id="km" min="5" max="90" value="30"></label><label><span>Gasolina a <output id="gaso"></output></span><input type="range" id="gas" min="4.5" max="8" step="0.1" value="6.3"></label><p id="charge"></p></div><div aria-live="polite"><p>Economia por mês</p><span class="num" id="save"></span><div class="bars"><div><i id="b1"></i><span>Moto a gasolina <b id="v1"></b></span></div><div><i id="b2"></i><span>Zunido <b id="v2"></b></span></div></div></div></div></section>
+<section class="ride wrap" id="teste"><h2>Dê uma volta antes de decidir</h2><form class="slots" id="form"><div class="row" id="days" role="group" aria-label="Dia"></div><div class="row" id="hours" role="group" aria-label="Horário"></div><button class="go">Reservar teste</button><p id="done" role="status"></p></form></section>
+<script type="module">
+import { $, money, nextDays, shortDay, toast } from "../kit/kit.js";
+const BIKES = [
+  { img: "urbana", name: "Urbana", desc: "Leve, silenciosa e com banco para dois. Carrega na tomada de casa.", price: 11490, range: 70, speed: 50, use: 0.028 },
+  { img: "street", name: "Street", desc: "Mais força na saída do semáforo e bateria que sai para carregar no apartamento.", price: 21900, range: 110, speed: 90, use: 0.036 },
+  { img: "classica", name: "Clássica", desc: "Cara de moto antiga, manutenção de moto nova: sem óleo, vela ou corrente.", price: 24900, range: 130, speed: 95, use: 0.038 },
+];
+let bike = BIKES[0], day, hour;
+const picker = (box, values, label, pick) => {
+  $(box).innerHTML = values.map((value, i) => `<button type="button" data-i="${i}" aria-pressed="false">${label(value)}</button>`).join("");
+  $(box).addEventListener("click", (event) => {
+    if (event.target.dataset.i === undefined) return;
+    [...$(box).children].forEach((button) => button.setAttribute("aria-pressed", button === event.target));
+    pick(values[event.target.dataset.i]);
+  });
+};
+function show() {
+  $("#name").textContent = bike.name;
+  $("#desc").textContent = bike.desc;
+  $("#photo").src = `${bike.img}.webp`;
+  $("#photo").alt = `Moto elétrica ${bike.name}`;
+  $("#spec").innerHTML = [["Preço", money(bike.price, 0)], ["Autonomia", `${bike.range} km`], ["Velocidade", `${bike.speed} km/h`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  calc();
+}
+function calc() {
+  const km = +$("#km").value, gas = +$("#gas").value;
+  const fuel = (km * 30 / 35) * gas, power = km * 30 * bike.use * 0.95;
+  $("#kmo").textContent = `${km} km`;
+  $("#gaso").textContent = money(gas);
+  $("#save").textContent = money(fuel - power, 0);
+  $("#v1").textContent = money(fuel, 0);
+  $("#v2").textContent = money(power, 0);
+  $("#b1").style.width = `${Math.min(100, fuel / 6)}%`;
+  $("#b2").style.width = `${Math.max(3, power / 6)}%`;
+  const days = Math.floor(bike.range / km);
+  $("#charge").textContent = days >= 1 ? `Com a ${bike.name}, uma carga dura ${days} ${days === 1 ? "dia" : "dias"} nesse ritmo. Conta feita com 35 km por litro e energia a R$ 0,95.` : `Nesse ritmo, a ${bike.name} precisa de uma recarga durante o dia.`;
+}
+picker("#swap", BIKES, (item) => item.name, (item) => { bike = item; show(); });
+picker("#days", nextDays(5), shortDay, (item) => { day = item; });
+picker("#hours", ["9h", "10h30", "14h", "15h30", "17h"], (item) => item, (item) => { hour = item; });
+$("#swap").firstChild.setAttribute("aria-pressed", true);
+$("#km").addEventListener("input", calc);
+$("#gas").addEventListener("input", calc);
+$("#form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!day || !hour) return toast("Escolha o dia e o horário do teste.");
+  $("#done").textContent = `Teste da ${bike.name} reservado: ${shortDay(day)}, às ${hour}.`;
+  toast("Teste reservado. Leve a habilitação.");
+});
+show();
+</script>
+</body>
+</html>

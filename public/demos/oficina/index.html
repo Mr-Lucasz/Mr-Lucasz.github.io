@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Oficina em que o cliente acompanha o conserto e aprova o orçamento pelo celular. Demonstração da Prumo7, com dados fictícios.">
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Ponto Morto | Demonstração Prumo7</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root { --ink: #17191c; --red: #c4261d; --floor: #dddcd6; --paper: #fbfaf6; --line: #bdbbb2; --ok: #1f6b45; }
+body { background: var(--floor); color: var(--ink); font: 400 17px/1.5 Barlow, sans-serif; }
+h1, h2, h3, .plate, .tabs button, .big { font-family: "Barlow Condensed", sans-serif; font-weight: 700; line-height: 1.05; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 18px clamp(16px, 4vw, 48px); background: var(--red); color: #fff; }
+header.top h1 { font-size: 34px; letter-spacing: -.01em; }
+.tabs { display: flex; margin-left: auto; }
+.tabs button { padding: 10px 18px; font-size: 20px; border-bottom: 4px solid transparent; }
+.tabs [aria-pressed=true] { border-color: #fff; }
+main { max-width: 1240px; margin: 0 auto; padding: 30px clamp(16px, 4vw, 48px) 80px; }
+.job { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
+.job h2 { font-size: clamp(42px, 6vw, 70px); }
+.plate { display: inline-block; margin: 14px 0 20px; padding: 4px 16px 6px; font-size: 30px; letter-spacing: .06em; background: #fff; border: 3px solid var(--ink); border-top-width: 13px; border-top-color: #1d3f94; border-radius: 6px; }
+.track { margin-top: 28px; }
+.track li { position: relative; padding: 0 0 24px 44px; color: #6a6a63; }
+.track li::before { content: ""; position: absolute; left: 6px; top: 4px; width: 18px; height: 18px; border: 3px solid currentColor; border-radius: 50%; background: var(--floor); z-index: 1; }
+.track li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 8px; bottom: -4px; width: 3px; background: var(--line); }
+.track b { display: block; font-size: 19px; }
+.track .done { color: var(--ink); } .track .done::before { background: var(--ink); }
+.track .now { color: var(--red); } .track .now::before { background: var(--red); box-shadow: 0 0 0 6px rgba(196, 38, 29, .2); }
+.quote { background: var(--paper); padding: 26px clamp(18px, 3vw, 34px) 30px; border-top: 8px solid var(--ink); }
+.quote h3 { font-size: 32px; }
+.quote li { border-bottom: 1px solid var(--line); }
+.quote label { display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; padding: 17px 0; cursor: pointer; }
+.quote input { width: 22px; height: 22px; accent-color: var(--red); margin-top: 2px; }
+.quote small { display: block; font-size: 15px; color: #55564f; }
+.quote strong { font-weight: 600; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; }
+.total .big { font-size: 46px; }
+.act { width: 100%; padding: 16px; background: var(--red); color: #fff; font-weight: 600; font-size: 19px; border-radius: 4px; }
+.act:hover { background: #a51d15; } .act:disabled { background: var(--ok); cursor: default; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 14px; }
+.board h3 { font-size: 23px; display: flex; justify-content: space-between; padding-bottom: 9px; border-bottom: 4px solid var(--ink); }
+.board article { background: var(--paper); padding: 15px; margin-top: 12px; border-left: 6px solid var(--line); }
+.board article.hot { border-color: var(--red); }
+.board h4 { font-size: 18px; font-weight: 600; }
+.board p { font-size: 15px; color: #55564f; }
+.board button { margin-top: 11px; padding: 7px 12px; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; font-size: 15px; }
+.board button:hover { background: var(--ink); color: #fff; }
+.numbers { display: flex; flex-wrap: wrap; gap: 12px 52px; margin-bottom: 30px; }
+.numbers dt { color: #55564f; } .numbers dd { font: 700 44px/1 "Barlow Condensed"; }
+@media (max-width: 800px) { .job { grid-template-columns: 1fr; } .tabs { margin: 0 -10px; } .tabs button { padding: 8px 10px; } }
+</style>
+</head>
+<body data-demo="Oficina Ponto Morto">
+<header class="top"><h1>Oficina Ponto Morto</h1><nav class="tabs" aria-label="Visões da demonstração"><button data-view="cliente">Celular do cliente</button><button data-view="oficina">Quadro da oficina</button></nav></header>
+<main>
+  <section id="cliente" class="job">
+    <div><h2>Marina, seu carro está <span id="where"></span></h2><div class="plate">PTM7D42</div><p>Hatch 1.0, 2019, 62.480 km. Entrou hoje às 8h10 com barulho na roda dianteira.</p><ol class="track" id="track"></ol></div>
+    <form class="quote" id="quote"><h3>Orçamento da OS 1187</h3><p>Escolha o que fazer agora. O que ficar para depois vira lembrete.</p><ul id="items"></ul><div class="total"><span id="count"></span><span class="big" id="sum" aria-live="polite"></span></div><button class="act" id="approve">Aprovar e começar</button></form>
+  </section>
+  <section id="oficina" hidden><dl class="numbers"><div><dt>Carros na oficina</dt><dd id="n1"></dd></div><div><dt>Esperando o cliente</dt><dd id="n2"></dd></div><div><dt>Aprovado hoje</dt><dd id="n3"></dd></div></dl><div class="board" id="board" tabindex="0" aria-label="Quadro de serviços"></div></section>
+</main>
+<script type="module">
+import { $, money, toast, views } from "../kit/kit.js";
+const STEPS = ["Recebido", "Em diagnóstico", "Esperando aprovação", "Em serviço", "Pronto"];
+const NOTES = ["8h10, com fotos da entrada", "Rolamento e pastilhas verificados", "Falta só o seu OK", "Box 2, com o mecânico Davi", "Pode buscar até as 18h"];
+const WHERE = ["na recepção", "em diagnóstico", "esperando você", "no box 2", "pronto"];
+const ITEMS = [
+  { name: "Rolamento dianteiro", note: "Urgente: é o barulho que você ouviu", price: 389, on: true },
+  { name: "Pastilhas de freio", note: "Urgente: restam 2 mm", price: 264, on: true },
+  { name: "Alinhamento e balanceamento", note: "Recomendado depois da troca", price: 140, on: true },
+  { name: "Filtro do ar-condicionado", note: "Pode esperar a próxima revisão", price: 92, on: false },
+];
+const jobs = [
+  { car: "Hatch 1.0, Marina", what: "Barulho na roda", step: 2, mine: true, value: 0 },
+  { car: "Picape 1.4, Seu Osmar", what: "Troca de embreagem", step: 3, value: 1480 },
+  { car: "Sedã 2.0, Priscila", what: "Revisão de 40 mil km", step: 0, value: 0 },
+  { car: "SUV 1.6, Renan", what: "Luz da injeção acesa", step: 1, value: 0 },
+  { car: "Hatch 1.6, Dona Lúcia", what: "Correia dentada", step: 4, value: 760 },
+];
+const total = () => ITEMS.filter((item) => item.on).reduce((sum, item) => sum + item.price, 0);
+function render() {
+  const mine = jobs[0];
+  $("#where").textContent = WHERE[mine.step];
+  $("#track").innerHTML = STEPS.map((step, i) => `<li class="${i < mine.step ? "done" : i === mine.step ? "now" : ""}"${i === mine.step ? ' aria-current="step"' : ""}><b>${step}</b>${i <= mine.step ? NOTES[i] : ""}</li>`).join("");
+  const locked = mine.step !== 2;
+  $("#items").innerHTML = ITEMS.map((item, i) => `<li><label><input type="checkbox" data-i="${i}" ${item.on ? "checked" : ""} ${locked ? "disabled" : ""}><span><strong>${item.name}</strong><small>${item.note}</small></span><span>${money(item.price)}</span></label></li>`).join("");
+  totals();
+  $("#approve").disabled = locked;
+  $("#approve").textContent = locked ? "Orçamento aprovado" : "Aprovar e começar";
+  $("#board").innerHTML = STEPS.map((step, i) => {
+    const cards = jobs.map((job, index) => ({ ...job, index })).filter((job) => job.step === i);
+    return `<div><h3>${step}<span>${cards.length}</span></h3>${cards.map((job) => `<article class="${job.mine ? "hot" : ""}"><h4>${job.car}</h4><p>${job.what}${job.value ? `<br>${money(job.value)}` : ""}</p>${i === 4 ? "" : i === 2 ? "<p>Orçamento enviado</p>" : `<button data-go="${job.index}">Mover para ${STEPS[i + 1].toLowerCase()}</button>`}</article>`).join("")}</div>`;
+  }).join("");
+  $("#n1").textContent = jobs.length;
+  $("#n2").textContent = jobs.filter((job) => job.step === 2).length;
+  $("#n3").textContent = money(jobs.reduce((sum, job) => sum + job.value, 0), 0);
+}
+function totals() {
+  const n = ITEMS.filter((item) => item.on).length;
+  $("#count").textContent = `${n} ${n === 1 ? "serviço" : "serviços"}`;
+  $("#sum").textContent = money(total());
+}
+$("#items").addEventListener("change", (event) => { ITEMS[event.target.dataset.i].on = event.target.checked; totals(); });
+$("#quote").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!total()) return toast("Escolha pelo menos um serviço.");
+  Object.assign(jobs[0], { step: 3, value: total() });
+  render();
+  toast("Aprovado. O quadro da oficina já foi atualizado.");
+});
+$("#board").addEventListener("click", (event) => {
+  const index = event.target.dataset.go;
+  if (index === undefined) return;
+  jobs[index].step += 1;
+  render();
+  toast(`${jobs[index].car.split(", ")[1]} recebeu o aviso no WhatsApp.`);
+});
+render();
+views();
+</script>
+</body>
+</html>

@@ -39,6 +39,40 @@ export const DEMOS = {
     { file: "inthegrar-0.jpg", line: "Ensino com a marca da instituição" },
     { file: "inthegrar-0.jpg", line: "Módulos para cada área", from: 700, to: 2700 },
   ] },
+  oficina: { name: "Oficina Ponto Morto", steps: [
+    { file: "oficina-0.jpg", line: "O cliente aprova o orçamento no celular" },
+    { file: "oficina-1.jpg", line: "O conserto anda e ele acompanha" },
+    { file: "oficina-2.jpg", line: "O quadro mostra cada carro" },
+  ] },
+  garagem: { name: "Garagem Pátio Sabiá", steps: [
+    { file: "garagem-0.jpg", line: "Carros e motos em uma vitrine só", to: 560 },
+    { file: "garagem-1.jpg", line: "Avaliação da troca e parcela na hora" },
+  ] },
+  "moto-eletrica": { name: "Zunido Elétricas", steps: [
+    { file: "moto-eletrica-0.jpg", line: "Cada modelo com preço e autonomia" },
+    { file: "moto-eletrica-1.jpg", line: "O cliente calcula a economia" },
+    { file: "moto-eletrica-2.jpg", line: "E agenda o teste" },
+  ] },
+  estetica: { name: "Casa Nácar", steps: [
+    { file: "estetica-0.jpg", line: "Estética com agenda online" },
+    { file: "estetica-1.jpg", line: "Cuidado, profissional e horário" },
+    { file: "estetica-2.jpg", line: "O horário cai na agenda da equipe" },
+  ] },
+  veterinaria: { name: "Bicho Miúdo", steps: [
+    { file: "veterinaria-0.jpg", line: "A carteirinha de cada bicho" },
+    { file: "veterinaria-1.jpg", line: "Vacina atrasada vira consulta" },
+    { file: "veterinaria-2.jpg", line: "Vários bichos no mesmo cadastro" },
+  ] },
+  agro: { name: "Lida Mansa", steps: [
+    { file: "agro-0.jpg", line: "O rebanho anotado no curral" },
+    { file: "agro-1.jpg", line: "Pesagem mesmo sem internet" },
+  ] },
+  clinica: { name: "Já Te Chamo", steps: [
+    { file: "clinica-0.jpg", line: "O paciente acompanha a fila no celular" },
+    { file: "clinica-1.jpg", line: "A recepção chama e prioriza" },
+    { file: "clinica-2.jpg", line: "A TV da sala mostra a senha" },
+    { file: "clinica-3.jpg", line: "Agenda da semana" },
+  ] },
   hiper: { name: "Hiper Vistorias", steps: [
     { file: "hiper-0.jpg", line: "Site que leva ao pedido de orçamento" },
     { file: "hiper-0.jpg", line: "Serviços e passo a passo", from: 1000, to: 2500 },

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Controle de rebanho com pesagem, lotes e registro sem internet. Demonstração da Prumo7, com dados fictícios.">
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Lida Mansa | Demonstração Prumo7</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root { --ink: #23301a; --pasture: #3f5a26; --earth: #8c3f1d; --straw: #ece6c8; --line: #cbc59f; --white: #fdfcf3; }
+body { background: var(--straw); color: var(--ink); font: 400 17px/1.5 "Public Sans", sans-serif; }
+h1, h2, h3, .big { font-family: "Zilla Slab", serif; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.hero { position: relative; color: #fff; background: #1c2a12 url(pasto.webp) 50% 78% / cover; }
+.hero::before { content: ""; position: absolute; inset: 0; background: rgba(20, 32, 12, .62); }
+.hero .wrap { position: relative; padding-top: 22px; padding-bottom: 34px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.bar strong { font: 700 28px/1 "Zilla Slab"; }
+.net { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 8px; background: rgba(0, 0, 0, .5); font-weight: 600; }
+.net::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #9fd65a; } .net.off::before { background: #ffb13d; }
+.hero h1 { font-size: clamp(40px, 6vw, 74px); margin: 56px 0 26px; max-width: 15ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 16px 54px; } .stats .big { font-size: 42px; } .stats dt { font-size: 16px; }
+.main { display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px; padding-top: 40px; padding-bottom: 80px; align-items: start; }
+h2 { font-size: 34px; margin-bottom: 16px; }
+.lots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.lots button { padding: 9px 16px; border: 2px solid var(--pasture); border-radius: 8px; font-weight: 600; } .lots [aria-pressed=true] { background: var(--pasture); color: #fff; }
+.main > * { min-width: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th { text-align: left; font-size: 15px; font-weight: 600; } th, td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td:first-child b { background: #f4c62c; padding: 3px 9px; border-radius: 5px; }
+.up { color: #33601a; font-weight: 700; } .down { color: var(--earth); font-weight: 700; } tr.new td { background: #dfe5b4; }
+form { background: var(--white); border-top: 8px solid var(--earth); padding: 24px; display: grid; gap: 15px; }
+form h2 { margin: 0; } form label { display: grid; gap: 5px; font-weight: 600; }
+form input, form select { padding: 13px; border: 2px solid var(--line); border-radius: 8px; background: #fff; font-size: 19px; width: 100%; }
+.go { padding: 16px; border-radius: 8px; background: var(--earth); color: #fff; font-weight: 700; font-size: 18px; } .go:hover { background: #713115; }
+.tasks { margin-top: 34px; } .tasks label { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .tasks input { width: 23px; height: 23px; flex: none; accent-color: var(--pasture); } .tasks input:checked + span { text-decoration: line-through; }
+@media (max-width: 860px) { .main { grid-template-columns: 1fr; } .main aside { order: -1; } .hero h1 { margin-top: 34px; } }
+</style>
+</head>
+<body data-demo="Gestão de rebanho Lida Mansa">
+<header class="hero"><div class="wrap"><div class="bar"><strong>Lida Mansa</strong><button class="net" id="net" aria-pressed="false"></button></div><h1>O rebanho anotado no curral, mesmo sem sinal</h1><dl class="stats" id="stats"></dl></div></header>
+<main class="wrap main"><section><h2>Animais</h2><div class="lots" id="lots" role="group" aria-label="Lote"></div><div class="scroll" tabindex="0" aria-label="Tabela de animais"><table><thead><tr><th>Brinco</th><th>Lote</th><th>Peso</th><th>Ganho por dia</th><th>Vacina</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<aside><form id="form"><h2>Pesar agora</h2><label>Brinco<select id="tag"></select></label><label>Peso em kg<input id="weight" type="number" inputmode="decimal" min="40" max="1200" step="0.5" required placeholder="Ex.: 412"></label><button class="go">Salvar pesagem</button><p>A última pesagem foi há 30 dias.</p></form><section class="tasks"><h2>Lida de hoje</h2><div id="tasks"></div></section></aside></main>
+<script type="module">
+import { $, toast } from "../kit/kit.js";
+const herd = [
+  { tag: "0412", lot: "Engorda", kg: 438, gain: 0.92, vaccine: "Em dia" }, { tag: "0415", lot: "Engorda", kg: 402, gain: 0.31, vaccine: "Em dia" },
+  { tag: "0421", lot: "Engorda", kg: 455, gain: 1.04, vaccine: "Vence em 9 dias" }, { tag: "0287", lot: "Matrizes", kg: 486, gain: 0.12, vaccine: "Em dia" },
+  { tag: "0291", lot: "Matrizes", kg: 471, gain: -0.18, vaccine: "Em dia" }, { tag: "0530", lot: "Bezerros", kg: 148, gain: 0.74, vaccine: "Vence em 9 dias" },
+  { tag: "0533", lot: "Bezerros", kg: 139, gain: 0.68, vaccine: "Vence em 9 dias" }, { tag: "0538", lot: "Bezerros", kg: 151, gain: 0.81, vaccine: "Em dia" },
+];
+let lot = "", online = true, pending = 0;
+const number = (value, digits) => value.toLocaleString("pt-BR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+function render() {
+  const list = herd.filter((animal) => !lot || animal.lot === lot);
+  $("#lots").innerHTML = ["", "Engorda", "Matrizes", "Bezerros"].map((name) => `<button data-lot="${name}" aria-pressed="${name === lot}">${name || "Todos"}</button>`).join("");
+  $("#rows").innerHTML = list.map((animal) => `<tr class="${animal.fresh ? "new" : ""}"><td><b>${animal.tag}</b></td><td>${animal.lot}</td><td>${number(animal.kg, animal.kg % 1 ? 1 : 0)} kg</td><td class="${animal.gain < 0.35 && animal.lot === "Engorda" || animal.gain < 0 ? "down" : "up"}">${animal.gain > 0 ? "+" : ""}${number(animal.gain, 2)} kg</td><td>${animal.vaccine}</td></tr>`).join("");
+  const mean = (key) => list.reduce((sum, animal) => sum + animal[key], 0) / list.length;
+  $("#stats").innerHTML = [["Animais na lista", list.length], ["Peso médio", `${number(mean("kg"), 0)} kg`], ["Ganho médio por dia", `${number(mean("gain"), 2)} kg`]].map(([k, v]) => `<div><dt>${k}</dt><dd class="big">${v}</dd></div>`).join("");
+  $("#net").className = `net ${online ? "" : "off"}`;
+  $("#net").setAttribute("aria-pressed", !online);
+  $("#net").textContent = online ? "Com sinal. Testar sem internet" : `Sem sinal, ${pending} para enviar. Voltar o sinal`;
+}
+$("#lots").addEventListener("click", (event) => { if (event.target.dataset.lot !== undefined) { lot = event.target.dataset.lot; render(); $(`[data-lot="${lot}"]`).focus(); } });
+$("#net").addEventListener("click", () => {
+  online = !online;
+  toast(online ? (pending ? `Sinal voltou. ${pending} ${pending === 1 ? "pesagem enviada" : "pesagens enviadas"} para a sede.` : "Sinal voltou.") : "Sem sinal. Pode continuar anotando.");
+  if (online) pending = 0;
+  render();
+});
+$("#form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const animal = herd.find((item) => item.tag === $("#tag").value);
+  const kg = +$("#weight").value;
+  animal.gain = (kg - animal.kg) / 30;
+  animal.kg = kg;
+  animal.fresh = true;
+  if (!online) pending += 1;
+  lot = "";
+  $("#weight").value = "";
+  render();
+  toast(online ? `Brinco ${animal.tag} salvo.` : `Brinco ${animal.tag} guardado no celular.`);
+});
+$("#tag").innerHTML = herd.map((animal) => `<option>${animal.tag}</option>`).join("");
+$("#tasks").innerHTML = ["Vacinar bezerros 0530 e 0533", "Repor sal no pasto da grota", "Olhar a matriz 0291, perdeu peso"].map((task) => `<label><input type="checkbox"><span>${task}</span></label>`).join("");
+render();
+</script>
+</body>
+</html>

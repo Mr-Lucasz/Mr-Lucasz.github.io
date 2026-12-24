@@ -52,6 +52,8 @@ Sem o nome do produto, os comandos fazem todos. As telas do RCA e do Palavra for
 
 A empresa de energia solar Telhado Claro fica em `public/demos/solar/` e a loja Áurea Moda, em `public/demos/aurea/`. Na Áurea, a loja é o `index.html`; aplicativos e painel ficam em `sistema/`.
 
+Outras sete demos seguem o mesmo padrão, cada uma em um `index.html` dentro de `public/demos/`: `clinica`, `oficina`, `garagem`, `moto-eletrica`, `estetica`, `veterinaria` e `agro`. A barra do topo e as funções comuns ficam em `public/demos/kit/`, junto com a origem das fotos (`fotos.md`), todas em domínio público. Os dados são fictícios e voltam ao início quando a página recarrega.
+
 ## Deploy
 
 Um push na `master` publica no GitHub Pages. O formulário do currículo usa EmailJS e lê

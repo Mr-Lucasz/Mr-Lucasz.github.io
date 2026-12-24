@@ -7,6 +7,16 @@ import { chromium } from "playwright-core";
 const OUT = new URL("./captures/", import.meta.url).pathname.replace(/^\/([A-Z]:)/i, "$1");
 const AUREA = "http://localhost:4330/demos/aurea/";
 const SOLAR = "http://localhost:4330/demos/solar/";
+const demo = (id, wait = 2000) => go(`http://localhost:4330/demos/${id}/`, wait);
+const press = (selector, wait = 900) => async (page) => {
+  await page.locator(selector).first().click();
+  await page.waitForTimeout(wait);
+};
+const all = (...runs) => async (page) => { for (const run of runs) await run(page); };
+const scrollTop = (selector) => async (page) => {
+  await page.locator(selector).evaluate((node) => scrollTo({ top: node.getBoundingClientRect().top + scrollY - 20, behavior: "instant" }));
+  await page.waitForTimeout(500);
+};
 const ALPENDRE = "https://alpendre.imobsaas-api.workers.dev/";
 const EDENICOS = "https://edenico-system.vercel.app/comunidade";
 const go = (url, wait = 3000) => async (page) => {
@@ -46,6 +56,40 @@ const SHOTS = {
   ],
   edenicos: [{ run: go(EDENICOS) }, { run: go(`${EDENICOS}/personagens`) }, { run: go(`${EDENICOS}/classificacoes`) }],
   inthegrar: [{ run: go("https://inthegrar-frontend-omega.vercel.app") }],
+  oficina: [
+    { fixed: true, run: demo("oficina") },
+    { fixed: true, run: press("#approve", 4000) },
+    { fixed: true, run: press("[data-view=oficina]") },
+  ],
+  garagem: [
+    { run: demo("garagem") },
+    { fixed: true, run: press(".car:nth-child(1)") },
+  ],
+  "moto-eletrica": [
+    { fixed: true, run: demo("moto-eletrica") },
+    { fixed: true, run: scrollTop(".calc") },
+    { fixed: true, run: all(press("#swap button:nth-child(3)"), scrollTop(".stage")) },
+  ],
+  estetica: [
+    { fixed: true, run: demo("estetica") },
+    { fixed: true, run: all(press("#hours button:not(:disabled)"), scrollTop("#form")) },
+    { fixed: true, run: all(press("#form .go", 4000), scrollTop("header")) },
+  ],
+  veterinaria: [
+    { fixed: true, run: demo("veterinaria") },
+    { fixed: true, run: scrollTop(".cols") },
+    { fixed: true, run: all(press("#pets button:nth-child(2)"), scrollTop("header")) },
+  ],
+  agro: [
+    { fixed: true, run: demo("agro") },
+    { fixed: true, run: all(press("#net", 4000), scrollTop(".main")) },
+  ],
+  clinica: [
+    { fixed: true, run: demo("clinica") },
+    { fixed: true, run: press("[data-view=recepcao]") },
+    { fixed: true, run: press("[data-view=tv]") },
+    { fixed: true, run: press("[data-view=agenda]") },
+  ],
   hiper: [{ run: go("https://hiper-vistorias.vercel.app") }],
 };
 
