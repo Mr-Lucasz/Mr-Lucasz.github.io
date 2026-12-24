@@ -110,7 +110,7 @@ export const PRODUCTS = [
     audience: "Material de construção, móveis e elétrica",
     category: "sales",
     status: "Protótipo navegável",
-    pitch: "O cliente vê o que já chegou, o que falta e o dia de cada entrega. A loja organiza as cargas e o motorista confirma na porta.",
+    pitch: "O cliente vê o que já chegou, o que falta e o dia de cada entrega. O vendedor consulta o estoque das duas lojas e já monta o orçamento.",
     hint: "Na visão da loja, mande a carga da Marina para a rua e veja a casa dela se completar.",
     cover: "entrega.webp",
     demo: "/demos/entrega/",

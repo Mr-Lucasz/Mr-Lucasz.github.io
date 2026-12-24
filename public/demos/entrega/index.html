@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Pedido e entrega para lojas de material de construção, móveis e elétrica: o que já chegou, o que falta e o dia de cada entrega. Demonstração da Prumo7, com dados fictícios.">
+<meta name="description" content="Pedido e entrega para lojas de material de construção, móveis e elétrica: estoque das duas lojas no orçamento, o que já chegou, o que falta e o dia de cada entrega. Demonstração da Prumo7, com dados fictícios.">
 <link rel="icon" type="image/svg+xml" href="/prumo7.svg">
 <title>Falta Pouco | Demonstração Prumo7</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,16 +27,24 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .shop { background: var(--ink); color: #fff; padding-block: 34px; } .shop h1 { font-size: 52px; margin-bottom: 22px; } .shop dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 64px; } .shop dd { font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -.05em; color: var(--sun); }
 .loads { display: grid; gap: 12px; padding-block: 30px 90px; } .loads li { display: grid; grid-template-columns: 116px 1fr auto 210px; gap: 8px 28px; align-items: center; padding: 20px 24px; border-radius: 16px; background: var(--sand); } .loads .mine { background: var(--sun); } .loads .day { font-weight: 800; font-size: 20px; line-height: 1.15; } .loads h3 { font-size: 23px; letter-spacing: -.02em; margin-bottom: 5px; } .loads .st { font-weight: 700; } .loads .btn { width: 100%; }
 .route { max-width: 760px; margin: 0 auto; padding: 36px 16px 90px; } .route h1 { font-size: clamp(42px, 6vw, 64px); margin-bottom: 26px; } .stop { position: relative; padding: 0 0 26px 62px; } .stop::before { content: attr(data-n); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 20px; } .stop:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 0; width: 6px; background: var(--line); } .stop.done::before { background: var(--ok); } .stop h2 { font-size: 30px; padding-top: 6px; } .stop > p { margin: 6px 0 14px; } .stop label { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 16px; margin-bottom: 6px; border-radius: 12px; background: var(--sand); font-weight: 600; cursor: pointer; } .stop input { flex: none; width: 28px; height: 28px; accent-color: var(--teal); } .stop .btn { width: 100%; margin-top: 8px; background: var(--brick); color: var(--ink); } .stop .btn:hover { background: #ff8559; } .stop.done .btn { background: var(--ok); color: #fff; }
+.stock { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px 48px; align-items: start; padding-block: 40px 90px; } .stock h1 { font-size: clamp(40px, 5vw, 60px); } .find { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 20px 0 8px; } .find input { width: 100%; min-height: 56px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 12px; font-size: 18px; background: #fff; }
+.where { display: flex; padding: 4px; border-radius: 12px; background: var(--sand); } .where button { min-height: 48px; padding: 0 16px; border-radius: 9px; font-weight: 600; } .where [aria-pressed=true] { background: var(--teal); color: #fff; }
+.goods li { display: grid; grid-template-columns: minmax(0, 1fr) 218px 156px; gap: 4px 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); } .goods h2 { font-size: 21px; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 4px; } .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .shops span { padding: 8px 10px; border-radius: 9px; background: var(--sand); font-size: 15px; line-height: 1.2; } .shops b { display: block; font-size: 20px; font-weight: 800; } .shops .here { background: #cfe8e6; } .shops .none { background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: #5a6a6b; }
+.qty { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; } .qty b { font-size: 19px; } .qty button { height: 48px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 26px; font-weight: 600; line-height: 1; } .qty button:disabled { background: var(--sand); color: #8b9695; cursor: default; } .goods .tip { grid-column: 1 / -1; padding: 10px 14px; border-radius: 9px; background: var(--sun); font-weight: 500; } .tip button { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.stock .dock { background: var(--ink); color: #fff; } aside.dock { position: sticky; top: 20px; padding: 26px; border-radius: 16px; } .dock h2 { font-size: 28px; margin-bottom: 14px; } .dock li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid #355052; font-size: 16px; } .dock .sum { display: block; margin: 16px 0 2px; font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--sun); } .dock p { font-size: 16px; } .dock .btn { width: 100%; margin-top: 16px; background: var(--brick); color: var(--ink); } .dock .btn:hover { background: #ff8559; } .dock .btn:disabled { background: #355052; color: #c4d0d0; }
+@media (max-width: 1100px) { .stock { grid-template-columns: minmax(0, 1fr); } aside.dock { position: static; } }
 @media (max-width: 960px) { .loads li { grid-template-columns: 90px 1fr; } .loads .st { grid-column: 2; } .loads .btn { grid-column: 1 / -1; } .scene .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .say { padding: 0; } }
 @media (max-width: 760px) {
   header .wrap { min-height: 58px; } .scene .wrap { padding-top: 24px; } .say h1 { font-size: 16.4vw; margin: 6px 0 8px; } .say p { font-size: 17px; } .house { width: calc(100% + 32px); margin: 4px -16px 0; max-width: none; }
   .next .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px; } .acts { display: grid; grid-template-columns: 1fr 1fr; } .acts .btn { padding: 0 8px; font-size: 17px; } .list { padding-block: 32px 34px; } .list h2 { font-size: 35px; } .items li { grid-template-columns: 1fr auto; gap: 8px 14px; } .items h3 { font-size: 21px; } .items .bar { grid-area: 2 / 1 / 3 / 3; } .when { font-size: 16px; }
+  .stock { padding-block: 24px 110px; } .find { grid-template-columns: minmax(0, 1fr); } .where button { flex: 1; } .goods li { grid-template-columns: minmax(0, 1fr) 138px; } .shops { grid-area: 2 / 1 / 3 / 3; } .goods .tip { grid-row: 3; } .qty { grid-template-columns: 46px 1fr 46px; }
+  aside.dock { position: fixed; top: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; padding: 12px 16px; border-radius: 0; } .dock h2, .dock ul { display: none; } .dock .sum { margin: 0; font-size: 29px; } .dock p { font-size: 14px; line-height: 1.25; } .dock .btn { grid-area: 1 / 2 / 3 / 3; width: auto; margin: 0; padding: 0 18px; font-size: 16px; }
   .shop { padding-block: 24px; } .shop h1 { font-size: 40px; } .shop dl { justify-content: space-between; gap: 10px; } .shop dd { font-size: 44px; } .shop dt { font-size: 15px; line-height: 1.2; } .loads { padding-block: 16px 30px; } .loads li { padding: 17px 16px; gap: 6px 14px; } .route { padding: 28px 16px 30px; } .stop { padding-left: 54px; }
 }
 </style>
 </head>
 <body data-demo="Pedido e entrega Falta Pouco" class="has-views">
-<header><div class="wrap"><strong>Falta Pouco</strong><nav class="views" aria-label="Visões da demonstração"><button data-view="cliente" data-icon="phone">Cliente</button><button data-view="loja" data-icon="board">Loja</button><button data-view="motorista" data-icon="truck">Motorista</button></nav></div></header>
+<header><div class="wrap"><strong>Falta Pouco</strong><nav class="views" aria-label="Visões da demonstração"><button data-view="cliente" data-icon="phone">Cliente</button><button data-view="loja" data-icon="board">Loja</button><button data-view="estoque" data-icon="box">Estoque</button><button data-view="motorista" data-icon="truck">Motorista</button></nav></div></header>
 <main>
 <section id="cliente">
   <div class="scene"><div class="wrap"><div class="say" aria-live="polite"><p>Pedido 4821, da Marina</p><h1 id="missing"></h1><p id="sub"></p></div>
@@ -56,10 +64,12 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
   <div class="wrap list"><h2>Seu pedido</h2><ul class="items" id="items"></ul></div>
 </section>
 <section id="loja" hidden><div class="shop"><div class="wrap"><h1>Entregas</h1><dl><div><dt>Para entregar</dt><dd id="n1"></dd></div><div><dt>Na rua</dt><dd id="n2"></dd></div><div><dt>Sem dia marcado</dt><dd id="n3"></dd></div></dl></div></div><ul class="wrap loads" id="loads"></ul></section>
+<section id="estoque" hidden><div class="wrap stock"><div><h1>Tem na outra loja?</h1><div class="find"><input id="search" type="search" placeholder="Buscar produto" aria-label="Buscar produto" autocomplete="off"><div class="where" id="where" role="group" aria-label="Em qual loja você está"><button data-shop="0">Loja Centro</button><button data-shop="1">Loja Avenida</button></div></div><ul class="goods" id="goods"></ul></div>
+<aside class="dock" aria-label="Orçamento"><h2>Orçamento</h2><ul id="quote"></ul><b class="sum" id="sum" aria-live="polite"></b><p id="from"></p><button class="btn" id="send">Mandar no WhatsApp</button></aside></div></section>
 <section id="motorista" class="route" hidden><h1 id="routeday"></h1><ol id="stops"></ol></section>
 </main>
 <script type="module">
-import { $, $$, dayLabel, nextDays, shortDay, toast, views } from "../kit/kit.js";
+import { $, $$, dayLabel, money, nextDays, shortDay, toast, views } from "../kit/kit.js";
 const DAYS = nextDays(6);
 const number = (value) => value.toLocaleString("pt-BR");
 // Pedido da Marina: `got` já foi entregue; o resto está dividido nas cargas abaixo.
@@ -162,7 +172,60 @@ $("#stops").addEventListener("click", (event) => {
   if ([...event.target.parentElement.querySelectorAll("input")].some((input) => !input.checked)) return toast("Confira e marque cada item antes.");
   deliver(load);
 });
+// Estoque das duas lojas: [Centro, Avenida]. `step` é a quantidade de cada toque e `swap`, o parecido que tem.
+const GOODS = [
+  { id: "cimento", name: "Cimento 50 kg", unit: "saco", price: 42, stock: [0, 180], step: 10 },
+  { id: "tijolo", name: "Tijolo de 8 furos", unit: "peça", price: 1.1, stock: [3200, 5400], step: 500 },
+  { id: "ferro", name: "Ferro 10 mm", unit: "barra", price: 58, stock: [64, 25], step: 10 },
+  { id: "piso", name: "Piso 60 x 60", unit: "caixa", price: 74.9, stock: [14, 22], step: 2 },
+  { id: "fio", name: "Fio 2,5 mm, 100 m", unit: "rolo", price: 219, stock: [3, 12], step: 1 },
+  { id: "lampada", name: "Lâmpada LED 9 W", unit: "peça", price: 8.9, stock: [140, 60], step: 5 },
+  { id: "disjuntor", name: "Disjuntor 25 A", unit: "peça", price: 16.5, stock: [0, 0], step: 1, swap: "disjuntor32" },
+  { id: "disjuntor32", name: "Disjuntor 32 A", unit: "peça", price: 17.9, stock: [18, 9], step: 1 },
+  { id: "sofa3", name: "Sofá de 3 lugares", unit: "peça", price: 1890, stock: [1, 2], step: 1 },
+];
+const SHOPS = ["Centro", "Avenida"];
+const amounts = {};
+let here = 0;
+const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const both = (good) => good.stock[0] + good.stock[1];
+// Quanto sai da loja do vendedor e quanto precisa vir da outra.
+const split = (good) => { const own = Math.min(amounts[good.id] ?? 0, good.stock[here]); return [own, (amounts[good.id] ?? 0) - own]; };
+function stock() {
+  const term = plain($("#search").value.trim());
+  const found = GOODS.filter((good) => plain(good.name).includes(term));
+  $$("#where button").forEach((button) => button.setAttribute("aria-pressed", +button.dataset.shop === here));
+  $("#goods").innerHTML = found.map((good) => {
+    const amount = amounts[good.id] ?? 0;
+    const [own, other] = split(good);
+    const swap = GOODS.find((one) => one.id === good.swap);
+    const tip = !both(good) && swap ? `Acabou nas duas lojas. <button data-swap="${swap.id}">Oferecer ${swap.name}</button>` : other ? `${own ? `${number(own)} ${own === 1 ? "sai" : "saem"} daqui e ${number(other)}` : `${other === 1 ? "Vem" : "Vêm"} ${number(other)}`} da loja ${SHOPS[1 - here]}.` : "";
+    return `<li data-good="${good.id}"><div><h2>${good.name}</h2>${money(good.price)} por ${good.unit}</div><div class="shops">${good.stock.map((left, i) => `<span class="${left ? (i === here ? "here" : "") : "none"}">${SHOPS[i]}<b>${left ? number(left) : "Acabou"}</b></span>`).join("")}</div><div class="qty"><button data-step="-1" aria-label="Tirar ${good.name}" ${amount ? "" : "disabled"}>−</button><b>${number(amount)}</b><button data-step="1" aria-label="Pôr ${good.name}" ${amount < both(good) ? "" : "disabled"}>+</button></div>${tip ? `<div class="tip">${tip}</div>` : ""}</li>`;
+  }).join("") || "<li>Nenhum produto com esse nome.</li>";
+  const chosen = GOODS.filter((good) => amounts[good.id]);
+  const moved = chosen.some((good) => split(good)[1]);
+  $("#quote").innerHTML = chosen.map((good) => `<li><span>${number(amounts[good.id])} × ${good.name}</span><b>${money(good.price * amounts[good.id])}</b></li>`).join("");
+  $("#sum").textContent = money(chosen.reduce((total, good) => total + good.price * amounts[good.id], 0));
+  $("#from").textContent = !chosen.length ? "Toque no + para montar." : moved ? "Junta as duas lojas em uma entrega." : `Tudo sai da loja ${SHOPS[here]}.`;
+  $("#send").disabled = !chosen.length;
+}
+$("#search").addEventListener("input", stock);
+$("#where").addEventListener("click", (event) => { if (event.target.dataset.shop) { here = +event.target.dataset.shop; stock(); } });
+$("#goods").addEventListener("click", (event) => {
+  const { step, swap } = event.target.dataset;
+  const id = swap ?? (step && event.target.closest("[data-good]").dataset.good);
+  if (!id) return;
+  const good = GOODS.find((one) => one.id === id);
+  amounts[id] = Math.max(0, Math.min(both(good), (amounts[id] ?? 0) + good.step * (step ?? 1)));
+  if (swap) $("#search").value = "";
+  stock();
+  if (swap) toast(`${good.name} entrou no orçamento.`);
+  const button = $(`[data-good="${id}"] [data-step="${step ?? 1}"]`);
+  (button.disabled ? $(`[data-good="${id}"] [data-step="${-(step ?? 1)}"]`) : button).focus({ preventScroll: !swap });
+});
+$("#send").addEventListener("click", () => toast("Orçamento enviado. Aqui é só demonstração, ninguém recebeu mensagem."));
 render();
+stock();
 views();
 </script>
 </body>

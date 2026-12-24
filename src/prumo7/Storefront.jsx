@@ -337,7 +337,7 @@ export function Storefront() {
       <footer>
         <div className="wrap">
           <Logo />
-          <p>Parauapebas, Pará. Atende todo o Brasil.</p>
+          <p>De Parauapebas (PA). Atende de Santa Catarina para todo o Brasil.</p>
           <a href={INSTAGRAM} {...external}>@prumo7.software</a>
         </div>
       </footer>
