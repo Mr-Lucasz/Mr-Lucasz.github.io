@@ -17,3 +17,35 @@ dialog { border: 0; padding: 0; color: inherit; max-height: 92dvh; overflow: aut
 dialog::backdrop { background: rgba(5, 14, 16, .62); }
 @media (max-width: 520px) { .demo-bar { padding: 8px 14px; font-size: 13px; } .demo-bar span { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Peças de aplicativo comuns às demos: menu, botão fixo, dias e controles. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; overflow-x: clip; }
+button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+svg { display: block; }
+.views { display: flex; gap: 4px; }
+.views button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; font-weight: 600; }
+.views svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.views [aria-pressed=true] { background: var(--nav-on, #111); color: var(--nav-on-ink, #fff); }
+.days { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 3px; margin: -3px; }
+.days > * { flex: 1 0 64px; max-width: 92px; scroll-snap-align: start; }
+.days button, .days span { display: grid; justify-items: center; gap: 1px; width: 100%; padding: 10px 4px; border-radius: 14px; line-height: 1.15; }
+.days small { font-size: 14px; } .days b { font-size: 25px; }
+input[type=range] { appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; --track: rgba(0, 0, 0, .16); --fill: currentColor; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--fill) var(--p, 50%), var(--track) var(--p, 50%)); }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--fill) var(--p, 50%), var(--track) var(--p, 50%)); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: #fff; border: 7px solid var(--fill); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 7px solid var(--fill); }
+section:not([hidden]) { animation: enter .35s ease-out; }
+@keyframes enter { from { opacity: 0; } }
+@media (max-width: 760px) {
+  .demo-bar { min-height: 44px; }
+  .demo-bar a { padding: 8px 0; }
+  .views { position: fixed; z-index: 20; inset: auto 0 0; gap: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--nav, #fff); color: var(--nav-ink, #222); box-shadow: 0 -1px 0 rgba(0, 0, 0, .12); }
+  .views button { flex: 1; flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; padding: 0 4px; font-size: 13px; line-height: 1; }
+  .has-views { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .dock { position: fixed; z-index: 15; inset: auto 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0, 0, 0, .14); }
+  .has-views .dock { bottom: calc(64px + env(safe-area-inset-bottom)); padding-bottom: 12px; }
+  .demo-toast { top: 14px; bottom: auto; transform: translate(-50%, -30px); width: max-content; }
+}
+input { margin: 0; }

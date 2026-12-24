@@ -8,78 +8,93 @@
 <link rel="icon" type="image/svg+xml" href="/prumo7.svg">
 <title>Já Te Chamo | Demonstração Prumo7</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
-:root { --ink: #1b1446; --violet: #4a35c8; --pale: #e9e7f8; --line: #c9c4ea; --lime: #c8f169; --white: #fff; }
-body { background: var(--pale); color: var(--ink); font: 400 17px/1.5 Lexend, sans-serif; }
-h1, h2, h3 { font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; padding: 16px clamp(16px, 4vw, 48px); background: var(--white); }
-.top strong { font-size: 23px; font-weight: 700; letter-spacing: -.03em; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; } .tabs button { padding: 9px 15px; border-radius: 10px; font-weight: 500; } .tabs [aria-pressed=true] { background: var(--ink); color: #fff; }
-main { max-width: 1240px; margin: 0 auto; padding: 34px clamp(16px, 4vw, 48px) 80px; }
-.patient { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: center; }
-.patient h1 { font-size: clamp(38px, 5vw, 64px); margin-bottom: 18px; } .patient > div > p { font-size: 19px; max-width: 42ch; }
-.phone { background: var(--white); border-radius: 34px; border: 9px solid var(--ink); padding: 26px 22px; display: grid; gap: 16px; text-align: center; }
-.place { background: var(--violet); color: #fff; border-radius: 22px; padding: 24px 14px; } .place b { display: block; font-size: 100px; line-height: 1; font-weight: 700; } .place.go { background: var(--lime); color: var(--ink); } .place.go b { font-size: 46px; padding: 14px 0; }
-.dots { display: flex; gap: 7px; justify-content: center; min-height: 14px; } .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); } .dots i:last-child { background: var(--violet); }
-.btn { padding: 14px 20px; border-radius: 13px; background: var(--violet); color: #fff; font-weight: 600; } .btn:hover { background: #38269f; } .btn.alt { background: var(--pale); color: var(--ink); } .btn.alt:hover { background: var(--line); }
-.desk { display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: start; } .desk h1 { font-size: 38px; margin-bottom: 18px; } .desk h2 { font-size: 24px; margin-bottom: 14px; }
-.queue li { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .queue b { font-size: 21px; } .queue small { display: block; font-size: 15px; }
-.queue em { font-style: normal; font-weight: 600; font-size: 15px; } .queue .prio em { background: var(--lime); padding: 3px 9px; border-radius: 7px; }
-.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.side { background: var(--white); border-radius: 22px; padding: 24px; } .side form { display: grid; gap: 13px; } .side label { display: grid; gap: 5px; font-weight: 500; } .side input[type=text] { padding: 13px; border: 2px solid var(--line); border-radius: 11px; width: 100%; } .side .check { display: flex; align-items: center; gap: 10px; } .check input { width: 22px; height: 22px; accent-color: var(--violet); }
-.tv { background: var(--ink); color: #fff; border-radius: 24px; padding: clamp(22px, 4vw, 56px); display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; min-height: 520px; align-items: center; }
-.tv p { font-size: 25px; } .tv .now { font-size: clamp(110px, 19vw, 250px); font-weight: 700; line-height: .95; color: var(--lime); letter-spacing: -.05em; } .tv h2 { font-size: clamp(28px, 4vw, 48px); } .tv h3 { font-size: 23px; margin-bottom: 12px; } .tv li { font-size: 30px; font-weight: 600; padding: 12px 0; border-top: 1px solid #473d80; display: flex; justify-content: space-between; }
-.week { display: grid; grid-template-columns: 74px repeat(5, minmax(135px, 1fr)); overflow-x: auto; background: var(--white); border-radius: 20px; } .week > * { padding: 9px; border-bottom: 1px solid var(--line); min-height: 58px; } .week h3 { font-size: 17px; align-self: center; } .week button { width: 100%; height: 100%; text-align: left; border-radius: 9px; padding: 8px 11px; font-size: 15px; } .week .free { border: 2px dashed var(--line); } .week .free:hover { background: var(--pale); } .week .busy { background: var(--pale); font-weight: 600; } .week .mine { background: var(--violet); color: #fff; font-weight: 600; }
-#agenda h1 { font-size: 38px; margin-bottom: 8px; } #agenda > p { margin-bottom: 20px; }
-@media (max-width: 860px) { .patient, .desk, .tv { grid-template-columns: 1fr; gap: 30px; } .phone { max-width: 380px; width: 100%; margin: 0 auto; } .tabs { margin: 0 -8px; } .tabs button { padding: 8px 10px; font-size: 15px; } }
+:root { --ink: #1a1147; --violet: #4b2fe0; --deep: #371fb4; --pale: #eceafb; --line: #d3cdf4; --lime: #c9ff4d; --nav: #fff; --nav-ink: #4d4675; --nav-on: #1a1147; --nav-on-ink: #fff; }
+body { background: #fff; color: var(--ink); font: 400 17px/1.45 Onest, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; } header strong { font-size: 26px; font-weight: 900; letter-spacing: -.045em; }
+.patient, .room { min-height: calc(100dvh - 114px); } .patient { background: var(--violet); color: #fff; overflow: hidden; } .patient .wrap { display: grid; grid-template-columns: 1fr 400px; gap: 60px; align-items: center; min-height: 660px; padding-block: 40px; } .patient h1 { font-size: clamp(56px, 6.8vw, 100px); } .patient .say { margin-top: 22px; font-size: 21px; max-width: 34ch; }
+.line { width: 100%; margin-top: 44px; overflow: visible; } .line g { transition: transform .5s; }
+.phone { padding: 24px; border-radius: 40px; background: #fff; color: var(--ink); border: 10px solid var(--ink); display: grid; gap: 14px; text-align: center; } .phone h2 { font-size: 20px; letter-spacing: -.02em; }
+.ring { position: relative; display: grid; place-items: center; } .ring svg { width: 100%; max-width: 270px; transform: rotate(-90deg); } .ring circle { fill: none; stroke: var(--pale); stroke-width: 17; } .ring .arc { stroke: var(--violet); stroke-linecap: round; transition: stroke-dashoffset .6s; }
+.place { position: absolute; font-weight: 600; line-height: 1.25; } .place b { display: block; font-size: 104px; font-weight: 900; line-height: .95; letter-spacing: -.06em; } .ring.go svg { visibility: hidden; } .ring.go { min-height: 270px; border-radius: 26px; background: var(--lime); } .ring.go .place b { font-size: 62px; padding: 6px 0 10px; }
+.btn { min-height: 54px; padding: 0 22px; border-radius: 14px; background: var(--violet); color: #fff; font-weight: 700; font-size: 18px; } .btn:hover { background: var(--deep); } .btn:disabled { opacity: .45; cursor: default; } .btn.alt { background: var(--pale); color: var(--ink); } .btn.alt:hover { background: var(--line); }
+#tip { font-weight: 600; font-size: 18px; }
+.desk { display: grid; grid-template-columns: 1fr 370px; gap: 56px; align-items: start; padding-block: 40px 80px; }
+.calling { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 28px; align-items: center; padding: 26px 30px; border-radius: 24px; background: var(--lime); } .calling b { font-size: 76px; font-weight: 900; line-height: .95; letter-spacing: -.06em; } .calling p { font-size: 20px; font-weight: 600; line-height: 1.3; } .calling div { display: grid; gap: 8px; } .calling .btn { background: var(--ink); } .calling .alt { background: #a9dc33; }
+.desk h1 { font-size: 40px; margin: 38px 0 8px; } .queue li { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); } .queue b { font-size: 27px; font-weight: 800; letter-spacing: -.04em; } .queue span { font-weight: 600; font-size: 18px; } .queue small { display: block; font-size: 15px; font-weight: 400; } .queue em { font-style: normal; font-weight: 700; font-size: 15px; } .queue .prio em { padding: 6px 12px; border-radius: 8px; background: var(--violet); color: #fff; }
+.side { padding: 28px; border-radius: 24px; background: var(--pale); } .side h2 { font-size: 28px; margin-bottom: 18px; } .side form { display: grid; gap: 14px; } .side label { display: grid; gap: 6px; font-weight: 600; } .side input[type=text] { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid var(--line); border-radius: 12px; background: #fff; font-size: 18px; } .side .check { display: flex; align-items: center; gap: 12px; min-height: 44px; } .check input { width: 26px; height: 26px; accent-color: var(--violet); }
+.room { background: #dcd8f3; padding-block: 44px 0; } .tv { display: grid; grid-template-columns: 1.75fr 1fr; overflow: hidden; background: var(--ink); color: #fff; border: 14px solid #0b0722; border-radius: 20px; } .tv > div { padding: clamp(24px, 4vw, 54px); } .tv .main { background: var(--violet); } .tv p { font-size: 27px; font-weight: 600; } .tv .now { font-size: clamp(130px, 21vw, 290px); font-weight: 900; line-height: .92; letter-spacing: -.075em; color: var(--lime); } .tv h2 { font-size: clamp(40px, 6vw, 84px); } .tv h3 { font-size: 27px; margin-bottom: 14px; } .tv li { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-top: 2px solid #392d78; font-size: 40px; font-weight: 800; letter-spacing: -.04em; } .tv li span { font-size: 18px; letter-spacing: 0; color: var(--lime); } .foot { width: 210px; height: 46px; margin: 0 auto; background: #0b0722; border-radius: 0 0 14px 14px; }
+.flash { animation: flash .5s 3; } @keyframes flash { 50% { background: var(--lime); color: var(--ink); } }
+.agenda { padding-block: 40px 80px; } .agenda h1 { font-size: clamp(38px, 5vw, 60px); } .agenda > p { margin: 12px 0 22px; } #pick { display: none; }
+.week { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)); gap: 7px; } .week h3 { font-size: 20px; padding: 10px 4px; letter-spacing: -.02em; } .week button { width: 100%; min-height: 60px; padding: 0 16px; border-radius: 12px; text-align: left; font-weight: 600; } .week .free { box-shadow: inset 0 0 0 2px var(--line); color: var(--violet); } .week .free:hover { background: var(--pale); } .week .busy { background: var(--pale); color: #4d4675; cursor: default; } .week .mine { background: var(--violet); color: #fff; }
+@media (max-width: 1000px) { .desk, .patient .wrap { grid-template-columns: minmax(0, 1fr); } .phone { width: 100%; max-width: 400px; margin: 0 auto; } }
+@media (max-width: 760px) {
+  header .wrap { min-height: 58px; } .patient .wrap { gap: 18px; min-height: 0; padding-block: 24px 28px; } .patient h1 { font-size: 11.6vw; } .patient .say { display: none; } .line { margin-top: 18px; } .phone { max-width: none; border: 0; border-radius: 26px; padding: 18px; gap: 12px; } .ring svg { max-width: 218px; } .place b { font-size: 88px; } .ring.go { min-height: 218px; }
+  .desk { gap: 34px; padding-block: 16px 34px; } .calling { grid-template-columns: auto 1fr; padding: 18px; gap: 12px 18px; } .calling b { font-size: 64px; } .calling p { font-size: 18px; } .calling div { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } .calling .btn { padding: 0 8px; font-size: 17px; } .desk h1 { font-size: 34px; margin-top: 28px; } .queue li { grid-template-columns: 68px 1fr auto; gap: 12px; } .side { margin-inline: -16px; border-radius: 0; padding: 28px 16px; }
+  .room { padding-block: 0; background: var(--ink); } .room .wrap { padding: 0; } .tv { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; } .tv > div { padding: 24px 16px; } .tv .now { font-size: 41vw; } .tv h2 { font-size: 54px; } .foot { display: none; }
+  .agenda { padding-block: 28px 30px; } #pick { display: flex; margin-bottom: 16px; } #pick button { background: var(--pale); } #pick [aria-pressed=true] { background: var(--violet); color: #fff; } .week { grid-template-columns: 50px minmax(0, 1fr); } .week .col:not(.sel), .week .top { display: none; } .week h3 { padding: 18px 0; }
+}
 </style>
 </head>
-<body data-demo="Fila virtual Já Te Chamo">
-<header class="top"><strong>Já Te Chamo</strong><nav class="tabs" aria-label="Visões da demonstração"><button data-view="paciente">Paciente</button><button data-view="recepcao">Recepção</button><button data-view="tv">TV da sala</button><button data-view="agenda">Agenda</button></nav></header>
+<body data-demo="Fila virtual Já Te Chamo" class="has-views">
+<header><div class="wrap"><strong>Já Te Chamo</strong><nav class="views" aria-label="Visões da demonstração"><button data-view="paciente" data-icon="phone">Paciente</button><button data-view="recepcao" data-icon="bell">Recepção</button><button data-view="tv" data-icon="tv">TV</button><button data-view="agenda" data-icon="calendar">Agenda</button></nav></div></header>
 <main>
-<section id="paciente" class="patient"><div><h1>Espere onde quiser. A gente te chama.</h1><p>O paciente lê o QR code na entrada, acompanha a vez pelo celular e volta na hora certa.</p></div><div class="phone"><h2>Clínica Boa Hora</h2><div class="place" id="place" aria-live="polite"></div><div class="dots" id="dots" aria-hidden="true"></div><p id="tip"></p><button class="btn" id="step">Simular a próxima chamada</button><button class="btn alt" id="late">Vou atrasar, passe um na frente</button></div></section>
-<section id="recepcao" class="desk" hidden><div><h1>Fila de agora</h1><div class="acts"><button class="btn" id="call">Chamar próximo</button><button class="btn alt" id="again">Chamar de novo</button></div><p id="current"></p><ol class="queue" id="queue"></ol></div><aside class="side"><h2>Colocar na fila</h2><form id="form"><label>Nome<input type="text" id="who" required maxlength="40" autocomplete="off"></label><label class="check"><input type="checkbox" id="prio">Atendimento prioritário</label><button class="btn">Gerar senha</button></form></aside></section>
-<section id="tv" hidden><div class="tv"><div aria-live="polite"><p>Senha</p><div class="now" id="now"></div><h2 id="room"></h2></div><div><h3>Próximas senhas</h3><ul id="next"></ul></div></div></section>
-<section id="agenda" hidden><h1>Agenda da Dra. Celina</h1><p>Clique em um horário livre para marcar. Clique de novo para desmarcar.</p><div class="week" id="week" tabindex="0" aria-label="Agenda da semana"></div></section>
+<section id="paciente" class="patient"><div class="wrap"><div><h1>Espere onde quiser.</h1><p class="say">O paciente lê o QR code na entrada, acompanha a vez pelo celular e volta na hora certa.</p><svg class="line" id="line" viewBox="0 0 620 150" aria-hidden="true"></svg></div>
+<div class="phone"><h2>Clínica Boa Hora</h2><div class="ring" id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle class="arc" id="arc" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="100"/></svg><div class="place" id="place" aria-live="polite"></div></div><p id="tip"></p><button class="btn" id="step">Simular próxima chamada</button><button class="btn alt" id="late">Vou atrasar um pouco</button></div></div></section>
+<section id="recepcao" class="wrap desk" hidden><div><div class="calling"><b id="code"></b><p id="current"></p><div><button class="btn" id="call">Chamar próximo</button><button class="btn alt" id="again">Repetir</button></div></div><h1>Na fila</h1><ol class="queue" id="queue"></ol></div><aside class="side"><h2>Colocar na fila</h2><form id="form"><label>Nome<input type="text" id="who" required maxlength="40" autocomplete="off"></label><label class="check"><input type="checkbox" id="prio">Atendimento prioritário</label><button class="btn">Gerar senha</button></form></aside></section>
+<section id="tv" class="room" hidden><div class="wrap"><div class="tv"><div class="main" id="screen" aria-live="polite"><p>Senha</p><div class="now" id="now"></div><h2 id="room"></h2></div><div><h3>A seguir</h3><ul id="next"></ul></div></div><div class="foot"></div></div></section>
+<section id="agenda" class="wrap agenda" hidden><h1>Agenda da Dra. Celina</h1><p>Toque em um horário livre para marcar.</p><div class="days" id="pick" role="group" aria-label="Dia"></div><div class="week" id="week"></div></section>
 </main>
 <script type="module">
-import { $, nextDays, shortDay, toast, views } from "../kit/kit.js";
+import { $, dayLabel, nextDays, shortDay, toast, views } from "../kit/kit.js";
 const MINUTES = 9;
 let count = 31, now = { code: "N26", who: "Otávio", room: 2 };
 let queue = [["N27", "Sílvia"], ["P05", "Seu Anselmo", true], ["N28", "Débora"], ["N29", "Marcos"], ["N30", "Você", false, true], ["N31", "Ivone"]].map(([code, who, prio, me]) => ({ code, who, prio, me }));
 const safe = (text) => { const box = document.createElement("i"); box.textContent = text; return box.innerHTML; };
+const person = (item, i) => {
+  const color = item.me ? "#c9ff4d" : "#8f7cf5";
+  return `<g transform="translate(${150 + i * 84} 0)"><circle cx="0" cy="62" r="19" fill="${color}"/><path d="M-27 138v-22a27 27 0 0 1 54 0v22z" fill="${color}"/>${item.me ? '<path d="M-32 4h64a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H8l-8 7-8-7h-24a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8z" fill="#fff"/><text y="25" text-anchor="middle" font-size="18" font-weight="800" fill="#1a1147">você</text>' : ""}</g>`;
+};
 function render() {
   const at = queue.findIndex((item) => item.me);
   const waiting = at >= 0;
-  $("#place").className = `place ${waiting ? "" : "go"}`;
-  $("#place").innerHTML = waiting ? `Sua posição<b>${at + 1}</b>cerca de ${(at + 1) * MINUTES} min` : now.me ? `É a sua vez<b>Sala ${now.room}</b>Senha ${now.code}` : "<b>Atendido</b>Obrigado pela visita";
-  $("#dots").innerHTML = waiting ? "<i></i>".repeat(at + 1) : "";
+  $("#ring").className = `ring ${waiting ? "" : "go"}`;
+  $("#arc").style.strokeDashoffset = waiting ? Math.min(92, (at / 5) * 100) : 0;
+  $("#place").innerHTML = waiting ? `Sua posição<b>${at + 1}</b>uns ${(at + 1) * MINUTES} min` : now.me ? `É a sua vez<b>Sala ${now.room}</b>Senha ${now.code}` : "<b>Pronto</b>Obrigado pela visita";
+  $("#line").innerHTML = `<path d="M0 138h620" stroke="#fff" stroke-width="4"/><path d="M14 136V22a8 8 0 0 1 8-8h62a8 8 0 0 1 8 8v114z" fill="#371fb4"/><path d="M26 136V26h42v110z" fill="${waiting ? "#5d43ec" : "#c9ff4d"}"/><circle cx="59" cy="84" r="4" fill="#1a1147"/>${queue.slice(0, 6).map(person).join("")}`;
   $("#tip").textContent = !waiting ? (now.me ? "Pode entrar." : "Entre na fila de novo pela recepção.") : at < 2 ? "Já pode voltar para a clínica." : "Dá tempo de tomar um café.";
   $("#late").disabled = !waiting || at === queue.length - 1;
-  $("#late").hidden = !waiting;
-  $("#current").textContent = `Em atendimento: ${now.code}, ${now.who}, sala ${now.room}`;
-  $("#queue").innerHTML = queue.map((item, i) => `<li class="${item.prio ? "prio" : ""}"><b>${item.code}</b><span>${safe(item.who)}<small>cerca de ${(i + 1) * MINUTES} min</small></span><em>${item.prio ? "Prioritário" : item.me ? "No celular" : ""}</em></li>`).join("") || "<li>Fila vazia.</li>";
+  $("#code").textContent = now.code;
+  $("#current").textContent = `${now.who}, na sala ${now.room}`;
+  $("#queue").innerHTML = queue.map((item, i) => `<li class="${item.prio ? "prio" : ""}"><b>${item.code}</b><span>${safe(item.who)}<small>uns ${(i + 1) * MINUTES} min</small></span><em>${item.prio ? "Prioritário" : item.me ? "No celular" : ""}</em></li>`).join("") || "<li>Fila vazia.</li>";
   $("#call").disabled = $("#step").disabled = !queue.length;
   $("#now").textContent = now.code;
   $("#room").textContent = `Sala ${now.room}`;
   $("#next").innerHTML = queue.slice(0, 4).map((item) => `<li>${item.code}<span>${item.prio ? "Prioritário" : ""}</span></li>`).join("");
 }
+function flash() {
+  $("#screen").classList.remove("flash");
+  requestAnimationFrame(() => $("#screen").classList.add("flash"));
+}
 function call() {
   if (!queue.length) return;
   now = { ...queue.shift(), room: (now.room % 3) + 1 };
   render();
+  flash();
   toast(now.me ? "Seu celular vibrou: é a sua vez." : `${now.code} chamado para a sala ${now.room}.`);
 }
 $("#step").addEventListener("click", call);
 $("#call").addEventListener("click", call);
-$("#again").addEventListener("click", () => toast(`${now.code} chamado de novo na TV e no celular.`));
+$("#again").addEventListener("click", () => { flash(); toast(`${now.code} chamado de novo na TV e no celular.`); });
 $("#late").addEventListener("click", () => {
   const at = queue.findIndex((item) => item.me);
   [queue[at], queue[at + 1]] = [queue[at + 1], queue[at]];
   render();
-  toast("Tudo bem. Você passou uma pessoa na frente.");
+  toast("Tudo bem. Você deixou uma pessoa passar.");
 });
 $("#form").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -95,9 +110,18 @@ $("#form").addEventListener("submit", (event) => {
 });
 const DAYS = nextDays(5), HOURS = ["8h", "9h", "10h", "11h", "14h", "15h", "16h"], NAMES = ["Rita A.", "Paulo N.", "Clara D.", "Jonas T."];
 const agenda = HOURS.map((_, h) => DAYS.map((__, d) => ((h * 3 + d * 2) % 5 < 2 ? NAMES[(h + d) % 4] : null)));
+let day = 0;
 function week() {
-  $("#week").innerHTML = `<span></span>${DAYS.map((day) => `<h3>${shortDay(day)}</h3>`).join("")}${HOURS.map((hour, h) => `<h3>${hour}</h3>${DAYS.map((_, d) => { const who = agenda[h][d]; return who && who !== "Você" ? `<div><button class="busy" disabled>${who}</button></div>` : `<div><button class="${who ? "mine" : "free"}" data-h="${h}" data-d="${d}">${who ? "Você" : "Livre"}</button></div>`; }).join("")}`).join("")}`;
+  $("#pick").innerHTML = DAYS.map((date, d) => `<button data-day="${d}" aria-pressed="${d === day}">${dayLabel(date)}</button>`).join("");
+  $("#week").innerHTML = `<span class="top"></span>${DAYS.map((date) => `<h3 class="top">${shortDay(date)}</h3>`).join("")}${HOURS.map((hour, h) => `<h3>${hour}</h3>${DAYS.map((_, d) => { const who = agenda[h][d]; return `<div class="col ${d === day ? "sel" : ""}">${who && who !== "Você" ? `<button class="busy" disabled>${who}</button>` : `<button class="${who ? "mine" : "free"}" data-h="${h}" data-d="${d}">${who ? "Você" : "Livre"}</button>`}</div>`; }).join("")}`).join("")}`;
 }
+$("#pick").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-day]");
+  if (!button) return;
+  day = +button.dataset.day;
+  week();
+  $(`[data-day="${day}"]`).focus();
+});
 $("#week").addEventListener("click", (event) => {
   const { h, d } = event.target.dataset;
   if (h === undefined) return;

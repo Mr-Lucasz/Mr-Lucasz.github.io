@@ -94,14 +94,27 @@ export const PRODUCTS = [
   {
     id: "aurea",
     name: "Áurea Moda",
-    audience: "Lojas de roupa de luxo",
+    audience: "Lojas de roupa e moda festa",
     category: "sales",
     status: "Protótipo navegável",
-    pitch: "Vitrine com cara de editorial, provador com hora marcada, aplicativo da cliente e da vendedora e painel da loja.",
+    pitch: "Vitrine de verão, festa e viagem, provador com hora marcada, aplicativo da cliente e da vendedora e painel da loja.",
     hint: "Use a barra no topo da demo para trocar entre loja, aplicativos e painel.",
     cover: "aurea.webp",
     demo: "/demos/aurea/",
     video: "demo-aurea.mp4",
+    wide: true,
+  },
+  {
+    id: "entrega",
+    name: "Falta Pouco",
+    audience: "Material de construção, móveis e elétrica",
+    category: "sales",
+    status: "Protótipo navegável",
+    pitch: "O cliente vê o que já chegou, o que falta e o dia de cada entrega. A loja organiza as cargas e o motorista confirma na porta.",
+    hint: "Na visão da loja, mande a carga da Marina para a rua e veja a casa dela se completar.",
+    cover: "entrega.webp",
+    demo: "/demos/entrega/",
+    video: "demo-entrega.mp4",
     wide: true,
   },
   {
@@ -325,6 +338,14 @@ export const SERVICES = [
   { name: "Automação de WhatsApp", detail: "Receber, organizar e distribuir contatos, com avisos automáticos para a equipe." },
   { name: "Inteligência artificial", detail: "Agentes que leem dados, geram relatórios e se conectam às ferramentas que você já usa." },
   { name: "Testes e qualidade", detail: "Automação de testes e análise de causa raiz para quem já tem um produto no ar." },
+];
+
+// Comparação com sistemas por assinatura. Sem preço da Prumo7: o visitante usa a própria mensalidade.
+export const COMPARISON = [
+  { topic: "Pagamento", subscription: "Mensalidade enquanto você usar, e ela costuma subir.", custom: "Projeto com valor combinado antes de começar. Depois, só a hospedagem e o suporte que você escolher." },
+  { topic: "Telas e regras", subscription: "Quase iguais para todos. Sua equipe se adapta ao sistema.", custom: "Feitas para o jeito que sua empresa já trabalha, com a sua marca." },
+  { topic: "Funções", subscription: "Um pacote pronto, com partes que você paga e não usa.", custom: "Só o que você precisa. Dá para começar pequeno e crescer em partes." },
+  { topic: "Mudanças", subscription: "Dependem dos planos de quem vende o sistema.", custom: "Você pede direto para quem construiu." },
 ];
 
 export const STEPS = [

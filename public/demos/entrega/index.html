@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pedido e entrega para lojas de material de construção, móveis e elétrica: o que já chegou, o que falta e o dia de cada entrega. Demonstração da Prumo7, com dados fictícios.">
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Falta Pouco | Demonstração Prumo7</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root { --ink: #10292b; --teal: #00676b; --deep: #004a4f; --brick: #ff6a35; --sun: #ffd84a; --sand: #f1eee7; --line: #d8d2c4; --ok: #14684a; --nav: #fff; --nav-ink: #41585a; --nav-on: #10292b; --nav-on-ink: #fff; }
+body { background: #fff; color: var(--ink); font: 400 17px/1.45 Rubik, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; } header strong { font-size: 26px; font-weight: 900; letter-spacing: -.045em; }
+.scene { background: var(--teal); color: #fff; overflow: hidden; } .scene .wrap { display: grid; grid-template-columns: 370px 1fr; gap: 20px 40px; align-items: end; padding-top: 44px; } .say { align-self: center; padding-bottom: 60px; } .say p:first-child { font-weight: 500; } .say h1 { font-size: clamp(58px, 6.4vw, 92px); margin: 10px 0 16px; } .say p { font-size: 20px; }
+.house { width: 100%; overflow: visible; } .ghost { fill: none; stroke: #7fc0bf; stroke-width: 3; stroke-dasharray: 9 8; } .grow { transition: opacity .6s, transform .6s; } .off { opacity: 0; transform: translateY(-26px); } #truck { transition: transform 1.2s cubic-bezier(.4, 0, .2, 1); }
+.next { background: var(--sun); } .next .wrap { display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; align-items: center; padding-block: 24px; } .next h2 { font-size: clamp(30px, 3.6vw, 46px); } .next p { margin-top: 7px; font-size: 18px; font-weight: 500; } .acts { display: flex; gap: 8px; }
+.btn { min-height: 54px; padding: 0 24px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.15; } .btn:hover { background: #24474a; } .btn.alt { background: #fff; color: var(--ink); } .btn.alt:hover { background: #fff6d2; } .btn:disabled { background: var(--ok); cursor: default; }
+#change { grid-column: 1 / -1; } #change p { margin: 0 0 10px; } #change .days button { background: #fff; } #change [aria-pressed=true] { background: var(--ink); color: #fff; }
+.list { padding-block: 48px 90px; } .list h2 { font-size: 42px; margin-bottom: 14px; }
+.items li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) 190px; gap: 6px 36px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); } .items h3 { font-size: 23px; letter-spacing: -.02em; } .items small { font-size: 16px; } .items i { display: block; height: 16px; margin-bottom: 6px; border-radius: 5px; background: var(--sand); overflow: hidden; } .items i::before { content: ""; display: block; width: var(--w); height: 100%; background: var(--brick); transition: width .7s; } .items .all i::before { background: var(--ok); }
+.when { justify-self: end; text-align: right; font-weight: 700; font-size: 18px; } .all .when { color: var(--ok); } .late .when { padding: 7px 13px; border-radius: 8px; background: var(--sand); }
+.shop { background: var(--ink); color: #fff; padding-block: 34px; } .shop h1 { font-size: 52px; margin-bottom: 22px; } .shop dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 64px; } .shop dd { font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -.05em; color: var(--sun); }
+.loads { display: grid; gap: 12px; padding-block: 30px 90px; } .loads li { display: grid; grid-template-columns: 116px 1fr auto 210px; gap: 8px 28px; align-items: center; padding: 20px 24px; border-radius: 16px; background: var(--sand); } .loads .mine { background: var(--sun); } .loads .day { font-weight: 800; font-size: 20px; line-height: 1.15; } .loads h3 { font-size: 23px; letter-spacing: -.02em; margin-bottom: 5px; } .loads .st { font-weight: 700; } .loads .btn { width: 100%; }
+.route { max-width: 760px; margin: 0 auto; padding: 36px 16px 90px; } .route h1 { font-size: clamp(42px, 6vw, 64px); margin-bottom: 26px; } .stop { position: relative; padding: 0 0 26px 62px; } .stop::before { content: attr(data-n); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 20px; } .stop:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 0; width: 6px; background: var(--line); } .stop.done::before { background: var(--ok); } .stop h2 { font-size: 30px; padding-top: 6px; } .stop > p { margin: 6px 0 14px; } .stop label { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 16px; margin-bottom: 6px; border-radius: 12px; background: var(--sand); font-weight: 600; cursor: pointer; } .stop input { flex: none; width: 28px; height: 28px; accent-color: var(--teal); } .stop .btn { width: 100%; margin-top: 8px; background: var(--brick); color: var(--ink); } .stop .btn:hover { background: #ff8559; } .stop.done .btn { background: var(--ok); color: #fff; }
+@media (max-width: 960px) { .loads li { grid-template-columns: 90px 1fr; } .loads .st { grid-column: 2; } .loads .btn { grid-column: 1 / -1; } .scene .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .say { padding: 0; } }
+@media (max-width: 760px) {
+  header .wrap { min-height: 58px; } .scene .wrap { padding-top: 24px; } .say h1 { font-size: 16.4vw; margin: 6px 0 8px; } .say p { font-size: 17px; } .house { width: calc(100% + 32px); margin: 4px -16px 0; max-width: none; }
+  .next .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px; } .acts { display: grid; grid-template-columns: 1fr 1fr; } .acts .btn { padding: 0 8px; font-size: 17px; } .list { padding-block: 32px 34px; } .list h2 { font-size: 35px; } .items li { grid-template-columns: 1fr auto; gap: 8px 14px; } .items h3 { font-size: 21px; } .items .bar { grid-area: 2 / 1 / 3 / 3; } .when { font-size: 16px; }
+  .shop { padding-block: 24px; } .shop h1 { font-size: 40px; } .shop dl { justify-content: space-between; gap: 10px; } .shop dd { font-size: 44px; } .shop dt { font-size: 15px; line-height: 1.2; } .loads { padding-block: 16px 30px; } .loads li { padding: 17px 16px; gap: 6px 14px; } .route { padding: 28px 16px 30px; } .stop { padding-left: 54px; }
+}
+</style>
+</head>
+<body data-demo="Pedido e entrega Falta Pouco" class="has-views">
+<header><div class="wrap"><strong>Falta Pouco</strong><nav class="views" aria-label="Visões da demonstração"><button data-view="cliente" data-icon="phone">Cliente</button><button data-view="loja" data-icon="board">Loja</button><button data-view="motorista" data-icon="truck">Motorista</button></nav></div></header>
+<main>
+<section id="cliente">
+  <div class="scene"><div class="wrap"><div class="say" aria-live="polite"><p>Pedido 4821, da Marina</p><h1 id="missing"></h1><p id="sub"></p></div>
+  <svg class="house" viewBox="0 0 860 400" role="img" aria-label="Casa que se completa conforme o pedido chega, com o caminhão da loja ao lado">
+    <defs><pattern id="brick" width="44" height="24" patternUnits="userSpaceOnUse"><rect width="44" height="24" fill="#f0ad87"/><path d="M1 1h20v10H1zM23 1h20v10H23zM-10 13h20v10h-20zM12 13h20v10H12zM34 13h20v10H34z" fill="#e2602f"/></pattern><pattern id="tile" width="36" height="22" patternUnits="userSpaceOnUse"><rect width="36" height="22" fill="#8c2f16"/><path d="M0 0h36v8a9 9 0 0 1-18 0 9 9 0 0 1-18 0z" fill="#b8431f"/></pattern><clipPath id="up"><rect id="wallclip" x="420" y="60" width="440" height="300"/></clipPath></defs>
+    <circle cx="742" cy="66" r="42" fill="#ffd84a"/><path d="M0 372h860v28H0z" fill="#004a4f"/>
+    <path class="ghost" d="M458 182h344v172H458zM430 182L630 72l200 110zM716 246h58v108h-58zM484 220h72v60h-72z"/>
+    <g id="walls" clip-path="url(#up)"><path d="M458 182h344v172H458z" fill="url(#brick)"/><path d="M582 226h112v128H582z" fill="#3a2119"/></g>
+    <path d="M446 352h368v20H446z" fill="#cfc9bb"/><path d="M446 352h368v7H446z" fill="#efeadd"/>
+    <g class="grow" data-part="roof"><path d="M430 186L630 70l200 116z" fill="url(#tile)"/><path d="M420 190L630 66l210 124" fill="none" stroke="#6d210d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g class="grow" data-part="doors"><path d="M714 244h62v108h-62z" fill="#fff"/><path d="M721 251h48v101h-48z" fill="#00676b"/><circle cx="760" cy="304" r="4" fill="#ffd84a"/><path d="M481 217h78v66h-78z" fill="#fff"/><path d="M488 224h29v52h-29zM523 224h29v52h-29z" fill="#9adadb"/><path d="M488 262l29-32v14l-29 32zM523 262l29-32v14l-29 32z" fill="#c9efef"/></g>
+    <g class="grow" data-part="light"><path d="M638 226v24" stroke="#fff" stroke-width="3"/><path d="M638 262l50 92H588z" fill="#ffd84a" opacity=".38"/><path d="M622 264a16 16 0 0 1 32 0z" fill="#ffd84a"/></g>
+    <g class="grow" data-part="sofa"><path d="M596 312a9 9 0 0 1 9-9h66a9 9 0 0 1 9 9v24h-84z" fill="#29a3a6"/><path d="M590 322a8 8 0 0 1 15 0v10h66v-10a8 8 0 0 1 15 0v26h-96z" fill="#4cc3c4"/></g>
+    <g id="truck"><ellipse cx="196" cy="374" rx="176" ry="7" fill="#00373b"/><path d="M28 206h212v132H28z" fill="#ff6a35"/><path d="M28 206h212v14H28z" fill="#ff9269"/><path d="M28 318h212v20H28z" fill="#c9461a"/><text x="134" y="281" text-anchor="middle" font-size="33" font-weight="900" letter-spacing="-1.500" fill="#fff">Falta Pouco</text><path d="M246 238h62a14 14 0 0 1 12 7l30 47a14 14 0 0 1 2 8v38H246z" fill="#fff"/><path d="M262 252h42a6 6 0 0 1 5 3l21 35h-68z" fill="#10292b"/><path d="M280 252h16l-20 38h-14v-4z" fill="#365254"/><path d="M246 318h106v20H246z" fill="#d9d4c8"/><path d="M338 304h14v13h-14z" fill="#ffd84a"/><g fill="#10292b"><circle cx="84" cy="342" r="31"/><circle cx="300" cy="342" r="31"/></g><g fill="#cfc9bb"><circle cx="84" cy="342" r="14"/><circle cx="300" cy="342" r="14"/></g></g>
+  </svg></div></div>
+  <div class="next"><div class="wrap"><div aria-live="polite"><h2 id="nextday"></h2><p id="nextwhat"></p></div><div class="acts" id="acts"><button class="btn" id="home">Vou estar em casa</button><button class="btn alt" id="swap" aria-expanded="false">Trocar o dia</button></div><div id="change" hidden><p>Qual dia fica melhor?</p><div class="days" id="days"></div></div></div></div>
+  <div class="wrap list"><h2>Seu pedido</h2><ul class="items" id="items"></ul></div>
+</section>
+<section id="loja" hidden><div class="shop"><div class="wrap"><h1>Entregas</h1><dl><div><dt>Para entregar</dt><dd id="n1"></dd></div><div><dt>Na rua</dt><dd id="n2"></dd></div><div><dt>Sem dia marcado</dt><dd id="n3"></dd></div></dl></div></div><ul class="wrap loads" id="loads"></ul></section>
+<section id="motorista" class="route" hidden><h1 id="routeday"></h1><ol id="stops"></ol></section>
+</main>
+<script type="module">
+import { $, $$, dayLabel, nextDays, shortDay, toast, views } from "../kit/kit.js";
+const DAYS = nextDays(6);
+const number = (value) => value.toLocaleString("pt-BR");
+// Pedido da Marina: `got` já foi entregue; o resto está dividido nas cargas abaixo.
+const ITEMS = [
+  { id: "ferro", name: "Ferro 10 mm", unit: "barras", total: 40, got: 40 },
+  { id: "cimento", name: "Cimento", unit: "sacos", total: 50, got: 50 },
+  { id: "tijolo", name: "Tijolo", many: "tijolos", unit: "peças", total: 2000, got: 1200 },
+  { id: "telha", name: "Telha de barro", many: "telhas", unit: "peças", total: 1100, got: 0 },
+  { id: "porta", name: "Porta e janelas", load: "porta e janelas", unit: "peças", total: 3, got: 0 },
+  { id: "luz", name: "Fio e lâmpadas", load: "fio e lâmpadas", unit: "peças", total: 15, got: 0 },
+  { id: "sofa", name: "Sofá de 3 lugares", load: "sofá de 3 lugares", unit: "peça", total: 1, got: 0 },
+];
+// Estado da carga: 0 separada, 1 na rua, 2 entregue. Sem `day`, ainda não tem data.
+const loads = [
+  { id: 1, who: "Marina", place: "Rua das Mangueiras, 120", mine: true, day: 0, state: 0, items: [["tijolo", 800], ["telha", 1100]] },
+  { id: 2, who: "Seu Raimundo", place: "Rua do Açude, 45", day: 0, state: 0, text: ["32 caixas de piso", "10 sacos de argamassa"] },
+  { id: 3, who: "Marina", place: "Rua das Mangueiras, 120", mine: true, day: 2, state: 0, items: [["porta", 3], ["luz", 15]] },
+  { id: 4, who: "Dona Célia", place: "Travessa Ipê, 8", day: 3, state: 0, text: ["Guarda-roupa de 6 portas", "Mesa com 4 cadeiras"] },
+  { id: 5, who: "Marina", place: "Rua das Mangueiras, 120", mine: true, day: null, state: 0, items: [["sofa", 1]], wait: "Chega da fábrica" },
+];
+const item = (id) => ITEMS.find((entry) => entry.id === id);
+const lines = (load) => load.text ?? load.items.map(([id, amount]) => item(id).load ?? `${number(amount)} ${item(id).many}`);
+const dayOf = (load) => (load.day === null ? "Sem dia" : shortDay(DAYS[load.day]));
+const byDay = (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.id - b.id;
+const upcoming = () => loads.filter((load) => load.mine && load.state < 2).sort(byDay)[0];
+let confirmed = false;
+function client() {
+  const missing = ITEMS.filter((entry) => entry.got < entry.total).length;
+  const next = upcoming();
+  $("#missing").textContent = missing ? `${missing === 1 ? "Falta" : "Faltam"} ${missing} ${missing === 1 ? "item" : "itens"}` : "Chegou tudo";
+  $("#sub").textContent = missing ? `${ITEMS.length - missing} dos ${ITEMS.length} já estão com você.` : "Os 7 itens do pedido foram entregues.";
+  $("#nextday").textContent = !next ? "Pedido completo" : next.state === 1 ? "O caminhão está a caminho" : next.day === null ? "Falta marcar o último dia" : `Próxima entrega: ${dayOf(next)}`;
+  $("#nextwhat").textContent = next ? `Vem: ${lines(next).join(", ")}${next.day === null ? ". A loja avisa quando chegar da fábrica." : ", entre 8h e 12h"}` : "Obrigado por comprar com a gente.";
+  $("#acts").hidden = !next || next.state === 1 || next.day === null;
+  $("#home").disabled = confirmed;
+  $("#home").textContent = confirmed ? "Presença confirmada" : "Vou estar em casa";
+  if (next) $("#days").innerHTML = DAYS.map((date, i) => `<button data-day="${i}" aria-pressed="${i === next.day}">${dayLabel(date)}</button>`).join("");
+  $("#items").innerHTML = ITEMS.map((entry) => {
+    const load = loads.filter((one) => one.state < 2 && one.items?.some(([id]) => id === entry.id)).sort(byDay)[0];
+    const when = !load ? "Entregue" : load.state === 1 ? "Na rua" : load.day === null ? load.wait : `Chega ${dayOf(load)}`;
+    return `<li class="${load ? "" : "all"} ${load?.day === null ? "late" : ""}"><h3>${entry.name}</h3><div class="bar"><i style="--w:${(entry.got / entry.total) * 100}%"></i><small>${entry.got === entry.total ? `${number(entry.total)} ${entry.unit}` : `${number(entry.got)} de ${number(entry.total)} ${entry.unit}`}</small></div><span class="when">${when}</span></li>`;
+  }).join("");
+  const share = item("tijolo").got / item("tijolo").total;
+  $("#wallclip").setAttribute("y", 354 - 172 * share);
+  const parts = { roof: "telha", doors: "porta", light: "luz", sofa: "sofa" };
+  $$("[data-part]").forEach((part) => part.classList.toggle("off", !item(parts[part.dataset.part]).got));
+  $("#truck").style.transform = next?.state === 1 ? "translateX(52px)" : "none";
+}
+function shop() {
+  const open = loads.filter((load) => load.state < 2);
+  $("#n1").textContent = open.length;
+  $("#n2").textContent = open.filter((load) => load.state === 1).length;
+  $("#n3").textContent = open.filter((load) => load.day === null).length;
+  $("#loads").innerHTML = [...loads].sort((a, b) => (a.state === 2) - (b.state === 2) || byDay(a, b)).map((load) => {
+    const state = load.state === 2 ? "Entregue" : load.state === 1 ? "Na rua" : load.day === null ? load.wait : "Separado";
+    const action = load.state === 2 ? "" : load.day === null ? "Chegou, marcar dia" : load.state === 0 ? "Saiu para entrega" : "Confirmar entrega";
+    return `<li class="${load.mine && load.state < 2 ? "mine" : ""}"><span class="day">${dayOf(load)}</span><div><h3>${load.who}</h3>${lines(load).join(", ")}</div><span class="st">${state}</span>${action ? `<button class="btn" data-load="${load.id}">${action}</button>` : "<span></span>"}</li>`;
+  }).join("");
+}
+function route() {
+  const day = Math.min(...loads.filter((load) => load.state < 2 && load.day !== null).map((load) => load.day), DAYS.length - 1);
+  const stops = loads.filter((load) => load.day === day);
+  $("#routeday").textContent = stops.some((load) => load.state < 2) ? `Rota de ${shortDay(DAYS[day])}` : "Rota concluída";
+  $("#stops").innerHTML = stops.map((load, i) => `<li class="stop ${load.state === 2 ? "done" : ""}" data-n="${i + 1}"><h2>${load.who}</h2><p>${load.place}</p>${lines(load).map((line) => `<label><input type="checkbox" ${load.state === 2 ? "checked disabled" : ""}>${line[0].toUpperCase()}${line.slice(1)}</label>`).join("")}<button class="btn" data-done="${load.id}" ${load.state === 2 ? "disabled" : ""}>${load.state === 2 ? "Entregue" : "Entreguei tudo"}</button></li>`).join("");
+}
+function render() { client(); shop(); route(); }
+function deliver(load) {
+  load.state = 2;
+  load.items?.forEach(([id, amount]) => { item(id).got += amount; });
+  if (load.mine) confirmed = false;
+  $("#change").hidden = true;
+  render();
+  toast(load.mine ? "Entregue. Veja a casa da Marina na visão do cliente." : `Entrega de ${load.who} concluída.`);
+}
+$("#home").addEventListener("click", () => { confirmed = true; render(); toast("Combinado. A loja e o motorista já sabem."); });
+$("#swap").addEventListener("click", () => { $("#change").hidden = !$("#change").hidden; $("#swap").setAttribute("aria-expanded", !$("#change").hidden); });
+$("#days").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-day]");
+  if (!button) return;
+  const load = upcoming();
+  load.day = +button.dataset.day;
+  confirmed = false;
+  $("#change").hidden = true;
+  $("#swap").setAttribute("aria-expanded", false);
+  render();
+  toast(`Pronto. Essa entrega agora é ${dayOf(load)}.`);
+});
+$("#loads").addEventListener("click", (event) => {
+  const load = loads.find((one) => one.id === +event.target.dataset.load);
+  if (!load) return;
+  if (load.state === 1) return deliver(load);
+  if (load.day === null) load.day = 5;
+  else load.state = 1;
+  render();
+  toast(load.state === 1 ? `${load.who} recebeu o aviso: saiu para entrega.` : `${load.who} recebeu o aviso: chega ${dayOf(load)}.`);
+});
+$("#stops").addEventListener("click", (event) => {
+  const load = loads.find((one) => one.id === +event.target.dataset.done);
+  if (!load) return;
+  if ([...event.target.parentElement.querySelectorAll("input")].some((input) => !input.checked)) return toast("Confira e marque cada item antes.");
+  deliver(load);
+});
+render();
+views();
+</script>
+</body>
+</html>

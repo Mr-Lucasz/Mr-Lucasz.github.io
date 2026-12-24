@@ -11,97 +11,89 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
-:root { --ink: #14251d; --leaf: #1d4a37; --rust: #cf4a17; --sand: #f3ecdd; --line: #d5cab2; }
-body { background: var(--sand); color: var(--ink); font: 400 17px/1.5 Archivo, sans-serif; }
-h1, h2, h3, .price { font-stretch: 118%; font-weight: 800; line-height: 1.04; letter-spacing: -.02em; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
-.hero { background: var(--leaf); color: var(--sand); padding: 26px 0 0; }
-.hero nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 600; }
-.hero nav strong { font-size: 25px; font-stretch: 118%; font-weight: 900; }
-.hero .in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: end; padding-top: 44px; }
-.hero h1 { font-size: clamp(40px, 5.6vw, 76px); padding-bottom: 20px; }
-.hero p { max-width: 38ch; font-size: 19px; padding-bottom: 44px; }
-.hero img { width: 100%; height: 400px; object-fit: cover; object-position: 50% 60%; border-radius: 14px 14px 0 0; }
-.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 18px 40px; padding: 30px 0 24px; }
-.pick { display: flex; gap: 8px; }
-.pick button { padding: 10px 18px; border: 2px solid var(--ink); border-radius: 99px; font-weight: 700; }
-.pick [aria-pressed=true] { background: var(--ink); color: var(--sand); }
-.filters label { display: grid; gap: 4px; font-weight: 600; min-width: min(300px, 100%); }
-input[type=range] { width: 100%; accent-color: var(--rust); height: 28px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 34px 26px; padding-bottom: 80px; }
-.car { text-align: left; display: block; width: 100%; padding: 0; }
-.car img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
-.car h3 { font-size: 23px; margin-top: 14px; }
-.car p { color: #4b5a50; }
-.price { font-size: 27px; color: var(--rust); margin-top: 5px; display: block; }
-.car:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
-dialog { width: min(960px, 96vw); border-radius: 16px; background: #fffaf0; }
-.sim { display: grid; grid-template-columns: 1fr 1fr; }
-.sim > img { width: 100%; height: 100%; object-fit: cover; }
-.sim form { padding: 28px; display: grid; gap: 15px; }
-.sim h2 { font-size: 32px; }
-.sim label { display: grid; gap: 4px; font-weight: 600; }
-.sim output { font-weight: 800; color: var(--rust); }
-.sim select, .sim input[type=number] { width: 100%; padding: 11px; border: 2px solid var(--line); border-radius: 8px; background: #fff; }
-.trade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px; background: var(--sand); border-radius: 10px; }
-.trade p { grid-column: 1 / -1; }
-.check { display: flex !important; grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px !important; }
-.check input { width: 22px; height: 22px; accent-color: var(--rust); }
-.result { padding-top: 14px; border-top: 3px solid var(--ink); }
-.result .price { font-size: 40px; }
-.send { padding: 15px; background: var(--rust); color: #fff; border-radius: 10px; font-weight: 700; font-size: 18px; }
-.close { position: absolute; right: 14px; top: 14px; padding: 7px 14px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; }
-small { font-size: 14px; color: #4b5a50; }
-@media (max-width: 760px) { .hero .in, .sim { grid-template-columns: 1fr; gap: 0; } .hero img { height: 230px; } .hero p { padding-bottom: 26px; } .sim > img { height: 170px; } .sim form { padding: 20px; } }
+:root { --ink: #10231a; --leaf: #12402d; --sun: #ff6a1f; --paper: #fff; --soft: #eef0ea; --line: #d3d8cd; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.45 Archivo, sans-serif; }
+h1, h2, h3, .price { font-stretch: 78%; font-weight: 850; line-height: .95; letter-spacing: -.015em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+.hero { background: var(--leaf); color: #fff; }
+.hero nav { display: flex; justify-content: space-between; align-items: center; min-height: 68px; font-weight: 600; } .hero nav strong { font-size: 27px; font-stretch: 78%; font-weight: 850; } .hero nav a { padding: 12px 0; }
+.hero h1 { font-size: clamp(62px, 9.3vw, 121px); text-align: center; padding-top: 10px; white-space: nowrap; }
+.swap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.swap figure { position: relative; margin: 0; overflow: hidden; border-radius: 18px 18px 0 0; } .swap img { width: 100%; height: clamp(190px, 31vw, 400px); object-fit: cover; }
+.swap figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 14px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; }
+.swap svg { position: absolute; z-index: 1; left: 50%; top: 50%; width: clamp(62px, 9vw, 116px); transform: translate(-50%, -50%); }
+.bar { position: sticky; top: 0; z-index: 10; background: var(--sun); } .bar .wrap { display: grid; grid-template-columns: auto minmax(180px, 340px) 1fr; align-items: center; gap: 8px 34px; padding-block: 10px; }
+.pick { display: flex; gap: 6px; } .pick button { min-height: 46px; padding: 0 20px; border-radius: 10px; font-weight: 700; } .pick [aria-pressed=true] { background: var(--ink); color: #fff; }
+.bar label { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; font-weight: 700; white-space: nowrap; } .bar input { --fill: #10231a; } #found { justify-self: end; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 34px 20px; padding-block: 34px 80px; }
+.car { grid-column: span 4; padding: 0; text-align: left; } .car:nth-child(1), .car:nth-child(2) { grid-column: span 6; }
+.car figure { position: relative; margin: 0; overflow: hidden; border-radius: 16px; background: var(--soft); } .car img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s; } .car:nth-child(-n+2) img { aspect-ratio: 16 / 9.4; } .car:hover img { transform: scale(1.04); }
+.car > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding-top: 13px; align-items: baseline; } .car h3 { font-size: 27px; } .car .price { font-size: 30px; } .car p { color: #46564c; } .car p:last-child { text-align: right; font-weight: 600; color: #b23c00; }
+dialog { width: min(1000px, 96vw); border-radius: 20px; background: #fff; }
+.sim { display: grid; grid-template-columns: 1fr 1.05fr; } .sim > img { width: 100%; height: 100%; object-fit: cover; }
+.sim form { display: grid; gap: 12px; padding: 26px 28px 0; } .sim h2 { font-size: 40px; padding-right: 90px; }
+.sim label { display: grid; gap: 2px; font-weight: 600; } .sim label > span { display: flex; justify-content: space-between; } .sim output { font-weight: 800; } .sim input[type=range] { --fill: #ff6a1f; height: 38px; }
+.sim select, .sim input[type=number] { min-height: 48px; width: 100%; padding: 0 12px; border: 2px solid var(--line); border-radius: 10px; background: #fff; }
+.trade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; background: var(--soft); border-radius: 14px; } .trade > :nth-child(n+3) { grid-column: 1 / -1; } .trade p { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; } .trade p output { font-size: 24px; color: #14683f; }
+.sim .check { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .check input { width: 24px; height: 24px; accent-color: #12402d; }
+.months { display: flex; gap: 6px; } .months label { position: relative; flex: 1; } .months input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .months span { display: grid !important; place-content: center; min-height: 46px; border-radius: 10px; background: var(--soft); } .months input:checked + span { background: var(--ink); color: #fff; } .months input:focus-visible + span { outline: 3px solid #1a5fd0; }
+.result { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; margin: 4px -28px 0; padding: 14px 28px; background: var(--leaf); color: #fff; } .result .price { font-size: 44px; } .send { grid-area: 1 / 2 / 3 / 3; min-height: 54px; padding: 0 22px; border-radius: 12px; background: var(--sun); color: var(--ink); font-weight: 800; }
+.sim small { font-size: 14px; color: #46564c; } .close { position: absolute; z-index: 2; right: 16px; top: 16px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; }
+@media (max-width: 1000px) { .car { grid-column: span 6; } .bar .wrap { grid-template-columns: auto 1fr; } #found { display: none; } }
+@media (max-width: 760px) {
+  .hero nav { min-height: 56px; } .hero h1 { font-size: 21.5vw; white-space: normal; text-align: left; line-height: .86; padding-top: 6px; } .swap { gap: 6px; margin: 20px -16px 0; } .swap figure { border-radius: 0; } .swap img { height: 58vw; } .swap figcaption { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 15px; }
+  .bar .wrap { grid-template-columns: 1fr; gap: 0; padding-block: 8px 2px; } .pick button { flex: 1; padding: 0; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 18px 50px; } .car, .car:nth-child(-n+2) { grid-column: auto; } .car figure { margin-inline: -16px; border-radius: 0; } .car img { aspect-ratio: 4 / 3 !important; } .car h3 { font-size: 25px; } .car .price { font-size: 28px; }
+  dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 20px 20px 0 0; max-height: 94dvh; } .sim { grid-template-columns: minmax(0, 1fr); } .sim > img { height: 148px; } .sim form { padding: 18px 16px 0; } .sim h2 { font-size: 33px; padding: 0; } .result { margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); } .result .price { font-size: 35px; } .send { padding: 0 16px; }
+}
 </style>
 </head>
 <body data-demo="Garagem Pátio Sabiá">
-<header class="hero"><div class="wrap"><nav><strong>Pátio Sabiá</strong><a href="#estoque">Ver estoque</a></nav><div class="in"><div><h1>Traga o seu. Leve outro.</h1><p>Carros e motos revisados. Escolha, diga o que tem para trocar e veja a parcela na hora.</p></div><img src="jipe-vermelho.webp" alt="Jipe vermelho estacionado"></div></div></header>
-<main class="wrap" id="estoque">
-  <div class="filters"><div class="pick" role="group" aria-label="Tipo de veículo"><button data-type="">Tudo</button><button data-type="carro">Carros</button><button data-type="moto">Motos</button></div><label><span>Até <output id="maxout"></output></span><input type="range" id="max" min="15000" max="190000" step="5000" value="190000"></label><p id="found" aria-live="polite"></p></div>
-  <div class="grid" id="grid"></div>
-</main>
-<dialog id="sim" aria-labelledby="simname"><div class="sim"><img id="simimg" alt=""><form id="form"><button type="button" class="close" id="close">Fechar</button><div><h2 id="simname"></h2><p id="siminfo"></p></div>
+<header class="hero"><div class="wrap"><nav><strong>Pátio Sabiá</strong><a href="#estoque">Ver estoque</a></nav><h1>Traga o seu. Leve outro.</h1><div class="swap"><figure><img src="hatch-branco.webp" alt="Hatch branco usado"><figcaption>O seu</figcaption></figure><figure><img src="jipe-vermelho.webp" alt="Jipe vermelho"><figcaption>O próximo</figcaption></figure><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ff6a1f"/><path d="M24 40h46M58 26l14 14-14 14M76 62H30M42 48L28 62l14 14" fill="none" stroke="#10231a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></header>
+<main id="estoque"><div class="bar"><div class="wrap"><div class="pick" role="group" aria-label="Tipo de veículo"><button data-type="">Tudo</button><button data-type="carro">Carros</button><button data-type="moto">Motos</button></div><label><span>Até <output id="maxout"></output></span><input type="range" id="max" min="15000" max="190000" step="5000" value="190000"></label><p id="found" aria-live="polite"></p></div></div><div class="wrap grid" id="grid"></div></main>
+<dialog id="sim" aria-labelledby="simname"><button type="button" class="close" id="close">Fechar</button><div class="sim"><img id="simimg" alt=""><form id="form"><div><h2 id="simname"></h2><p id="siminfo"></p></div>
 <label class="check"><input type="checkbox" id="has" checked> Tenho um veículo para trocar</label>
-<div class="trade" id="trade"><label>Tipo<select id="kind"><option value="58000">Hatch</option><option value="72000">Sedã</option><option value="98000">SUV</option><option value="17000">Moto</option></select></label><label>Ano<input type="number" id="year" min="2008" max="2026" value="2018"></label><label style="grid-column:1/-1"><span>Quilometragem <output id="kmout"></output></span><input type="range" id="km" min="0" max="200000" step="5000" value="80000"></label><p>Avaliação estimada: <output id="tradeout"></output></p></div>
+<div class="trade" id="trade"><label>Tipo<select id="kind"><option value="58000">Hatch</option><option value="72000">Sedã</option><option value="98000">SUV</option><option value="17000">Moto</option></select></label><label>Ano<input type="number" inputmode="numeric" id="year" min="2008" max="2026" value="2018"></label><label><span>Rodou <output id="kmout"></output></span><input type="range" id="km" min="0" max="200000" step="5000" value="80000"></label><p>Vale cerca de <output id="tradeout"></output></p></div>
 <label><span>Entrada em dinheiro <output id="downout"></output></span><input type="range" id="down" min="0" max="60000" step="1000" value="10000"></label>
-<label>Parcelas<select id="months"><option>12</option><option>24</option><option>36</option><option selected>48</option><option>60</option></select></label>
-<div class="result" aria-live="polite"><span id="resline"></span><span class="price" id="res"></span><small>Simulação com juros de 1,79% ao mês. A avaliação final é feita na garagem.</small></div>
-<button class="send">Reservar visita</button></form></div></dialog>
+<div class="months" id="months" role="radiogroup" aria-label="Número de parcelas"></div><small>Simulação com juros de 1,79% ao mês. A avaliação final é feita na garagem.</small>
+<div class="result"><span id="resline"></span><span class="price" id="res" aria-live="polite"></span><button class="send">Reservar visita</button></div></form></div></dialog>
 <script type="module">
-import { $, $$, money, toast } from "../kit/kit.js";
+import { $, $$, money, paintRanges, toast } from "../kit/kit.js";
 const STOCK = [
-  { img: "hatch-grafite", name: "Hatch turbo grafite", type: "carro", year: 2021, km: 38000, price: 112900 },
   { img: "jipe-vermelho", name: "Jipe 4x4 vermelho", type: "carro", year: 2017, km: 71000, price: 184900 },
+  { img: "hatch-grafite", name: "Hatch turbo grafite", type: "carro", year: 2021, km: 38000, price: 112900 },
   { img: "esportiva", name: "Esportiva 600", type: "moto", year: 2012, km: 29000, price: 38900 },
   { img: "hatch-branco", name: "Hatch 2.0 branco", type: "carro", year: 2013, km: 94000, price: 56900 },
   { img: "scooter", name: "Scooter 110", type: "moto", year: 2023, km: 8200, price: 15900 },
   { img: "suv-preto", name: "SUV V6 preto", type: "carro", year: 2012, km: 118000, price: 89900 },
   { img: "custom", name: "Custom 250", type: "moto", year: 2016, km: 33000, price: 21900 },
 ];
+const RATE = 0.0179;
 let type = "", chosen;
 const thousands = (n) => n.toLocaleString("pt-BR");
+const installment = (value, n) => (value * RATE) / (1 - (1 + RATE) ** -n);
 function list() {
   const max = +$("#max").value;
   const found = STOCK.filter((car) => (!type || car.type === type) && car.price <= max);
   $("#maxout").textContent = money(max, 0);
-  $("#found").textContent = found.length ? `${found.length} no pátio` : "Nada nesse valor. Aumente o limite.";
+  $("#found").textContent = `${found.length} no pátio`;
   $$("[data-type]").forEach((button) => button.setAttribute("aria-pressed", button.dataset.type === type));
-  $("#grid").innerHTML = found.map((car) => `<button class="car" data-img="${car.img}"><img src="${car.img}.webp" alt="" loading="lazy"><h3>${car.name}</h3><p>${car.year}, ${thousands(car.km)} km</p><span class="price">${money(car.price, 0)}</span></button>`).join("");
+  $("#grid").innerHTML = found.map((car) => `<button class="car" data-img="${car.img}"><figure><img src="${car.img}.webp" alt="" loading="lazy"></figure><div><h3>${car.name}</h3><span class="price">${money(car.price, 0)}</span><p>${car.year}, ${thousands(car.km)} km</p><p>60x de ${money(installment(car.price * 0.8, 60), 0)}</p></div></button>`).join("") || "<p>Nada nesse valor. Aumente o limite.</p>";
 }
 function simulate() {
   const has = $("#has").checked;
   const age = Math.max(0, 2026 - $("#year").value);
   const trade = has ? Math.round(($("#kind").value * 0.93 ** age * (1 - $("#km").value / 550000) * 1.35) / 100) * 100 : 0;
-  const down = +$("#down").value, n = +$("#months").value, rate = 0.0179;
+  const down = +$("#down").value, n = +$("#months input:checked").value;
   const rest = Math.max(0, chosen.price - trade - down);
   $("#trade").hidden = !has;
   $("#kmout").textContent = `${thousands(+$("#km").value)} km`;
   $("#tradeout").textContent = money(trade, 0);
   $("#downout").textContent = money(down, 0);
-  $("#resline").textContent = rest ? `${n} parcelas de` : "Sua troca e entrada cobrem o valor";
-  $("#res").textContent = rest ? money((rest * rate) / (1 - (1 + rate) ** -n)) : `Volta ${money(trade + down - chosen.price, 0)}`;
+  $("#resline").textContent = rest ? `${n} parcelas de` : "Você ainda recebe";
+  $("#res").textContent = money(rest ? installment(rest, n) : trade + down - chosen.price, 0);
 }
+$("#months").innerHTML = [12, 24, 36, 48, 60].map((n) => `<label><input type="radio" name="months" value="${n}" ${n === 48 ? "checked" : ""}><span>${n}x</span></label>`).join("");
 $("#max").addEventListener("input", list);
 $(".pick").addEventListener("click", (event) => { if (event.target.dataset.type !== undefined) { type = event.target.dataset.type; list(); } });
 $("#grid").addEventListener("click", (event) => {
@@ -113,10 +105,13 @@ $("#grid").addEventListener("click", (event) => {
   $("#siminfo").textContent = `${chosen.year}, ${thousands(chosen.km)} km, ${money(chosen.price, 0)}`;
   simulate();
   $("#sim").showModal();
+  $("#sim").scrollTop = 0;
+  paintRanges();
 });
 $("#form").addEventListener("input", simulate);
 $("#form").addEventListener("submit", (event) => { event.preventDefault(); $("#sim").close(); toast(`Visita reservada para ver: ${chosen.name}.`); });
 $("#close").addEventListener("click", () => $("#sim").close());
+$("#sim").addEventListener("click", (event) => { if (event.target === $("#sim")) $("#sim").close(); });
 list();
 </script>
 </body>

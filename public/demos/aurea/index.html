@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/prumo7.svg">
 <title>Áurea Moda | Demonstração Prumo7</title>
-<meta name="description" content="Loja de roupa de luxo com provador privativo. Demonstração da Prumo7 com marca e dados fictícios." />
+<meta name="description" content="Loja de roupa de verão e festa, com provador privativo. Demonstração da Prumo7 com marca e dados fictícios." />
 <meta name="robots" content="noindex" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,9 +37,8 @@ header nav a:hover, .bag:hover { color: var(--gold-ink); }
 .mark { font: 400 1.75rem/1 var(--display); letter-spacing: .12em; text-decoration: none; margin-right: -.12em; }
 .bag { justify-self: end; min-height: 44px; padding-inline: .4rem; }
 
-.hero { position: relative; background: #7b5f3b; color: #fff; overflow: hidden; }
-.hero img { height: min(84vh, 860px); object-position: 50% 24%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 20 12 / .72), rgb(29 20 12 / .1) 62%); }
+.hero { position: relative; background: #dca351; color: var(--ink); overflow: hidden; }
+.hero img { width: 62%; height: min(84vh, 860px); margin-left: auto; object-position: 50% 12%; mask-image: linear-gradient(90deg, transparent, #000 34%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); }
 .hero div { position: absolute; z-index: 1; left: max(1.5rem, calc(50vw - 680px)); bottom: clamp(2rem, 7vw, 5.5rem); width: min(38rem, 100% - 3rem); }
 .hero h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: .95; }
 .hero p { margin: 1.4rem 0 2rem; font-size: 1.15rem; max-width: 27rem; }
@@ -53,6 +52,10 @@ header nav a:hover, .bag:hover { color: var(--gold-ink); }
 
 .collection { padding-block: clamp(4rem, 9vw, 8rem); }
 .collection > .wrap > p { margin-top: 1rem; max-width: 32rem; color: var(--soft); font-size: 1.08rem; }
+.tabs { display: flex; gap: .5rem; margin-top: 2rem; }
+.tabs button { min-height: 50px; padding: 0 1.7rem; border: 1px solid #b6afa6; font-weight: 500; }
+.tabs button:hover { border-color: var(--ink); }
+.tabs [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .looks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4.5rem 1.6rem; margin-top: 3.5rem; }
 .look { text-align: left; padding: 0; grid-column: span 4; }
 .look:nth-child(1) { grid-column: 1 / span 7; }
@@ -117,8 +120,12 @@ dialog::backdrop { background: rgb(29 20 12 / .62); }
   header nav { gap: 1rem; font-size: .95rem; }
   header nav a + a { display: none; }
   .mark { font-size: 1.4rem; }
-  .hero img { height: 78vh; object-position: 62% 20%; }
-  .hero::after { background: linear-gradient(0deg, rgb(29 20 12 / .82), rgb(29 20 12 / .05) 75%); }
+  .hero { padding-bottom: 2.2rem; }
+  .hero img { width: 100%; height: 104vw; object-position: 50% 0; mask-image: linear-gradient(#000 70%, transparent); -webkit-mask-image: linear-gradient(#000 70%, transparent); }
+  .hero div { position: relative; left: 0; bottom: 0; width: auto; margin: -9vw 1.2rem 0; }
+  .hero h1 { font-size: 16.5vw; }
+  .hero p { margin: 1rem 0 1.4rem; }
+  .tabs button { flex: 1; padding: 0 .4rem; }
   .looks { gap: 2.4rem .9rem; }
   .look:nth-child(n) { grid-column: span 6; align-self: start; }
   .look:nth-child(1), .look:nth-child(6) { grid-column: 1 / -1; }
@@ -149,17 +156,18 @@ dialog::backdrop { background: rgb(29 20 12 / .62); }
 
 <main id="topo">
   <section class="hero">
-    <img src="https://images.unsplash.com/photo-1571513800374-df1bbe650e56?auto=format&fit=crop&w=2000&q=80" alt="Mulher de perfil com casaco longo cor de ocre" fetchpriority="high" />
+    <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=1400&q=80" alt="Mulher sorrindo com vestido vermelho estampado e cinto" fetchpriority="high" />
     <div>
-      <h1>O casaco que fica</h1>
-      <p>Seis looks de alfaiataria para usar por muitos invernos. Prove na loja, com hora marcada.</p>
-      <a class="btn light" href="#colecao">Ver a coleção</a>
+      <h1>Vestida para o calor</h1>
+      <p>Tecidos leves para o dia e vestidos de festa para a noite. Prove na loja, com hora marcada.</p>
+      <a class="btn" href="#colecao">Ver a coleção</a>
     </div>
   </section>
 
   <section class="collection" id="colecao"><div class="wrap">
-    <h2>Coleção de inverno</h2>
-    <p>Toque em um look para ver tecido, tamanhos e disponibilidade.</p>
+    <h2 id="line"></h2>
+    <p id="lineText"></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Coleção"></div>
     <div class="looks" id="looks"></div>
   </div></section>
 
@@ -176,7 +184,7 @@ dialog::backdrop { background: rgb(29 20 12 / .62); }
   </div></section>
 
   <section class="atelier" id="atelie"><div class="wrap">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1300&q=80" alt="Arara com tricôs e casacos em tons de areia" />
+    <img loading="lazy" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1300&q=80" alt="Arara com roupas em tons de areia" />
     <div>
       <h2>Poucas peças, bem feitas</h2>
       <p>Cada modelo sai em tiragem pequena, com ajuste de barra e manga incluído na compra.</p>
@@ -190,13 +198,27 @@ dialog::backdrop { background: rgb(29 20 12 / .62); }
 <dialog id="cart" aria-labelledby="cartTitle"></dialog>
 
 <script>
+const lines = [
+  { id: "verao", label: "Verão", title: "Coleção de verão", text: "Linho, algodão e viscose para o dia inteiro no calor. Toque em um look para ver tecido e tamanhos." },
+  { id: "festa", label: "Festa", title: "Vestidos de festa", text: "Para madrinha, formatura e casamento. O ajuste de barra está incluído." },
+  { id: "viagem", label: "Viagem", title: "Para viajar no frio", text: "Alfaiataria e casacos para quem vai para um lugar mais frio." },
+];
+let line = lines[0];
 const looks = [
-  { name: "Conjunto Noite", price: 3290, photo: "1550639525-c97d455acf70", alt: "Mulher com gola alta preta e saia xadrez escura", text: "Gola alta em malha fina e saia evasê com faixa na cintura. Lã fria com forro de cetim." },
-  { name: "Casaco Babado", price: 5490, photo: "1554412933-514a83d2f3c8", alt: "Mulher com casaco escuro de babados e chapéu", text: "Casaco reto com babado na frente e botões perolados. Lã batida, forro em viscose." },
-  { name: "Chemise Areia", price: 2690, photo: "1617019114583-affb34d1b3cd", alt: "Mulher com chemise clara e óculos escuros", text: "Chemise longa com faixa. Linho lavado, para usar aberta ou fechada." },
-  { name: "Blusa Névoa", price: 1890, photo: "1524504388940-b1c1722653e1", alt: "Mulher com blusa preta transparente", text: "Blusa em musseline de seda, manga ampla e punho estreito." },
-  { name: "Blazer Longo", price: 3980, photo: "1485968579580-b6d095142e6e", alt: "Mulher de costas com blazer xadrez longo", text: "Blazer alongado em xadrez discreto. Lã italiana e ombro natural." },
-  { name: "Casaco Azul Milão", price: 5980, photo: "1539109136881-3be0616acf4b", alt: "Mulher com casaco azul claro diante de uma catedral", text: "Sobretudo com lapela larga e cinto. Lã com cashmere, comprimento abaixo do joelho." },
+  { line: "verao", name: "Vestido Maré", price: 890, photo: "1539008835657-9e8e9680c956", alt: "Mulher na praia com vestido azul longo", text: "Vestido longo transpassado, com fenda e alças finas. Viscose leve, que não esquenta." },
+  { line: "verao", name: "Vestido Jardim", price: 740, photo: "1496747611176-843222e1e57c", alt: "Vestido claro com estampa de flores à beira-mar", text: "Transpassado com estampa de rosas. Crepe fluido, com amarração na cintura." },
+  { line: "verao", name: "Vestido Poá", price: 690, photo: "1502716119720-b23a93e5fe1b", alt: "Mulher com vestido vermelho de bolinhas", text: "Midi de cintura marcada, em viscose com bolinhas brancas." },
+  { line: "verao", name: "Conjunto Brisa", price: 620, photo: "1515372039744-b8f02a3ae446", alt: "Mulher com conjunto branco de ombros à mostra", text: "Ombro a ombro com babado, em algodão bordado." },
+  { line: "verao", name: "Tubinho Palmeira", price: 780, photo: "1617922001439-4a2e6562f328", alt: "Mulher de chapéu com vestido claro ajustado", text: "Tubinho de manga curta em linho com elastano. Vai do trabalho ao almoço." },
+  { line: "verao", name: "Chemise Areia", price: 850, photo: "1617019114583-affb34d1b3cd", alt: "Mulher com chemise clara e óculos escuros", text: "Chemise com faixa, em linho lavado, para usar aberta ou fechada." },
+  { line: "festa", name: "Longo Cereja", price: 2290, photo: "1595777457583-95e059d581b8", alt: "Mulher com vestido vermelho longo em movimento", text: "Saia ampla que acompanha o movimento. Crepe com forro leve." },
+  { line: "festa", name: "Sereia Ametista", price: 1980, photo: "1566174053879-31528523f8ae", alt: "Mulher com vestido roxo de ombros à mostra", text: "Decote ombro a ombro e corte ajustado. Crepe com elastano." },
+  { line: "festa", name: "Tule Floral", price: 3490, photo: "1568252542512-9fe8fe9c87bb", alt: "Mulher com vestido de tule vinho com flores aplicadas", text: "Tule com flores aplicadas à mão e corpo estruturado. Feito sob encomenda." },
+  { line: "festa", name: "Capa Rubi", price: 2650, photo: "1612336307429-8a898d10e223", alt: "Mulher com vestido vermelho curto e cauda longa", text: "Curto na frente, com cauda lateral removível." },
+  { line: "viagem", name: "Conjunto Noite", price: 3290, photo: "1550639525-c97d455acf70", alt: "Mulher com gola alta preta e saia xadrez escura", text: "Gola alta em malha fina e saia evasê com faixa na cintura. Lã fria com forro de cetim." },
+  { line: "viagem", name: "Casaco Babado", price: 5490, photo: "1554412933-514a83d2f3c8", alt: "Mulher com casaco escuro de babados e chapéu", text: "Casaco reto com babado na frente e botões perolados. Lã batida, forro em viscose." },
+  { line: "viagem", name: "Blazer Longo", price: 3980, photo: "1485968579580-b6d095142e6e", alt: "Mulher de costas com blazer xadrez longo", text: "Blazer alongado em xadrez discreto. Lã italiana e ombro natural." },
+  { line: "viagem", name: "Casaco Azul Milão", price: 5980, photo: "1539109136881-3be0616acf4b", alt: "Mulher com casaco azul claro diante de uma catedral", text: "Sobretudo com lapela larga e cinto. Lã com cashmere, comprimento abaixo do joelho." },
 ];
 const sizes = ["PP", "P", "M", "G", "GG"];
 const $ = (id) => document.getElementById(id);
@@ -205,11 +227,17 @@ const photo = (look, width) => `https://images.unsplash.com/photo-${look.photo}?
 const chips = (name, options, checked = 0) => options.map((o, i) => `<label><input type="radio" name="${name}" value="${o}" ${i === checked ? "checked" : ""}><span>${o}</span></label>`).join("");
 let bag = [];
 
-$("looks").innerHTML = looks.map((look, i) => `
+function showLine() {
+  $("line").textContent = line.title;
+  $("lineText").textContent = line.text;
+  $("tabs").innerHTML = lines.map((item) => `<button type="button" data-line="${item.id}" aria-pressed="${item === line}">${item.label}</button>`).join("");
+  $("looks").innerHTML = looks.map((look, i) => look.line !== line.id ? "" : `
   <button class="look" type="button" data-look="${i}">
     <figure><img loading="lazy" src="${photo(look, 1000)}" alt="${look.alt}"></figure>
     <span><strong>${look.name}</strong><span style="margin:0">${money(look.price)}</span></span>
   </button>`).join("");
+}
+showLine();
 
 function openSheet(i) {
   const look = looks[i];
@@ -250,6 +278,11 @@ function renderCart() {
 document.addEventListener("click", (event) => {
   const target = event.target;
   const look = target.closest("[data-look]");
+  if (target.matches("[data-line]")) {
+    line = lines.find((item) => item.id === target.dataset.line);
+    showLine();
+    document.querySelector(`[data-line="${line.id}"]`).focus({ preventScroll: true });
+  }
   if (look) openSheet(Number(look.dataset.look));
   if (target.closest("#openCart")) { renderCart(); $("cart").showModal(); }
   if (target.matches("[data-close]") || target === $("cart")) $("cart").close();

@@ -56,6 +56,12 @@ const SHOTS = {
   ],
   edenicos: [{ run: go(EDENICOS) }, { run: go(`${EDENICOS}/personagens`) }, { run: go(`${EDENICOS}/classificacoes`) }],
   inthegrar: [{ run: go("https://inthegrar-frontend-omega.vercel.app") }],
+  entrega: [
+    { fixed: true, run: demo("entrega") },
+    { fixed: true, run: scrollTop(".list") },
+    { fixed: true, run: press("[data-view=loja]") },
+    { fixed: true, run: all(press("[data-load='1']"), press("[data-load='1']", 4000), press("[data-view=cliente]", 1500)) },
+  ],
   oficina: [
     { fixed: true, run: demo("oficina") },
     { fixed: true, run: press("#approve", 4000) },
@@ -82,7 +88,8 @@ const SHOTS = {
   ],
   agro: [
     { fixed: true, run: demo("agro") },
-    { fixed: true, run: all(press("#net", 4000), scrollTop(".main")) },
+    { fixed: true, run: all(press("#net", 4000), press("[data-k=\"4\"]", 100), press("[data-k=\"5\"]", 100), press("[data-k=\"0\"]")) },
+    { fixed: true, run: all(press("#form .go", 4000), scrollTop(".main")) },
   ],
   clinica: [
     { fixed: true, run: demo("clinica") },

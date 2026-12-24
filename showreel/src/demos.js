@@ -7,7 +7,7 @@ export const DEMOS = {
     { file: "alpendre-3.jpg", line: "Cobranças e repasses do mês", to: 300 },
   ] },
   aurea: { name: "Áurea Moda", steps: [
-    { file: "aurea-0.jpg", line: "Vitrine com cara de editorial", to: 3000 },
+    { file: "aurea-0.jpg", line: "Verão e festa na mesma vitrine", to: 3000 },
     { file: "aurea-1.jpg", line: "Tamanho, sacola ou prova na loja" },
     { file: "aurea-2.jpg", line: "Provador com hora marcada" },
     { file: "aurea-3.jpg", line: "Vendas e estoque no painel" },
@@ -39,6 +39,12 @@ export const DEMOS = {
     { file: "inthegrar-0.jpg", line: "Ensino com a marca da instituição" },
     { file: "inthegrar-0.jpg", line: "Módulos para cada área", from: 700, to: 2700 },
   ] },
+  entrega: { name: "Falta Pouco", steps: [
+    { file: "entrega-0.jpg", line: "O cliente sabe o que falta e quando chega" },
+    { file: "entrega-1.jpg", line: "Cada item do pedido, sem ligar para a loja" },
+    { file: "entrega-2.jpg", line: "A loja organiza as cargas do dia" },
+    { file: "entrega-3.jpg", line: "Entregou, o pedido atualiza sozinho" },
+  ] },
   oficina: { name: "Oficina Ponto Morto", steps: [
     { file: "oficina-0.jpg", line: "O cliente aprova o orçamento no celular" },
     { file: "oficina-1.jpg", line: "O conserto anda e ele acompanha" },
@@ -66,6 +72,7 @@ export const DEMOS = {
   agro: { name: "Lida Mansa", steps: [
     { file: "agro-0.jpg", line: "O rebanho anotado no curral" },
     { file: "agro-1.jpg", line: "Pesagem mesmo sem internet" },
+    { file: "agro-2.jpg", line: "E o ganho de cada animal na lista" },
   ] },
   clinica: { name: "Já Te Chamo", steps: [
     { file: "clinica-0.jpg", line: "O paciente acompanha a fila no celular" },

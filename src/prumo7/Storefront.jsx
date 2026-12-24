@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
-import { CASES, FILTERS, INSTAGRAM, LEAD_CASE, PRODUCTS, SERVICES, STEPS, whatsappLink } from "./content";
+import { CASES, COMPARISON, FILTERS, INSTAGRAM, LEAD_CASE, PRODUCTS, SERVICES, STEPS, whatsappLink } from "./content";
 import lucasPhoto from "../assets/buff-tdc-stage.jpg";
 import "./storefront.css";
 
@@ -152,6 +152,56 @@ function Product({ item, onPlay }) {
 
 Product.propTypes = { item: PropTypes.object.isRequired, onPlay: PropTypes.func.isRequired };
 
+const reais = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+function Comparison() {
+  const [monthly, setMonthly] = useState(300);
+
+  return (
+    <section id="comparar" className="compare">
+      <div className="wrap">
+        <h2>Em vez de alugar um sistema, tenha um feito para você</h2>
+        <p className="lead">Sistema por assinatura está na moda, mas a mensalidade não acaba. Sob medida também pode caber no seu bolso: comece pelo essencial e aumente quando precisar.</p>
+        <div className="sum">
+          <label htmlFor="mensalidade">Quanto você paga por mês em sistemas? <output htmlFor="mensalidade">{reais(monthly)}</output></label>
+          <input
+            id="mensalidade"
+            type="range"
+            min="50"
+            max="2000"
+            step="50"
+            value={monthly}
+            style={{ "--p": `${((monthly - 50) / 1950) * 100}%` }}
+            onChange={(event) => setMonthly(Number(event.target.value))}
+          />
+          <dl>
+            {[1, 3, 5].map((years) => (
+              <div key={years}>
+                <dt>Em {years} {years === 1 ? "ano" : "anos"}</dt>
+                <dd>{reais(monthly * 12 * years)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>Conta só com a sua mensalidade de hoje, sem reajuste.</p>
+        </div>
+        <table>
+          <thead><tr><th scope="col"><span className="hidden">Assunto</span></th><th scope="col">Por assinatura</th><th scope="col">Sob medida, com a Prumo7</th></tr></thead>
+          <tbody>
+            {COMPARISON.map((row) => (
+              <tr key={row.topic}>
+                <th scope="row">{row.topic}</th>
+                <td data-label="Por assinatura">{row.subscription}</td>
+                <td data-label="Sob medida">{row.custom}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <a className="button dark" href={whatsappLink("Trocar a assinatura por um sistema sob medida")} {...external}>Quero trocar minha assinatura</a>
+      </div>
+    </section>
+  );
+}
+
 export function Storefront() {
   const [filter, setFilter] = useState("all");
   const [playing, setPlaying] = useState(null);
@@ -168,6 +218,7 @@ export function Storefront() {
             <a href="#cases">Cases</a>
             <a href="#produtos">Demos</a>
             <a href="#servicos">Serviços</a>
+            <a href="#comparar">Comparar</a>
             <a href="#quem-faz">Quem faz</a>
           </nav>
           <a className="button gold" href={whatsappLink()} {...external}>Pedir orçamento</a>
@@ -242,6 +293,8 @@ export function Storefront() {
           </div>
         </section>
 
+        <Comparison />
+
         <section className="process">
           <div className="wrap">
             <h2>Como o projeto anda</h2>
@@ -262,7 +315,7 @@ export function Storefront() {
             <div>
               <h2>Quem faz</h2>
               <p>
-                Sou Lucas Rodrigues, engenheiro de software formado pela UDESC, com mais de
+                Sou Lucas Rodrigues, de Parauapebas, engenheiro de software formado pela UDESC, com mais de
                 5 anos em qualidade de software. Passei esse tempo encontrando o que quebra
                 nos sistemas dos outros. Na Prumo7, uso isso para entregar o seu funcionando.
               </p>
@@ -284,7 +337,7 @@ export function Storefront() {
       <footer>
         <div className="wrap">
           <Logo />
-          <p>Santa Catarina, atendendo todo o Brasil</p>
+          <p>Parauapebas, Pará. Atende todo o Brasil.</p>
           <a href={INSTAGRAM} {...external}>@prumo7.software</a>
         </div>
       </footer>

@@ -11,63 +11,90 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
-:root { --ink: #17191c; --red: #c4261d; --floor: #dddcd6; --paper: #fbfaf6; --line: #bdbbb2; --ok: #1f6b45; }
-body { background: var(--floor); color: var(--ink); font: 400 17px/1.5 Barlow, sans-serif; }
-h1, h2, h3, .plate, .tabs button, .big { font-family: "Barlow Condensed", sans-serif; font-weight: 700; line-height: 1.05; }
-header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; padding: 18px clamp(16px, 4vw, 48px); background: var(--red); color: #fff; }
-header.top h1 { font-size: 34px; letter-spacing: -.01em; }
-.tabs { display: flex; margin-left: auto; }
-.tabs button { padding: 10px 18px; font-size: 20px; border-bottom: 4px solid transparent; }
-.tabs [aria-pressed=true] { border-color: #fff; }
-main { max-width: 1240px; margin: 0 auto; padding: 30px clamp(16px, 4vw, 48px) 80px; }
-.job { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
-.job h2 { font-size: clamp(42px, 6vw, 70px); }
-.plate { display: inline-block; margin: 14px 0 20px; padding: 4px 16px 6px; font-size: 30px; letter-spacing: .06em; background: #fff; border: 3px solid var(--ink); border-top-width: 13px; border-top-color: #1d3f94; border-radius: 6px; }
-.track { margin-top: 28px; }
-.track li { position: relative; padding: 0 0 24px 44px; color: #6a6a63; }
-.track li::before { content: ""; position: absolute; left: 6px; top: 4px; width: 18px; height: 18px; border: 3px solid currentColor; border-radius: 50%; background: var(--floor); z-index: 1; }
-.track li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 8px; bottom: -4px; width: 3px; background: var(--line); }
-.track b { display: block; font-size: 19px; }
-.track .done { color: var(--ink); } .track .done::before { background: var(--ink); }
-.track .now { color: var(--red); } .track .now::before { background: var(--red); box-shadow: 0 0 0 6px rgba(196, 38, 29, .2); }
-.quote { background: var(--paper); padding: 26px clamp(18px, 3vw, 34px) 30px; border-top: 8px solid var(--ink); }
-.quote h3 { font-size: 32px; }
-.quote li { border-bottom: 1px solid var(--line); }
-.quote label { display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; padding: 17px 0; cursor: pointer; }
-.quote input { width: 22px; height: 22px; accent-color: var(--red); margin-top: 2px; }
-.quote small { display: block; font-size: 15px; color: #55564f; }
-.quote strong { font-weight: 600; }
-.total { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; }
-.total .big { font-size: 46px; }
-.act { width: 100%; padding: 16px; background: var(--red); color: #fff; font-weight: 600; font-size: 19px; border-radius: 4px; }
-.act:hover { background: #a51d15; } .act:disabled { background: var(--ok); cursor: default; }
-.board { display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 14px; }
-.board h3 { font-size: 23px; display: flex; justify-content: space-between; padding-bottom: 9px; border-bottom: 4px solid var(--ink); }
-.board article { background: var(--paper); padding: 15px; margin-top: 12px; border-left: 6px solid var(--line); }
-.board article.hot { border-color: var(--red); }
-.board h4 { font-size: 18px; font-weight: 600; }
-.board p { font-size: 15px; color: #55564f; }
-.board button { margin-top: 11px; padding: 7px 12px; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; font-size: 15px; }
-.board button:hover { background: var(--ink); color: #fff; }
-.numbers { display: flex; flex-wrap: wrap; gap: 12px 52px; margin-bottom: 30px; }
-.numbers dt { color: #55564f; } .numbers dd { font: 700 44px/1 "Barlow Condensed"; }
-@media (max-width: 800px) { .job { grid-template-columns: 1fr; } .tabs { margin: 0 -10px; } .tabs button { padding: 8px 10px; } }
+:root { --ink: #1b1a1a; --red: #c8261b; --deep: #9c1a12; --lamp: #ffe45c; --floor: #e4e2dc; --paper: #fff; --line: #cfccc3; --nav: #1b1a1a; --nav-ink: #d8d5cd; --nav-on: #ffe45c; --nav-on-ink: #1b1a1a; }
+body { background: var(--floor); color: var(--ink); font: 400 17px/1.45 Barlow, sans-serif; }
+h1, h2, h3, .plate, .big { font-family: "Barlow Condensed", sans-serif; font-weight: 700; line-height: .98; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+header { background: var(--ink); color: #fff; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+header strong { font: 700 30px/1 "Barlow Condensed"; }
+.bay { background: var(--red); color: #fff; overflow: hidden; }
+.bay .wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px 40px; align-items: center; padding-block: 36px 24px; }
+.bay h1 { font-size: clamp(46px, 6vw, 84px); }
+.bay p { margin: 14px 0; font-size: 18px; max-width: 34ch; }
+.plate { display: inline-block; padding: 3px 14px 5px; font-size: 27px; letter-spacing: .06em; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-top: 12px solid #1d3f94; border-radius: 6px; }
+.car { width: 100%; overflow: visible; }
+.car .part { opacity: .28; transition: opacity .25s; } .car .part.on { opacity: 1; }
+.steps { background: var(--deep); color: #fff; }
+.steps ol { display: grid; grid-template-columns: repeat(5, 1fr); padding-block: 18px; }
+.steps li { position: relative; padding-top: 24px; font-size: 16px; color: #f6cfc9; }
+.steps li::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: rgba(255, 255, 255, .24); }
+.steps li::after { content: ""; position: absolute; top: -5px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: #c9756e; }
+.steps b { display: block; font-weight: 600; } .steps .done, .steps .now { color: #fff; }
+.steps .done::before { background: #fff; } .steps .done::after { background: #fff; }
+.steps .now::after { background: var(--lamp); box-shadow: 0 0 0 6px rgba(255, 228, 92, .3); } .steps .now b { color: var(--lamp); }
+.quote { display: grid; grid-template-columns: 1fr 340px; gap: 24px 44px; align-items: start; padding-block: 40px 70px; }
+.quote h2 { font-size: 42px; } .quote h2 + p { margin: 6px 0 18px; }
+.quote label { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: center; padding: 16px 18px; margin-bottom: 8px; background: var(--paper); border-radius: 10px; cursor: pointer; }
+.quote label:has(:checked) { box-shadow: inset 0 0 0 3px var(--ink); }
+.quote input { appearance: none; width: 32px; height: 32px; border: 3px solid var(--ink); border-radius: 8px; display: grid; place-items: center; }
+.quote input:checked { background: var(--ink); } .quote input:checked::before { content: ""; width: 8px; height: 15px; border: solid var(--lamp); border-width: 0 4px 4px 0; transform: translateY(-2px) rotate(45deg); }
+.quote strong { display: block; font-weight: 600; font-size: 19px; line-height: 1.2; } .quote small { font-size: 15px; color: #57534b; } .quote .urgent { color: var(--deep); font-weight: 600; }
+.quote label > span:last-child { font-weight: 600; white-space: nowrap; }
+.dock { background: var(--ink); color: #fff; border-radius: 14px; padding: 26px; display: grid; gap: 4px 16px; }
+.dock .big { font-size: 58px; color: var(--lamp); }
+.act { min-height: 56px; margin-top: 14px; padding: 0 20px; border-radius: 10px; background: var(--red); color: #fff; font-weight: 600; font-size: 19px; } .act:hover { background: #e03a2e; } .act:disabled { background: #1f6b45; cursor: default; }
+.head { background: var(--ink); color: #fff; padding-block: 30px; } .head h1 { font-size: 52px; margin-bottom: 20px; }
+.numbers { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 60px; } .numbers dd { font: 700 54px/1 "Barlow Condensed"; color: var(--lamp); } .numbers dt { color: #d8d5cd; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding-block: 28px 70px; align-items: start; }
+.board h3 { display: flex; justify-content: space-between; align-items: end; min-height: 48px; padding-bottom: 8px; font-size: 24px; border-bottom: 5px solid var(--ink); }
+.board .wait h3 { border-color: var(--red); color: var(--deep); }
+.board article { background: var(--paper); border-radius: 10px; padding: 16px; margin-top: 10px; } .board .hot { background: var(--lamp); }
+.board h4 { font-size: 19px; line-height: 1.2; font-weight: 600; } .board p { font-size: 16px; color: #4d4942; }
+.board button { width: 100%; min-height: 44px; margin-top: 12px; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; line-height: 1.15; }
+.none { padding-top: 12px; }
+@media (max-width: 1000px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quote { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  header .wrap { min-height: 56px; } .bay .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 24px 0; } .bay h1 { font-size: 48px; } .bay p { margin: 10px 0 12px; font-size: 17px; } .car { width: 112%; margin-left: -6%; }
+  .steps li { font-size: 0; } .steps li b { font-size: 0; } .steps .now, .steps .now b { font-size: 16px; white-space: nowrap; } .steps li:nth-child(n+4).now { direction: rtl; } .steps ol { padding-bottom: 14px; min-height: 84px; }
+  .quote { padding-block: 26px 150px; } .quote h2 { font-size: 36px; } .quote label { padding: 14px; gap: 12px; }
+  .dock { grid-template-columns: auto 1fr; align-items: center; border-radius: 18px 18px 0 0; } .dock .big { font-size: 36px; } .dock #count { font-size: 15px; } .act { grid-area: 1 / 2 / 3 / 3; margin: 0; font-size: 17px; padding: 0 10px; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 40px; } .board h3 { min-height: 0; font-size: 28px; } .board .empty { display: none; } .numbers { justify-content: space-between; gap: 8px 16px; } .numbers dd { font-size: 38px; } .numbers dt { font-size: 15px; } .head h1 { font-size: 42px; }
+}
 </style>
 </head>
-<body data-demo="Oficina Ponto Morto">
-<header class="top"><h1>Oficina Ponto Morto</h1><nav class="tabs" aria-label="Visões da demonstração"><button data-view="cliente">Celular do cliente</button><button data-view="oficina">Quadro da oficina</button></nav></header>
+<body data-demo="Oficina Ponto Morto" class="has-views">
+<header><div class="wrap"><strong>Oficina Ponto Morto</strong><nav class="views" aria-label="Visões da demonstração"><button data-view="cliente" data-icon="phone">Cliente</button><button data-view="oficina" data-icon="board">Oficina</button></nav></div></header>
 <main>
-  <section id="cliente" class="job">
-    <div><h2>Marina, seu carro está <span id="where"></span></h2><div class="plate">PTM7D42</div><p>Hatch 1.0, 2019, 62.480 km. Entrou hoje às 8h10 com barulho na roda dianteira.</p><ol class="track" id="track"></ol></div>
-    <form class="quote" id="quote"><h3>Orçamento da OS 1187</h3><p>Escolha o que fazer agora. O que ficar para depois vira lembrete.</p><ul id="items"></ul><div class="total"><span id="count"></span><span class="big" id="sum" aria-live="polite"></span></div><button class="act" id="approve">Aprovar e começar</button></form>
-  </section>
-  <section id="oficina" hidden><dl class="numbers"><div><dt>Carros na oficina</dt><dd id="n1"></dd></div><div><dt>Esperando o cliente</dt><dd id="n2"></dd></div><div><dt>Aprovado hoje</dt><dd id="n3"></dd></div></dl><div class="board" id="board" tabindex="0" aria-label="Quadro de serviços"></div></section>
+<section id="cliente">
+  <div class="bay"><div class="wrap"><div><h1>Marina, seu carro está <span id="where"></span></h1><p>Entrou às 8h10 com barulho na roda dianteira. Hatch 1.0, 2019.</p><div class="plate">PTM7D42</div></div>
+  <svg class="car" viewBox="0 0 640 262" role="img" aria-label="Desenho do carro com as peças do orçamento destacadas">
+    <ellipse cx="322" cy="243" rx="296" ry="13" fill="#8c140d"/>
+    <path d="M36 190C30 156 48 134 92 125l80-17C214 64 268 44 336 44h84c62 0 108 28 146 70 34 8 46 36 40 78l-14 12H50z" fill="#fff"/>
+    <path d="M36 190c-1-12 0-22 4-31 180 12 380 12 568 0 1 10 0 21-2 33l-14 12H50z" fill="#e2dcd6"/>
+    <path d="M198 108c30-32 72-47 128-48v50H192zM344 60h74c44 2 78 20 108 50H344z" fill="#33363d"/>
+    <path d="M214 108c22-24 48-37 80-43l-30 45zM366 60h26l-26 50h-22z" fill="#565b66"/>
+    <path d="M335 60v138M196 112c-6 30-4 58 4 86M528 112c4 24-6 48-30 62" fill="none" stroke="#b9b0a8" stroke-width="3"/>
+    <path d="M352 132h26" stroke="#8c857d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M44 146c12-10 28-14 46-15-4 14-18 22-48 24z" fill="#ffe9a8"/><path d="M584 128c12 4 20 14 22 30l-20-4z" fill="#d9372b"/>
+    <g fill="#1b1a1a"><circle cx="146" cy="198" r="47"/><circle cx="496" cy="198" r="47"/></g>
+    <g fill="#8b8f98"><circle cx="146" cy="198" r="31"/><circle cx="496" cy="198" r="31"/></g><g fill="#d5d8dd"><circle cx="496" cy="198" r="22"/></g><circle cx="496" cy="198" r="7" fill="#1b1a1a"/>
+    <g class="part" data-part="2" fill="none" stroke="#ffe45c" stroke-width="7"><circle cx="146" cy="198" r="47"/><circle cx="496" cy="198" r="47"/><path d="M84 252h124M434 252h124" stroke-linecap="round"/></g>
+    <g class="part" data-part="1"><circle cx="146" cy="198" r="28" fill="#cfd2d8"/><path d="M121 185a28 28 0 0 1 25-15" fill="none" stroke="#ffe45c" stroke-width="15"/></g>
+    <g class="part" data-part="0"><circle cx="146" cy="198" r="14" fill="#ffe45c" stroke="#1b1a1a" stroke-width="4"/><circle cx="146" cy="198" r="4" fill="#1b1a1a"/></g>
+    <g class="part" data-part="3"><rect x="184" y="122" width="40" height="28" rx="4" fill="#ffe45c" stroke="#1b1a1a" stroke-width="4"/><path d="M194 124v24M204 124v24M214 124v24" stroke="#1b1a1a" stroke-width="3"/></g>
+  </svg></div></div>
+  <div class="steps"><ol class="wrap" id="track"></ol></div>
+  <form class="wrap quote" id="quote"><div><h2>O que fazemos agora?</h2><p>Marque um serviço e veja a peça acender no carro.</p><ul id="items"></ul></div><div class="dock"><span id="count"></span><span class="big" id="sum" aria-live="polite"></span><button class="act" id="approve">Aprovar</button></div></form>
+</section>
+<section id="oficina" hidden><div class="head"><div class="wrap"><h1>Pátio de hoje</h1><dl class="numbers"><div><dt>Carros aqui</dt><dd id="n1"></dd></div><div><dt>Sem resposta</dt><dd id="n2"></dd></div><div><dt>Aprovado</dt><dd id="n3"></dd></div></dl></div></div><div class="wrap board" id="board"></div></section>
 </main>
 <script type="module">
-import { $, money, toast, views } from "../kit/kit.js";
-const STEPS = ["Recebido", "Em diagnóstico", "Esperando aprovação", "Em serviço", "Pronto"];
-const NOTES = ["8h10, com fotos da entrada", "Rolamento e pastilhas verificados", "Falta só o seu OK", "Box 2, com o mecânico Davi", "Pode buscar até as 18h"];
+import { $, $$, money, toast, views } from "../kit/kit.js";
+const STEPS = ["Recebido", "Em diagnóstico", "Esperando seu OK", "Em serviço", "Pronto"];
+const NOTES = ["8h10, com fotos", "Peças verificadas", "Falta aprovar", "Box 2, com o Davi", "Busque até as 18h"];
 const WHERE = ["na recepção", "em diagnóstico", "esperando você", "no box 2", "pronto"];
+const NEXT = ["Começar diagnóstico", "Enviar orçamento", "", "Marcar como pronto"];
 const ITEMS = [
   { name: "Rolamento dianteiro", note: "Urgente: é o barulho que você ouviu", price: 389, on: true },
   { name: "Pastilhas de freio", note: "Urgente: restam 2 mm", price: 264, on: true },
@@ -84,16 +111,16 @@ const jobs = [
 const total = () => ITEMS.filter((item) => item.on).reduce((sum, item) => sum + item.price, 0);
 function render() {
   const mine = jobs[0];
+  const locked = mine.step !== 2;
   $("#where").textContent = WHERE[mine.step];
   $("#track").innerHTML = STEPS.map((step, i) => `<li class="${i < mine.step ? "done" : i === mine.step ? "now" : ""}"${i === mine.step ? ' aria-current="step"' : ""}><b>${step}</b>${i <= mine.step ? NOTES[i] : ""}</li>`).join("");
-  const locked = mine.step !== 2;
-  $("#items").innerHTML = ITEMS.map((item, i) => `<li><label><input type="checkbox" data-i="${i}" ${item.on ? "checked" : ""} ${locked ? "disabled" : ""}><span><strong>${item.name}</strong><small>${item.note}</small></span><span>${money(item.price)}</span></label></li>`).join("");
-  totals();
+  $("#items").innerHTML = ITEMS.map((item, i) => `<li><label><input type="checkbox" data-i="${i}" ${item.on ? "checked" : ""} ${locked ? "disabled" : ""}><span><strong>${item.name}</strong><small class="${item.note.startsWith("Urgente") ? "urgent" : ""}">${item.note}</small></span><span>${money(item.price, 0)}</span></label></li>`).join("");
   $("#approve").disabled = locked;
-  $("#approve").textContent = locked ? "Orçamento aprovado" : "Aprovar e começar";
+  $("#approve").textContent = locked ? "Aprovado" : "Aprovar serviço";
+  totals();
   $("#board").innerHTML = STEPS.map((step, i) => {
     const cards = jobs.map((job, index) => ({ ...job, index })).filter((job) => job.step === i);
-    return `<div><h3>${step}<span>${cards.length}</span></h3>${cards.map((job) => `<article class="${job.mine ? "hot" : ""}"><h4>${job.car}</h4><p>${job.what}${job.value ? `<br>${money(job.value)}` : ""}</p>${i === 4 ? "" : i === 2 ? "<p>Orçamento enviado</p>" : `<button data-go="${job.index}">Mover para ${STEPS[i + 1].toLowerCase()}</button>`}</article>`).join("")}</div>`;
+    return `<div class="${i === 2 ? "wait" : ""} ${cards.length ? "" : "empty"}"><h3>${i === 2 ? "Esperando cliente" : step}<span>${cards.length}</span></h3>${cards.map((job) => `<article class="${job.mine ? "hot" : ""}"><h4>${job.car}</h4><p>${job.what}${job.value ? `, ${money(job.value, 0)}` : ""}</p>${NEXT[i] ? `<button data-go="${job.index}">${NEXT[i]}</button>` : i === 2 ? "<p>Orçamento enviado</p>" : ""}</article>`).join("") || '<p class="none">Nenhum carro</p>'}</div>`;
   }).join("");
   $("#n1").textContent = jobs.length;
   $("#n2").textContent = jobs.filter((job) => job.step === 2).length;
@@ -102,7 +129,8 @@ function render() {
 function totals() {
   const n = ITEMS.filter((item) => item.on).length;
   $("#count").textContent = `${n} ${n === 1 ? "serviço" : "serviços"}`;
-  $("#sum").textContent = money(total());
+  $("#sum").textContent = money(total(), 0);
+  $$("[data-part]").forEach((part) => part.classList.toggle("on", ITEMS[part.dataset.part].on));
 }
 $("#items").addEventListener("change", (event) => { ITEMS[event.target.dataset.i].on = event.target.checked; totals(); });
 $("#quote").addEventListener("submit", (event) => {
@@ -110,6 +138,7 @@ $("#quote").addEventListener("submit", (event) => {
   if (!total()) return toast("Escolha pelo menos um serviço.");
   Object.assign(jobs[0], { step: 3, value: total() });
   render();
+  scrollTo({ top: 0 });
   toast("Aprovado. O quadro da oficina já foi atualizado.");
 });
 $("#board").addEventListener("click", (event) => {

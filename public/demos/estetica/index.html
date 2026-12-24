@@ -8,57 +8,53 @@
 <link rel="icon" type="image/svg+xml" href="/prumo7.svg">
 <title>Casa Nácar | Demonstração Prumo7</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
-:root { --ink: #33202b; --plum: #6d2f4e; --pearl: #f1edf0; --mist: #dcd3da; --white: #fff; --focus: #6d2f4e; }
-body { background: var(--pearl); color: var(--ink); font: 400 17px/1.55 Figtree, sans-serif; }
-h1, h2, h3, .sum b { font-family: Fraunces, serif; font-weight: 450; line-height: 1.08; letter-spacing: -.02em; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
-.top strong { font: 500 27px/1 Fraunces, serif; }
-.top div { display: flex; gap: 4px; background: var(--mist); border-radius: 99px; padding: 4px; }
-.top button { padding: 8px 16px; border-radius: 99px; font-weight: 600; font-size: 15px; }
-.top [aria-pressed=true] { background: var(--white); }
-.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 380px; background: #c9c8c9; border-radius: 24px; overflow: hidden; }
-.hero div { padding: clamp(24px, 4vw, 56px); }
-.hero h1 { font-size: clamp(40px, 5.2vw, 68px); }
-.hero p { margin-top: 16px; font-size: 19px; max-width: 30ch; }
-.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 40%; }
-.book { display: grid; grid-template-columns: 1fr 340px; gap: 44px; padding: 48px 0 90px; align-items: start; }
-.book fieldset { margin-bottom: 38px; }
-.book legend { font: 450 28px/1.2 Fraunces, serif; margin-bottom: 14px; padding: 0; }
-.services { border-top: 1px solid var(--mist); }
-.services button { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; width: 100%; text-align: left; padding: 17px 14px; border-bottom: 1px solid var(--mist); }
-.services b { font-weight: 600; font-size: 19px; } .services small { font-size: 15px; color: #6b5562; grid-column: 1; }
-.services span { grid-row: 1; grid-column: 2; font-weight: 600; }
-.services [aria-pressed=true] { background: var(--plum); color: #fff; border-radius: 12px; } .services [aria-pressed=true] small { color: #f0dce6; }
-.chips { display: flex; flex-wrap: wrap; gap: 9px; }
-.chips button { padding: 11px 18px; border-radius: 99px; background: var(--white); font-weight: 500; }
-.chips [aria-pressed=true] { background: var(--plum); color: #fff; }
-.chips button:disabled { background: transparent; text-decoration: line-through; color: #7d6b75; cursor: not-allowed; }
-.sum { position: sticky; top: 20px; background: var(--white); border-radius: 20px; padding: 26px; }
-.sum h2 { font-size: 26px; margin-bottom: 14px; }
-.sum dt { font-size: 14px; color: #6b5562; } .sum dd { font-weight: 600; margin-bottom: 11px; }
-.sum b { display: block; font-size: 38px; margin: 6px 0 16px; }
-.go { width: 100%; padding: 15px; border-radius: 99px; background: var(--plum); color: #fff; font-weight: 600; } .go:hover { background: #56233c; }
-.sum p { font-size: 15px; margin-top: 12px; }
-.team { padding: 26px 0 90px; } .team h1 { font-size: 44px; margin-bottom: 22px; }
-.day { display: grid; grid-template-columns: 70px repeat(3, minmax(170px, 1fr)); overflow-x: auto; background: var(--white); border-radius: 18px; }
-.day > * { padding: 13px; border-bottom: 1px solid var(--mist); min-height: 62px; }
-.day h3 { font-size: 20px; } .day time { font-weight: 600; }
-.slot { background: var(--pearl); border-radius: 10px; padding: 8px 11px; font-weight: 600; line-height: 1.3; } .slot small { display: block; font-weight: 400; } .slot.new { background: var(--plum); color: #fff; }
-@media (max-width: 820px) { .book { grid-template-columns: 1fr; gap: 0; } .sum { position: static; } .hero { grid-template-columns: 1fr; } .hero img { height: 230px; order: -1; } .top button { padding: 8px 11px; } }
+:root { --ink: #35170f; --skin: #c09463; --clay: #7a2f1d; --blush: #f6e3d6; --line: #e6cdbc; --nav: #fff; --nav-ink: #6b4a3e; --nav-on: #35170f; --nav-on-ink: #fff; }
+body { background: #fff; color: var(--ink); font: 400 17px/1.5 Figtree, sans-serif; }
+h1, h2, h3, .big { font-family: Gloock, serif; font-weight: 400; line-height: 1; letter-spacing: -.015em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+header { background: var(--skin); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 72px; } header strong { font: 400 30px/1 Gloock; }
+.hero { position: relative; overflow: hidden; background: var(--skin); }
+.hero img { position: absolute; right: 0; top: 0; width: 64%; height: 100%; object-fit: cover; object-position: 50% 20%; mask-image: linear-gradient(90deg, transparent, #000 30%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.hero .wrap { position: relative; display: grid; align-content: center; min-height: 500px; padding-block: 20px 60px; }
+.hero h1 { font-size: clamp(58px, 8.2vw, 122px); max-width: 6ch; } .hero p { margin: 20px 0 26px; max-width: 28ch; font-size: 20px; font-weight: 500; }
+.go { display: inline-flex; justify-content: center; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; justify-self: start; } .go:hover { background: var(--clay); }
+.book { display: grid; grid-template-columns: 1fr 350px; gap: 60px; align-items: start; padding-block: 56px 90px; }
+.book fieldset { margin-bottom: 44px; } .book legend { font: 400 36px/1.1 Gloock; margin-bottom: 16px; padding: 0; }
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.services button { display: grid; align-content: space-between; gap: 22px; min-height: 164px; padding: 20px; border-radius: 6px; background: var(--blush); text-align: left; }
+.services b { display: block; font: 400 27px/1.05 Gloock; } .services small { display: block; margin-top: 7px; font-size: 16px; line-height: 1.35; } .services span:last-child { font-weight: 700; font-size: 19px; }
+.pros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .pros button { min-height: 58px; border-radius: 6px; background: var(--blush); font-weight: 600; font-size: 18px; }
+.book .days button, .agenda .days button { border-radius: 6px; background: var(--blush); }
+.hours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; } .hours button { min-height: 52px; border-radius: 6px; background: var(--blush); font-weight: 600; } .hours button:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: #8b6a5c; text-decoration: line-through; cursor: not-allowed; }
+.services [aria-pressed=true], .pros [aria-pressed=true], .days [aria-pressed=true], .hours [aria-pressed=true] { background: var(--clay) !important; color: #fff; }
+.dock { background: var(--ink); color: #fff; } aside.dock { position: sticky; top: 20px; border-radius: 6px; overflow: hidden; } .dock img { width: 100%; height: 170px; object-fit: cover; object-position: 50% 24%; }
+.dock .in { padding: 24px; } .dock h2 { font-size: 29px; } .dock p { margin: 8px 0 18px; color: #f0d9cb; } .dock .big { font-size: 50px; } .dock .go { width: 100%; margin-top: 18px; background: var(--skin); color: var(--ink); } .dock .go:hover { background: #d6ab7b; }
+.agenda { padding-block: 40px 90px; } .agenda h1 { font-size: clamp(42px, 6vw, 72px); margin-bottom: 22px; }
+.day { display: grid; grid-template-columns: 60px repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 26px; } .day h3 { font-size: 27px; padding: 8px 4px; } .day time { font-weight: 700; padding-top: 12px; }
+.day > div { min-height: 68px; border-radius: 6px; background: #fbf4ef; } .slot { height: 100%; padding: 11px 14px; border-radius: 6px; background: var(--blush); font-weight: 700; line-height: 1.25; } .slot small { display: block; font-size: 15px; font-weight: 400; } .slot.new { background: var(--clay); color: #fff; }
+@media (max-width: 960px) { .book { grid-template-columns: minmax(0, 1fr); gap: 0; } aside.dock { position: static; } }
+@media (max-width: 760px) {
+  header .wrap { min-height: 60px; } .hero img { position: static; width: 100%; height: 86vw; mask-image: linear-gradient(#000 62%, transparent); -webkit-mask-image: linear-gradient(#000 62%, transparent); } .hero .wrap { min-height: 0; margin-top: -25vw; padding-block: 0 30px; } .hero h1 { font-size: 17.5vw; } .hero p { margin: 14px 0 0; font-size: 18px; } .hero .go { display: none; }
+  .book { padding-block: 34px 110px; } .book fieldset { margin-bottom: 34px; } .book legend { font-size: 32px; } .services { grid-template-columns: minmax(0, 1fr); gap: 8px; } .services button { grid-template-columns: 1fr auto; min-height: 0; align-items: start; padding: 17px 16px; } .services b { font-size: 24px; } .hours { grid-template-columns: repeat(4, 1fr); }
+  aside.dock { position: fixed; top: auto; border-radius: 0; overflow: visible; } .dock img, .dock h2 { display: none; } .dock .in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; padding: 0; } .dock p { margin: 0; font-size: 15px; line-height: 1.25; } .dock .big { font-size: 31px; } .dock .go { grid-area: 1 / 2 / 3 / 3; width: auto; margin: 0; padding: 0 22px; }
+  .agenda { padding-block: 28px 40px; } .day { grid-template-columns: 38px repeat(3, minmax(0, 1fr)); gap: 4px; } .day h3 { font-size: 21px; } .slot { padding: 8px; font-size: 15px; } .slot small { font-size: 13px; line-height: 1.2; }
+}
 </style>
 </head>
-<body data-demo="Estética Casa Nácar">
-<div class="wrap"><header class="top"><strong>Casa Nácar</strong><div><button data-view="agendar">Agendar</button><button data-view="equipe">Equipe</button></div></header>
-<main><section id="agendar"><div class="hero"><div><h1>Sua pele, no seu horário</h1><p>Escolha o cuidado, com quem e quando. A confirmação chega no WhatsApp.</p></div><img src="capa.webp" alt="Mulher de roupão aplicando creme no rosto"></div>
-<form class="book" id="form"><div><fieldset><legend>Qual cuidado?</legend><div class="services" id="services"></div></fieldset><fieldset><legend>Com quem?</legend><div class="chips" id="pros"></div></fieldset><fieldset><legend>Que dia?</legend><div class="chips" id="days"></div></fieldset><fieldset><legend>Que horas?</legend><div class="chips" id="hours"></div></fieldset></div>
-<aside class="sum" aria-live="polite"><h2>Seu horário</h2><dl id="sum"></dl><b id="price"></b><button class="go">Confirmar horário</button><p>Precisa remarcar? Dá para mudar até 12 horas antes.</p></aside></form></section>
-<section id="equipe" class="team" hidden><h1 id="dayname"></h1><div class="day" id="day" tabindex="0" aria-label="Agenda da equipe"></div></section></main></div>
+<body data-demo="Estética Casa Nácar" class="has-views">
+<header><div class="wrap"><strong>Casa Nácar</strong><nav class="views" aria-label="Visões da demonstração"><button data-view="agendar" data-icon="calendar">Agendar</button><button data-view="equipe" data-icon="people">Equipe</button></nav></div></header>
+<main>
+<section id="agendar"><div class="hero"><img src="pele.webp" alt="Mulher sorrindo com creme no rosto"><div class="wrap"><h1>Sua pele, no seu horário</h1><p>Escolha o cuidado, com quem e quando. A confirmação chega no WhatsApp.</p><a class="go" href="#form">Escolher horário</a></div></div>
+<form class="wrap book" id="form"><div><fieldset><legend>Qual cuidado?</legend><div class="services" id="services"></div></fieldset><fieldset><legend>Com quem?</legend><div class="pros" id="pros"></div></fieldset><fieldset><legend>Que dia?</legend><div class="days" id="days"></div></fieldset><fieldset><legend>Que horas?</legend><div class="hours" id="hours"></div></fieldset></div>
+<aside class="dock"><img src="mascara.webp" alt="" loading="lazy"><div class="in" aria-live="polite"><h2 id="what"></h2><p id="when"></p><span class="big" id="price"></span><button class="go">Confirmar</button></div></aside></form></section>
+<section id="equipe" class="wrap agenda" hidden><h1>Agenda da equipe</h1><div class="days" id="teamdays"></div><div class="day" id="day"></div></section>
+</main>
 <script type="module">
-import { $, money, nextDays, shortDay, toast, views } from "../kit/kit.js";
+import { $, dayLabel, money, nextDays, shortDay, toast, views } from "../kit/kit.js";
 const SERVICES = [
   { name: "Limpeza de pele", note: "60 min, com extração e máscara calmante", price: 160 },
   { name: "Hidratação facial", note: "45 min, para pele ressecada", price: 130 },
@@ -73,37 +69,43 @@ const booked = {};
 // Agenda fictícia fixa: ocupa cerca de um terço dos horários.
 DAYS.forEach((_, d) => PROS.forEach((pro, p) => HOURS.forEach((hour, h) => { if ((d * 5 + p * 3 + h * 4) % 7 < 2) booked[[d, pro, hour]] = { who: NAMES[(d + p + h) % 5], what: SERVICES[(p + h) % 4].name }; })));
 const pick = { service: 0, pro: "Lívia", day: 0, hour: null };
-const chips = (box, key, items) => {
+const options = (box, key, items) => {
   $(box).innerHTML = items.map(({ value, label, off }) => `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${String(pick[key]) === String(value)}" ${off ? "disabled" : ""}>${label}</button>`).join("");
 };
 function render() {
   const service = SERVICES[pick.service];
-  $("#services").innerHTML = SERVICES.map((item, i) => `<button type="button" data-key="service" data-value="${i}" aria-pressed="${pick.service === i}"><b>${item.name}</b><small>${item.note}</small><span>${money(item.price, 0)}</span></button>`).join("");
-  chips("#pros", "pro", PROS.map((value) => ({ value, label: value })));
-  chips("#days", "day", DAYS.map((date, value) => ({ value, label: shortDay(date) })));
-  chips("#hours", "hour", HOURS.map((value) => ({ value, label: value, off: booked[[pick.day, pick.pro, value]] })));
-  $("#sum").innerHTML = [["Cuidado", service.name], ["Profissional", pick.pro], ["Quando", `${shortDay(DAYS[pick.day])}${pick.hour ? `, às ${pick.hour}` : ", escolha a hora"}`]].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const days = DAYS.map((date, value) => ({ value, label: dayLabel(date) }));
+  options("#services", "service", SERVICES.map((item, value) => ({ value, label: `<span><b>${item.name}</b><small>${item.note}</small></span><span>${money(item.price, 0)}</span>` })));
+  options("#pros", "pro", PROS.map((value) => ({ value, label: value })));
+  options("#days", "day", days);
+  options("#teamdays", "day", days);
+  options("#hours", "hour", HOURS.map((value) => ({ value, label: value, off: booked[[pick.day, pick.pro, value]] })));
+  $("#what").textContent = service.name;
+  $("#when").textContent = `${shortDay(DAYS[pick.day])}${pick.hour ? `, às ${pick.hour}` : ""}, com ${pick.pro}`;
   $("#price").textContent = money(service.price, 0);
-  $("#dayname").textContent = `Agenda de ${shortDay(DAYS[pick.day])}`;
   $("#day").innerHTML = `<span></span>${PROS.map((pro) => `<h3>${pro}</h3>`).join("")}${HOURS.map((hour) => `<time>${hour}</time>${PROS.map((pro) => { const slot = booked[[pick.day, pro, hour]]; return `<div>${slot ? `<div class="slot ${slot.mine ? "new" : ""}">${slot.who}<small>${slot.what}</small></div>` : ""}</div>`; }).join("")}`).join("")}`;
 }
-$("#form").addEventListener("click", (event) => {
+$("main").addEventListener("click", (event) => {
   const button = event.target.closest("[data-key]");
   if (!button) return;
-  const { key, value } = button.dataset;
+  const { key, value } = button.dataset, box = button.parentElement.id, slide = button.parentElement.scrollLeft;
   pick[key] = key === "service" || key === "day" ? +value : value;
   if (booked[[pick.day, pick.pro, pick.hour]]) pick.hour = null;
   render();
-  $(`[data-key="${key}"][data-value="${value}"]`).focus();
+  $(`#${box}`).scrollLeft = slide;
+  $(`#${box} [data-value="${value}"]`).focus({ preventScroll: true });
 });
 $("#form").addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!pick.hour) return toast("Escolha um horário livre.");
+  if (!pick.hour) {
+    $("#hours").scrollIntoView({ block: "center" });
+    return toast("Falta escolher um horário livre.");
+  }
   booked[[pick.day, pick.pro, pick.hour]] = { who: "Você", what: SERVICES[pick.service].name, mine: true };
   pick.hour = null;
   render();
   show("equipe");
-  toast("Confirmado. Veja como aparece para a equipe.");
+  toast("Confirmado. É assim que a equipe vê.");
 });
 render();
 const show = views();
