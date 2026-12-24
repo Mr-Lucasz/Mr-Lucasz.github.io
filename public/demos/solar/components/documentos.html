@@ -1,0 +1,115 @@
+<!-- Documentos Component -->
+<section id="documentos" class="documentos-container" x-data="documentosData()" x-show="currentPage === 'documentos'" data-view="completa,mobile">
+  <div class="container">
+    <div class="documentos-header">
+      <h1 class="documentos-title">Central de Documentos</h1>
+      <p class="documentos-subtitle">Acesse seus documentos importantes em um só lugar</p>
+    </div>
+    
+    <!-- Filtros -->
+    <div class="documentos-filters">
+      <button 
+        @click="filter = 'all'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'all' }">
+        Todos
+      </button>
+      <button 
+        @click="filter = 'contrato'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'contrato' }">
+        Contratos
+      </button>
+      <button 
+        @click="filter = 'projeto'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'projeto' }">
+        Projetos
+      </button>
+      <button 
+        @click="filter = 'nota'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'nota' }">
+        Notas Fiscais
+      </button>
+      <button 
+        @click="filter = 'garantia'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'garantia' }">
+        Garantias
+      </button>
+      <button 
+        @click="filter = 'fatura'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'fatura' }">
+        Faturas
+      </button>
+    </div>
+    
+    <!-- Lista de Documentos -->
+    <div class="documentos-grid" x-show="filteredDocuments.length > 0">
+      <template x-for="doc in filteredDocuments" :key="doc.id">
+        <div class="documento-card" @click="viewDocument(doc)">
+          <div class="documento-icon" x-text="doc.icon"></div>
+          <h3 class="documento-title" x-text="doc.title"></h3>
+          <div class="documento-meta">
+            <span x-text="formatDate(doc.date)"></span>
+            <span> • </span>
+            <span x-text="doc.size"></span>
+          </div>
+          <div class="documento-actions">
+            <button class="documento-btn" @click.stop="downloadDocument(doc)">
+              <i class="fas fa-download"></i> Baixar
+            </button>
+            <button class="documento-btn primary" @click.stop="viewDocument(doc)">
+              <i class="fas fa-eye"></i> Visualizar
+            </button>
+          </div>
+        </div>
+      </template>
+    </div>
+    
+    <!-- Estado Vazio -->
+    <div class="documento-empty" x-show="filteredDocuments.length === 0">
+      <div class="documento-empty-icon"><i class="fas fa-folder"></i></div>
+      <p>Nenhum documento encontrado nesta categoria.</p>
+    </div>
+    
+    <!-- Modal de Visualização -->
+    <div 
+      x-show="selectedDocument"
+      @click.self="selectedDocument = null"
+      class="documento-preview"
+      x-cloak>
+      <div class="documento-preview-content" @click.stop>
+        <div class="documento-preview-header">
+          <h3 class="documento-preview-title" x-text="selectedDocument?.title"></h3>
+          <button 
+            @click="selectedDocument = null"
+            class="documento-preview-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="documento-preview-body">
+          <p>Visualização do documento: <strong x-text="selectedDocument?.title"></strong></p>
+          <p class="documento-meta">
+            Data: <span x-text="formatDate(selectedDocument?.date)"></span> • 
+            Tamanho: <span x-text="selectedDocument?.size"></span>
+          </p>
+          <div style="margin-top: 1rem;">
+            <button @click="downloadDocument(selectedDocument)" class="btn btn-primary">
+              Baixar PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+[x-cloak] {
+  display: none !important;
+}
+</style>
+

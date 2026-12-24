@@ -1,0 +1,130 @@
+<!-- Dashboard Component -->
+<section id="dashboard" class="dashboard-container" x-data="dashboardData()" x-show="currentPage === 'dashboard' && currentView !== 'app-cliente' && currentView !== 'app-vendedor'" data-view="completa">
+  <div class="container">
+    <!-- Visão Completa: Todas as funcionalidades -->
+    <div x-show="currentView === 'completa'">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Dashboard de Geração</h1>
+        <p class="dashboard-subtitle">Acompanhe sua economia em tempo real</p>
+      </div>
+      
+      <!-- Status do Sistema -->
+      <div class="status-banner" :class="systemStatus === 'ativo' ? 'active' : 'inactive'">
+        <div class="status-content">
+          <i :class="systemStatus === 'ativo' ? 'fas fa-check-circle status-icon' : 'fas fa-exclamation-triangle status-icon'"></i>
+          <div>
+            <strong x-text="systemStatus === 'ativo' ? 'Sistema Ativo' : 'Sistema Inativo'"></strong>
+            <p x-text="systemStatus === 'ativo' ? 'Gerando energia normalmente' : 'Verifique a conexão do inversor'"></p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Cards Principais -->
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Geração Hoje</span>
+            <div class="dashboard-card-icon primary"><i class="fas fa-sun"></i></div>
+          </div>
+          <div class="dashboard-card-value" x-text="formatEnergy(data.geracaoHoje)"></div>
+          <div class="dashboard-card-subtitle">Última atualização: <span x-text="formatDateTime(data.ultimaAtualizacao)"></span></div>
+        </div>
+        
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Economia Hoje</span>
+            <div class="dashboard-card-icon success"><i class="fas fa-dollar-sign"></i></div>
+          </div>
+          <div class="dashboard-card-value" x-text="formatCurrency(data.economiaHoje)"></div>
+          <div class="dashboard-card-subtitle">Baseado na tarifa da concessionária</div>
+        </div>
+        
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Geração do Mês</span>
+            <div class="dashboard-card-icon info"><i class="fas fa-chart-line"></i></div>
+          </div>
+          <div class="dashboard-card-value" x-text="formatEnergy(data.geracaoMes)"></div>
+          <div class="dashboard-card-subtitle">Economia: <span x-text="formatCurrency(data.economiaMes)"></span></div>
+        </div>
+        
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <span class="dashboard-card-title">Total Acumulado</span>
+            <div class="dashboard-card-icon success"><i class="fas fa-trophy"></i></div>
+          </div>
+          <div class="dashboard-card-value" x-text="formatEnergy(data.geracaoTotal)"></div>
+          <div class="dashboard-card-subtitle">Economia: <span x-text="formatCurrency(data.economiaTotal)"></span></div>
+        </div>
+      </div>
+      
+      <!-- Gráfico de Geração -->
+      <div class="dashboard-chart-container">
+        <h2 class="dashboard-chart-title">Geração nas Últimas 24 Horas</h2>
+        <canvas id="generationChart"></canvas>
+      </div>
+      
+      <!-- Gráfico Comparativo -->
+      <div class="dashboard-chart-container">
+        <h2 class="dashboard-chart-title">Comparativo: Com vs Sem Solar</h2>
+        <canvas id="comparisonChart"></canvas>
+      </div>
+      
+      <!-- Impacto Ambiental -->
+      <div class="impact-stats">
+        <div class="impact-stat">
+          <div class="impact-stat-icon"><i class="fas fa-tree"></i></div>
+          <div class="impact-stat-value" x-text="impact.arvoresSalvas"></div>
+          <div class="impact-stat-label">Árvores Salvas</div>
+        </div>
+        
+        <div class="impact-stat">
+          <div class="impact-stat-icon"><i class="fas fa-globe"></i></div>
+          <div class="impact-stat-value" x-text="formatCO2(impact.co2Evitado)"></div>
+          <div class="impact-stat-label">CO₂ Evitado</div>
+        </div>
+        
+        <div class="impact-stat">
+          <div class="impact-stat-icon"><i class="fas fa-shower"></i></div>
+          <div class="impact-stat-value" x-text="impact.banhosQuentes"></div>
+          <div class="impact-stat-label">Banhos Quentes</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Visão Mobile: Layout otimizado para mobile (mantido para compatibilidade) -->
+    <div x-show="currentView === 'mobile' && currentView !== 'app-cliente'">
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Minha Energia Solar</h1>
+      </div>
+      
+      <!-- Card Principal Mobile -->
+      <div class="dashboard-card" style="margin-bottom: 1rem; text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;"><i class="fas fa-dollar-sign icon-2xl"></i></div>
+        <div class="dashboard-card-value" style="font-size: 2.5rem; color: var(--color-success); font-weight: var(--font-weight-bold);" x-text="formatCurrency(data.economiaMes)"></div>
+        <div class="dashboard-card-subtitle" style="font-size: 1rem;">Economia este mês</div>
+      </div>
+      
+      <!-- Cards Secundários Mobile -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+        <div class="dashboard-card" style="padding: 1rem;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;"><i class="fas fa-sun icon-lg"></i></div>
+          <div style="font-size: 1.25rem; font-weight: var(--font-weight-bold);" x-text="formatEnergy(data.geracaoHoje)"></div>
+          <div style="font-size: 0.75rem; color: var(--color-text-light); font-weight: var(--font-weight-regular);">Hoje</div>
+        </div>
+        
+        <div class="dashboard-card" style="padding: 1rem;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;"><i class="fas fa-chart-line icon-lg"></i></div>
+          <div style="font-size: 1.25rem; font-weight: var(--font-weight-bold);" x-text="formatEnergy(data.geracaoMes)"></div>
+          <div style="font-size: 0.75rem; color: var(--color-text-light); font-weight: var(--font-weight-regular);">Este mês</div>
+        </div>
+      </div>
+      
+      <!-- Status Mobile -->
+      <div class="status-badge active" style="width: 100%; text-align: center; padding: 0.75rem; margin-bottom: 1rem;">
+        <i class="fas fa-check-circle"></i> <span>Sistema Ativo</span>
+      </div>
+    </div>
+  </div>
+</section>
+

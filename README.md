@@ -48,9 +48,9 @@ npm run demo -- alpendre      # gera public/showcase/demo-alpendre.mp4
 
 Sem o nome do produto, os comandos fazem todos. As telas do RCA e do Palavra foram salvas à mão em `showreel/captures/`.
 
-## Demo Áurea Moda
+## Demos com marca fictícia
 
-Loja fictícia em `public/demos/aurea/`. A loja é o `index.html`; aplicativos e painel ficam em `sistema/`.
+A empresa de energia solar Telhado Claro fica em `public/demos/solar/` e a loja Áurea Moda, em `public/demos/aurea/`. Na Áurea, a loja é o `index.html`; aplicativos e painel ficam em `sistema/`.
 
 ## Deploy
 

@@ -1,0 +1,143 @@
+<!-- Chamados Component -->
+<section id="chamados" class="chamados-container" x-data="chamadosData()" x-show="currentPage === 'chamados'" data-view="completa,mobile">
+  <div class="container">
+    <div class="chamados-header">
+      <div>
+        <h1 class="chamados-title">Central de Chamados</h1>
+        <p>Solicite suporte técnico ou manutenção</p>
+      </div>
+      <button @click="showForm = true" class="btn btn-primary">
+        <span>➕</span> Novo Chamado
+      </button>
+    </div>
+    
+    <!-- Lista de Chamados -->
+    <div class="chamados-list" x-show="!showForm">
+      <template x-for="chamado in chamados" :key="chamado.id">
+        <div class="chamado-card">
+          <div class="chamado-header">
+            <div class="chamado-info">
+              <div class="chamado-id" x-text="'ID: ' + chamado.id"></div>
+              <h3 class="chamado-titulo" x-text="chamado.titulo"></h3>
+              <p class="chamado-descricao" x-text="chamado.descricao"></p>
+              <div class="chamado-meta">
+                <span><strong>Tipo:</strong> <span x-text="chamado.tipo"></span></span>
+                <span><strong>Aberto em:</strong> <span x-text="formatDateTime(chamado.dataAbertura)"></span></span>
+                <span><strong>Última atualização:</strong> <span x-text="formatDateTime(chamado.dataAtualizacao)"></span></span>
+              </div>
+            </div>
+            <div class="chamado-status" :class="chamado.status.replace('-', '')" x-text="getStatusText(chamado.status)"></div>
+          </div>
+        </div>
+      </template>
+      
+      <div x-show="chamados.length === 0" class="chamado-empty">
+        <p>Nenhum chamado encontrado.</p>
+      </div>
+    </div>
+    
+    <!-- Formulário de Novo Chamado -->
+    <div class="chamado-form" x-show="showForm">
+      <h2>Novo Chamado Técnico</h2>
+      
+      <form @submit.prevent="submitChamado">
+        <div class="form-group">
+          <label class="form-label required">Tipo de Problema</label>
+          <select class="form-select" x-model="form.tipo" required>
+            <option value="">Selecione...</option>
+            <option value="Falha Técnica">Falha Técnica</option>
+            <option value="Manutenção">Manutenção</option>
+            <option value="Limpeza">Limpeza</option>
+            <option value="Dúvida">Dúvida</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label required">Título</label>
+          <input 
+            type="text" 
+            class="form-input" 
+            x-model="form.titulo"
+            placeholder="Ex: Sistema não está gerando energia"
+            required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label required">Descrição</label>
+          <textarea 
+            class="form-textarea" 
+            x-model="form.descricao"
+            placeholder="Descreva o problema em detalhes..."
+            required></textarea>
+        </div>
+        
+        <!-- Checklist de Diagnóstico (Prevenção de Erros - Heurística 5) -->
+        <div class="checklist-group" x-show="form.tipo === 'Falha Técnica'">
+          <div class="checklist-title">Checklist de Diagnóstico</div>
+          <div class="checklist-items">
+            <label class="form-checkbox">
+              <input type="checkbox" x-model="form.checklist.disjuntor">
+              <span class="form-checkbox-label">O disjuntor principal está ligado?</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" x-model="form.checklist.inversor">
+              <span class="form-checkbox-label">O inversor está ligado e sem luz vermelha?</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" x-model="form.checklist.placas">
+              <span class="form-checkbox-label">As placas estão visíveis e sem sombreamento?</span>
+            </label>
+            <label class="form-checkbox">
+              <input type="checkbox" x-model="form.checklist.wifi">
+              <span class="form-checkbox-label">O Wi-Fi está funcionando normalmente?</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Fotos (opcional)</label>
+          <div class="form-file-upload">
+            <input 
+              type="file" 
+              class="form-file-input" 
+              @change="handleFileUpload"
+              accept="image/*"
+              multiple>
+            <label class="form-file-label">
+              <span>📷</span>
+              <span>Clique para adicionar fotos</span>
+            </label>
+          </div>
+          <div class="form-file-preview" x-show="form.fotos.length > 0">
+            <template x-for="(foto, index) in form.fotos" :key="index">
+              <div class="form-file-item">
+                <span x-text="foto.name"></span>
+                <button 
+                  type="button"
+                  @click="removeFile(index)"
+                  class="form-file-remove">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </template>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" @click="cancelForm" class="btn btn-outline">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Enviar Chamado
+          </button>
+        </div>
+      </form>
+      
+      <div x-show="formSuccess" class="form-success">
+        Chamado criado com sucesso! ID: <strong x-text="newChamadoId"></strong>
+      </div>
+    </div>
+  </div>
+</section>
+

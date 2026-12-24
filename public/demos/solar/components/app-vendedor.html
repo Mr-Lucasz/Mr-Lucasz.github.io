@@ -1,0 +1,895 @@
+<!-- App Vendedor/Gestor - Visão Mobile Realista -->
+<section id="app-vendedor" class="app-mobile-container" x-data="appVendedorData()" x-show="currentView === 'app-vendedor'" data-view="app-vendedor">
+  <div class="mobile-frame">
+    <!-- Header do App -->
+    <div class="mobile-header" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);">
+      <div class="mobile-header-content">
+        <div class="mobile-logo">
+          <i class="fas fa-bolt" style="font-size: 1.5rem;"></i>
+          <span style="font-weight: var(--font-weight-bold); color: white;">Telhado Claro</span>
+          <span style="font-size: 0.75rem; opacity: 0.8;">Gestor</span>
+        </div>
+        <button class="mobile-menu-btn" @click="showMenu = !showMenu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Menu Lateral (Drawer) -->
+    <template x-if="showMenu">
+      <div class="mobile-drawer" @click.away="showMenu = false">
+        <div class="mobile-drawer-backdrop" @click="showMenu = false"></div>
+        <div class="mobile-drawer-content" @click.stop>
+        <div class="mobile-drawer-header">
+          <h3>Menu Gestor</h3>
+          <button @click="showMenu = false"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="mobile-drawer-nav">
+          <div class="nav-section">
+            <div class="nav-section-title">Visão Geral</div>
+            <a @click.prevent="navigateTo('dashboard'); showMenu = false" :class="{ 'active': currentPage === 'dashboard' }">
+              <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+          </div>
+          <div class="nav-section">
+            <div class="nav-section-title">Gestão</div>
+            <a @click.prevent="navigateTo('projetos'); showMenu = false" :class="{ 'active': currentPage === 'projetos' }">
+              <i class="fas fa-clipboard-list"></i> Projetos
+            </a>
+            <a @click.prevent="navigateTo('clientes'); showMenu = false" :class="{ 'active': currentPage === 'clientes' }">
+              <i class="fas fa-users"></i> Clientes
+            </a>
+            <a @click.prevent="navigateTo('equipe'); showMenu = false" :class="{ 'active': currentPage === 'equipe' }">
+              <span>👷</span> Equipe
+            </a>
+          </div>
+          <div class="nav-section">
+            <div class="nav-section-title">Suporte</div>
+            <a @click.prevent="navigateTo('chamados'); showMenu = false" :class="{ 'active': currentPage === 'chamados' }">
+              <i class="fas fa-ticket-alt"></i> Chamados
+            </a>
+          </div>
+          <div class="nav-section">
+            <div class="nav-section-title">Relatórios</div>
+            <a @click.prevent="navigateTo('relatorios'); showMenu = false" :class="{ 'active': currentPage === 'relatorios' }">
+              <i class="fas fa-chart-bar"></i> Relatórios
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+    </template>
+    
+    <!-- Conteúdo Principal -->
+    <div class="mobile-content">
+      <!-- Dashboard Gestor -->
+      <div x-show="currentPage === 'dashboard'" class="mobile-page">
+        <div class="mobile-stats-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="mobile-stat-card" @click="navigateTo('projetos')">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-clipboard-list icon-xl"></i></div>
+            <div style="font-size: 1.5rem; font-weight: var(--font-weight-bold);" x-text="stats.projetosAtivos"></div>
+            <div style="font-size: 0.75rem; color: var(--color-text-light); font-weight: var(--font-weight-regular);">Projetos Ativos</div>
+          </div>
+          
+          <div class="mobile-stat-card" @click="navigateTo('clientes')">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-users icon-xl"></i></div>
+            <div style="font-size: 1.5rem; font-weight: var(--font-weight-bold);" x-text="stats.totalClientes"></div>
+            <div style="font-size: 0.75rem; color: var(--color-text-light); font-weight: var(--font-weight-regular);">Total Clientes</div>
+          </div>
+          
+          <div class="mobile-stat-card" @click="navigateTo('chamados')">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-ticket-alt icon-xl"></i></div>
+            <div style="font-size: 1.5rem; font-weight: var(--font-weight-bold);" x-text="stats.chamadosAbertos"></div>
+            <div style="font-size: 0.75rem; color: #7F8C8D;">Chamados Abertos</div>
+          </div>
+          
+          <div class="mobile-stat-card" @click="navigateTo('relatorios')">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-dollar-sign icon-xl"></i></div>
+            <div style="font-size: 1.5rem; font-weight: 700;" x-text="formatCurrency(stats.receitaMes)"></div>
+            <div style="font-size: 0.75rem; color: #7F8C8D;">Receita do Mês</div>
+          </div>
+        </div>
+        
+        <div class="mobile-section-title">Ações Rápidas</div>
+        
+        <div class="mobile-actions">
+          <button class="mobile-action-btn" @click="navigateTo('projetos')">
+            <span>➕</span>
+            <div>
+              <strong>Novo Projeto</strong>
+              <small>Criar novo projeto solar</small>
+            </div>
+          </button>
+          
+          <button class="mobile-action-btn" @click="navigateTo('clientes')">
+            <span>👤</span>
+            <div>
+              <strong>Novo Cliente</strong>
+              <small>Cadastrar cliente</small>
+            </div>
+          </button>
+          
+          <button class="mobile-action-btn" @click="navigateTo('chamados')">
+            <i class="fas fa-ticket-alt"></i>
+            <div>
+              <strong>Ver Chamados</strong>
+              <small>Gerenciar suporte</small>
+            </div>
+          </button>
+        </div>
+        
+        <div class="mobile-section-title">Projetos Recentes</div>
+        
+        <div class="mobile-projetos-list">
+          <template x-for="projeto in projetosRecentes" :key="projeto.id">
+            <div class="mobile-projeto-card" @click="navigateTo('projetos')">
+              <div class="mobile-projeto-header">
+                <strong x-text="projeto.cliente"></strong>
+                <span class="mobile-projeto-status" :class="projeto.status" x-text="projeto.status"></span>
+              </div>
+              <p style="margin: 0.5rem 0; color: #7F8C8D; font-size: 0.875rem;" x-text="projeto.endereco"></p>
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #7F8C8D;">
+                <span x-text="'Potência: ' + projeto.potencia + ' kWp'"></span>
+                <span x-text="formatDate(projeto.data)"></span>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Projetos -->
+      <div x-show="currentPage === 'projetos'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Projetos</h2>
+          <button class="mobile-add-btn" @click="showNovoProjeto = true">+</button>
+        </div>
+        
+        <div class="mobile-filters">
+          <button 
+            @click="filterProjetos = 'todos'"
+            class="mobile-filter-btn"
+            :class="{ 'active': filterProjetos === 'todos' }">
+            Todos
+          </button>
+          <button 
+            @click="filterProjetos = 'em-andamento'"
+            class="mobile-filter-btn"
+            :class="{ 'active': filterProjetos === 'em-andamento' }">
+            Em Andamento
+          </button>
+          <button 
+            @click="filterProjetos = 'concluidos'"
+            class="mobile-filter-btn"
+            :class="{ 'active': filterProjetos === 'concluidos' }">
+            Concluídos
+          </button>
+        </div>
+        
+        <div class="mobile-projetos-list">
+          <template x-for="projeto in filteredProjetos" :key="projeto.id">
+            <div class="mobile-projeto-card" @click="verProjeto(projeto)">
+              <div class="mobile-projeto-header">
+                <strong x-text="projeto.cliente"></strong>
+                <span class="mobile-projeto-status" :class="projeto.status" x-text="projeto.status"></span>
+              </div>
+              <p style="margin: 0.5rem 0; color: #7F8C8D; font-size: 0.875rem;" x-text="projeto.endereco"></p>
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #7F8C8D;">
+                <span x-text="'Potência: ' + projeto.potencia + ' kWp'"></span>
+                <span x-text="formatDate(projeto.data)"></span>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Clientes -->
+      <div x-show="currentPage === 'clientes'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Clientes</h2>
+          <button class="mobile-add-btn" @click="showNovoCliente = true">+</button>
+        </div>
+        
+        <div class="mobile-search">
+          <input 
+            type="text" 
+            placeholder="Buscar cliente..."
+            x-model="searchCliente"
+            @input="filtrarClientes">
+        </div>
+        
+        <div class="mobile-clientes-list">
+          <template x-for="cliente in filteredClientes" :key="cliente.id">
+            <div class="mobile-cliente-card" @click="verCliente(cliente)">
+              <div class="mobile-cliente-avatar">
+                <span x-text="cliente.nome.charAt(0).toUpperCase()"></span>
+              </div>
+              <div class="mobile-cliente-info">
+                <strong x-text="cliente.nome"></strong>
+                <small x-text="cliente.email"></small>
+                <small x-text="cliente.telefone"></small>
+              </div>
+              <span>›</span>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Chamados -->
+      <div x-show="currentPage === 'chamados'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Chamados</h2>
+        </div>
+        
+        <div class="mobile-filters">
+          <button 
+            @click="filterChamados = 'todos'"
+            class="mobile-filter-btn"
+            :class="{ 'active': filterChamados === 'todos' }">
+            Todos
+          </button>
+          <button 
+            @click="filterChamados = 'aberto'"
+            class="mobile-filter-btn"
+            :class="{ 'active': filterChamados === 'aberto' }">
+            Abertos
+          </button>
+          <button 
+            @click="filterChamados = 'em-andamento'"
+            class="mobile-filter-btn"
+            :class="{ 'active': filterChamados === 'em-andamento' }">
+            Em Andamento
+          </button>
+        </div>
+        
+        <div class="mobile-chamados-list">
+          <template x-for="chamado in filteredChamados" :key="chamado.id">
+            <div class="mobile-chamado-card" @click="verChamado(chamado)">
+              <div class="mobile-chamado-header">
+                <strong x-text="chamado.titulo"></strong>
+                <span class="mobile-chamado-status" :class="chamado.status.replace('-', '')" x-text="getStatusText(chamado.status)"></span>
+              </div>
+              <p x-text="chamado.descricao"></p>
+              <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                <small x-text="'Cliente: ' + chamado.cliente"></small>
+                <small x-text="formatDateTime(chamado.dataAbertura)"></small>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Equipe -->
+      <div x-show="currentPage === 'equipe'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Equipe</h2>
+        </div>
+        
+        <div class="mobile-equipe-list">
+          <template x-for="membro in equipe" :key="membro.id">
+            <div class="mobile-equipe-card">
+              <div class="mobile-cliente-avatar" style="background: #3498DB;">
+                <span x-text="membro.nome.charAt(0).toUpperCase()"></span>
+              </div>
+              <div class="mobile-cliente-info" style="flex: 1;">
+                <strong x-text="membro.nome"></strong>
+                <small x-text="membro.cargo"></small>
+                <small x-text="membro.telefone"></small>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.875rem; font-weight: var(--font-weight-bold); color: var(--color-success);" x-text="membro.projetosAtivos"></div>
+                <div style="font-size: 0.75rem; color: #7F8C8D;">Projetos</div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Relatórios -->
+      <div x-show="currentPage === 'relatorios'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Relatórios</h2>
+        </div>
+        
+        <div class="mobile-actions">
+          <button class="mobile-action-btn" @click="gerarRelatorio('vendas')">
+            <i class="fas fa-chart-line"></i>
+            <div>
+              <strong>Relatório de Vendas</strong>
+              <small>Últimos 30 dias</small>
+            </div>
+          </button>
+          
+          <button class="mobile-action-btn" @click="gerarRelatorio('instalacoes')">
+            <i class="fas fa-bolt"></i>
+            <div>
+              <strong>Relatório de Instalações</strong>
+              <small>Status e prazos</small>
+            </div>
+          </button>
+          
+          <button class="mobile-action-btn" @click="gerarRelatorio('financeiro')">
+            <i class="fas fa-dollar-sign"></i>
+            <div>
+              <strong>Relatório Financeiro</strong>
+              <small>Receitas e despesas</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom Navigation Bar -->
+    <div class="mobile-bottom-nav">
+      <button @click="navigateTo('dashboard')" :class="{ 'active': currentPage === 'dashboard' }">
+        <i class="fas fa-chart-line"></i>
+        <small>Dashboard</small>
+      </button>
+      <button @click="navigateTo('projetos')" :class="{ 'active': currentPage === 'projetos' }">
+        <i class="fas fa-clipboard-list"></i>
+        <small>Projetos</small>
+      </button>
+      <button @click="navigateTo('clientes')" :class="{ 'active': currentPage === 'clientes' }">
+        <i class="fas fa-users"></i>
+        <small>Clientes</small>
+      </button>
+      <button @click="navigateTo('chamados')" :class="{ 'active': currentPage === 'chamados' }">
+        <i class="fas fa-ticket-alt"></i>
+        <small>Chamados</small>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+.app-mobile-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background: #F0F0F0;
+  min-height: 100vh;
+}
+
+.mobile-frame {
+  width: 100%;
+  max-width: 414px;
+  height: 896px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* REGRA CRÍTICA: Header sempre visível em todas as abas */
+#app-vendedor .mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-shrink: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+}
+
+/* Conteúdo com scroll independente */
+#app-vendedor .mobile-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-header {
+  color: white;
+  padding: 1rem;
+}
+
+.mobile-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.mobile-menu-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.mobile-content {
+  padding-bottom: 80px;
+}
+
+.mobile-page {
+  padding: 1rem;
+}
+
+.mobile-page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E1E8ED;
+}
+
+.mobile-back-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-text-main);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-page-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.mobile-add-btn {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mobile-stat-card {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-stat-card:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-section-title {
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+.mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-action-btn:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-action-btn span {
+  font-size: 2rem;
+}
+
+.mobile-action-btn strong {
+  display: block;
+  color: var(--color-text-main);
+  margin-bottom: 0.25rem;
+}
+
+.mobile-action-btn small {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.mobile-chamados-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-chamado-card {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.mobile-chamado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.mobile-chamado-header strong {
+  flex: 1;
+  color: var(--color-text-main);
+}
+
+.mobile-chamado-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mobile-chamado-status.aberto {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498DB;
+}
+
+.mobile-chamado-status.emandamento {
+  background: rgba(243, 156, 18, 0.1);
+  color: #F39C12;
+}
+
+.mobile-chamado-status.resolvido {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27AE60;
+}
+
+.mobile-chamado-card p {
+  margin: 0.5rem 0;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.mobile-chamado-card small {
+  color: var(--color-text-light);
+  font-size: 0.75rem;
+}
+
+.mobile-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.mobile-filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #E1E8ED;
+  background: white;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #2C3E50;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.mobile-filter-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: #C2571A;
+}
+
+.mobile-projetos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-projeto-card {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-projeto-card:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-projeto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.mobile-projeto-header strong {
+  flex: 1;
+  color: #2C3E50;
+}
+
+.mobile-projeto-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mobile-projeto-status.em-andamento {
+  background: rgba(243, 156, 18, 0.1);
+  color: #F39C12;
+}
+
+.mobile-projeto-status.concluido {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27AE60;
+}
+
+.mobile-projeto-status.pendente {
+  background: rgba(127, 140, 141, 0.1);
+  color: #7F8C8D;
+}
+
+.mobile-search {
+  margin-bottom: 1rem;
+}
+
+.mobile-search input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #E1E8ED;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.mobile-clientes-list,
+.mobile-equipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-cliente-card,
+.mobile-equipe-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-cliente-card:active,
+.mobile-equipe-card:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-cliente-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.mobile-cliente-info {
+  flex: 1;
+}
+
+.mobile-cliente-info strong {
+  display: block;
+  color: #2C3E50;
+  margin-bottom: 0.25rem;
+}
+
+.mobile-cliente-info small {
+  display: block;
+  color: #7F8C8D;
+  font-size: 0.75rem;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+}
+
+.mobile-drawer-backdrop {
+  flex: 1;
+  background: rgba(0,0,0,0.5);
+}
+
+.mobile-drawer-content {
+  width: 280px;
+  background: white;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E1E8ED;
+}
+
+.mobile-drawer-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #2C3E50;
+}
+
+.mobile-drawer-header button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #2C3E50;
+  cursor: pointer;
+  padding: 0.25rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.mobile-drawer-header button:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #7F8C8D;
+  letter-spacing: 0.5px;
+  padding: 0 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.mobile-drawer-nav a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #2C3E50;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.mobile-drawer-nav a:hover {
+  background: rgba(44, 62, 80, 0.1);
+  color: #2C3E50;
+}
+
+.mobile-drawer-nav a.active {
+  background: rgba(44, 62, 80, 0.15);
+  color: #2C3E50;
+  border-left: 3px solid #2C3E50;
+  padding-left: calc(1rem - 3px);
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #E1E8ED;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem 0;
+  z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+}
+
+.mobile-bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  color: #7F8C8D;
+  cursor: pointer;
+  padding: 0.5rem;
+  flex: 1;
+  transition: color 0.2s;
+}
+
+.mobile-bottom-nav button span {
+  font-size: 1.5rem;
+}
+
+.mobile-bottom-nav button small {
+  font-size: 0.75rem;
+}
+
+.mobile-bottom-nav button.active {
+  color: #2C3E50;
+}
+
+/* Nas visões de app, sempre ocupa toda a tela */
+body.view-app-cliente .app-mobile-container,
+body.view-app-vendedor .app-mobile-container {
+  padding: 0 !important;
+}
+
+body.view-app-cliente .mobile-frame,
+body.view-app-vendedor .mobile-frame {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+</style>
+

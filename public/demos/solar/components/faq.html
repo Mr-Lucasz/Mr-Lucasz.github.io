@@ -1,0 +1,158 @@
+<!-- FAQ Component -->
+<section id="faq" class="faq-container" x-data="faqData()" x-show="currentPage === 'faq' && currentView === 'completa'" data-view="completa">
+  <div class="container">
+    <div class="faq-header">
+      <h1 class="faq-title">Dúvidas Frequentes</h1>
+      <p class="faq-subtitle">Encontre respostas para as principais dúvidas sobre energia solar</p>
+    </div>
+    
+    <div class="faq-search">
+      <input 
+        type="text" 
+        class="faq-search-input"
+        placeholder="Buscar dúvidas..."
+        x-model="searchTerm"
+        @input="filterFAQs">
+    </div>
+    
+    <div class="faq-filters">
+      <button 
+        @click="filter = 'all'"
+        class="filter-btn"
+        :class="{ 'active': filter === 'all' }">
+        Todas
+      </button>
+      <template x-for="categoria in categorias" :key="categoria">
+        <button 
+          @click="filter = categoria"
+          class="filter-btn"
+          :class="{ 'active': filter === categoria }"
+          x-text="categoria">
+        </button>
+      </template>
+    </div>
+    
+    <div class="faq-list">
+      <template x-for="faq in filteredFAQs" :key="faq.id">
+        <div class="faq-item" x-data="{ open: false }">
+          <button 
+            @click="open = !open"
+            class="faq-question">
+            <span x-text="faq.pergunta"></span>
+            <span class="faq-icon" x-text="open ? '−' : '+'"></span>
+          </button>
+          <div 
+            x-show="open"
+            x-collapse
+            class="faq-answer">
+            <p x-text="faq.resposta"></p>
+            <div class="faq-category">
+              <span>Categoria: </span>
+              <strong x-text="faq.categoria"></strong>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    
+    <div x-show="filteredFAQs.length === 0" class="faq-empty">
+      <p>Nenhuma dúvida encontrada.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-container {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.faq-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 0.5rem;
+}
+
+.faq-search {
+  margin-bottom: 1.5rem;
+}
+
+.faq-search-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #E1E8ED;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.faq-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 1.5rem;
+  background: white;
+  border: none;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.faq-question:hover {
+  background: #F8F9FA;
+}
+
+.faq-icon {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.faq-answer {
+  padding: 0 1.5rem 1.5rem;
+  color: #7F8C8D;
+  line-height: 1.6;
+}
+
+.faq-category {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #E1E8ED;
+  font-size: 0.875rem;
+}
+
+.faq-empty {
+  text-align: center;
+  padding: 3rem;
+  color: #7F8C8D;
+}
+</style>
+

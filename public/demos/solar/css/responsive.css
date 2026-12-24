@@ -1,0 +1,166 @@
+/* ============================================
+   Responsive - Media Queries
+   ============================================ */
+
+/* Mobile First - Base já é mobile */
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .documentos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .chamados-header {
+    flex-direction: row;
+  }
+  
+  .form-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .documentos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .timeline-item {
+    padding-left: 100px;
+  }
+  
+  .timeline::before {
+    left: 40px;
+  }
+  
+  .timeline-item::before {
+    left: 32px;
+  }
+}
+
+/* Mobile específico - ajustes para telas pequenas */
+@media (max-width: 767px) {
+  .dashboard-container,
+  .timeline-container,
+  .documentos-container,
+  .chamados-container,
+  .calculadora-container {
+    padding: var(--spacing-md);
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .documentos-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .documentos-filters {
+    flex-direction: column;
+  }
+  
+  .filter-btn {
+    width: 100%;
+  }
+  
+  .chamados-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .chamado-header {
+    flex-direction: column;
+  }
+  
+  .chamado-meta {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+  
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .timeline-item {
+    padding-left: 60px;
+  }
+  
+  .timeline::before {
+    left: 20px;
+  }
+  
+  .timeline-item::before {
+    left: 12px;
+  }
+}
+
+/* Telas muito pequenas (360px) */
+@media (max-width: 360px) {
+  :root {
+    --font-size-base: 14px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+  }
+  
+  .dashboard-card,
+  .documento-card,
+  .chamado-card {
+    padding: var(--spacing-md);
+  }
+  
+  .calculadora-form,
+  .calculadora-results {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Impressão */
+@media print {
+  .header,
+  .footer,
+  .btn,
+  .form-actions {
+    display: none;
+  }
+  
+  .dashboard-container,
+  .timeline-container,
+  .documentos-container,
+  .chamados-container,
+  .calculadora-container {
+    padding: 0;
+  }
+  
+  .card,
+  .dashboard-card,
+  .documento-card,
+  .chamado-card {
+    box-shadow: none;
+    border: 1px solid var(--color-border);
+    page-break-inside: avoid;
+  }
+}
+

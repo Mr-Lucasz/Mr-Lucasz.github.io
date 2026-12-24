@@ -1,0 +1,98 @@
+<!-- Timeline Component -->
+<section id="timeline" class="timeline-container" x-data="timelineData()" x-show="currentPage === 'timeline'" data-view="completa,mobile">
+  <div class="container">
+    <div class="timeline-header-section">
+      <h1 class="timeline-main-title">Acompanhamento da Instalação</h1>
+      <p class="timeline-main-subtitle">Acompanhe cada etapa do seu projeto solar</p>
+    </div>
+    
+    <div class="timeline">
+      <template x-for="(step, index) in steps" :key="step.id">
+        <div class="timeline-item" :class="step.status">
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3 class="timeline-title" x-text="step.title"></h3>
+              <span class="timeline-date" x-text="step.date ? formatDate(step.date) : 'Aguardando'"></span>
+            </div>
+            
+            <p class="timeline-description" x-text="step.description"></p>
+            
+            <div class="timeline-status" :class="step.status" x-text="getStatusText(step.status)"></div>
+            
+            <div x-show="step.alert" class="timeline-alert" x-text="step.alert"></div>
+            
+            <div x-show="step.documents && step.documents.length > 0" class="timeline-documents">
+              <template x-for="doc in step.documents" :key="doc.name">
+                <a :href="doc.url" class="timeline-document-link" target="_blank">
+                  <span>📄</span>
+                  <span x-text="doc.name"></span>
+                </a>
+              </template>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    
+    <!-- Informações Adicionais -->
+    <div class="timeline-info">
+      <div class="info-card">
+        <h3>📞 Precisa de Ajuda?</h3>
+        <p>Entre em contato conosco se tiver dúvidas sobre o andamento do seu projeto.</p>
+        <button @click="navigateTo('chamados')" class="btn btn-primary">Abrir Chamado</button>
+      </div>
+      
+      <div class="info-card">
+        <h3><i class="fas fa-clock"></i> Prazos da concessionária</h3>
+        <p>Os prazos de análise e aprovação pela concessionária podem variar entre 15 a 30 dias úteis, conforme a Resolução Normativa 1.000/2021 da ANEEL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.timeline-header-section {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.timeline-main-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-main-subtitle {
+  font-size: 1rem;
+  color: var(--color-text-light);
+}
+
+.timeline-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.info-card {
+  background: var(--color-bg-light);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+}
+
+.info-card p {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+</style>
+

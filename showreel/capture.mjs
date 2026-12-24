@@ -6,6 +6,7 @@ import { chromium } from "playwright-core";
 
 const OUT = new URL("./captures/", import.meta.url).pathname.replace(/^\/([A-Z]:)/i, "$1");
 const AUREA = "http://localhost:4330/demos/aurea/";
+const SOLAR = "http://localhost:4330/demos/solar/";
 const ALPENDRE = "https://alpendre.imobsaas-api.workers.dev/";
 const EDENICOS = "https://edenico-system.vercel.app/comunidade";
 const go = (url, wait = 3000) => async (page) => {
@@ -39,16 +40,16 @@ const SHOTS = {
   leadflow: [{ run: go("https://lead-flow-five-gamma.vercel.app") }],
   agendaqui: [{ run: go("https://agendaaqui-esportes-web.vercel.app") }],
   solar: [
-    { run: go("https://prototype-solar.vercel.app") },
-    { run: click("Visão 2: App Cliente") },
-    { run: click("Visão 3: App Vendedor/Gestor") },
+    { fixed: true, run: go(SOLAR, 5000) },
+    { fixed: true, run: click("App do cliente") },
+    { fixed: true, run: click("App da equipe") },
   ],
   edenicos: [{ run: go(EDENICOS) }, { run: go(`${EDENICOS}/personagens`) }, { run: go(`${EDENICOS}/classificacoes`) }],
   inthegrar: [{ run: go("https://inthegrar-frontend-omega.vercel.app") }],
   hiper: [{ run: go("https://hiper-vistorias.vercel.app") }],
 };
 
-const types = { html: "text/html; charset=utf-8" };
+const types = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", svg: "image/svg+xml" };
 const server = createServer((request, response) => {
   const path = request.url.split("?")[0].replace(/\/$/, "/index.html");
   try {

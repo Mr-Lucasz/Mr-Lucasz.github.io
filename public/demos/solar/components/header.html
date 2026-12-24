@@ -1,0 +1,181 @@
+<!-- Header Component - REMOVIDO: Usar seletor de visões no topo -->
+<!-- Este componente não será mais usado no padrão POC -->
+  <div class="container">
+    <nav class="header-nav">
+      <div class="header-brand">
+        <a href="#" @click.prevent="navigateTo('dashboard')" class="header-logo">
+          <i class="fas fa-sun logo-icon"></i>
+          <span class="logo-text">Telhado Claro</span>
+        </a>
+      </div>
+      
+      <!-- Desktop Menu -->
+      <ul class="header-menu" :class="{ 'mobile-open': mobileMenuOpen }">
+        <li>
+          <a href="#" 
+             @click.prevent="navigateTo('dashboard')" 
+             :class="{ 'active': currentPage === 'dashboard' }"
+             class="header-link">
+            <i class="fas fa-chart-line"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" 
+             @click.prevent="navigateTo('timeline')" 
+             :class="{ 'active': currentPage === 'timeline' }"
+             class="header-link">
+            <i class="fas fa-calendar"></i> Instalação
+          </a>
+        </li>
+        <li>
+          <a href="#" 
+             @click.prevent="navigateTo('documentos')" 
+             :class="{ 'active': currentPage === 'documentos' }"
+             class="header-link">
+            <i class="fas fa-folder"></i> Documentos
+          </a>
+        </li>
+        <li>
+          <a href="#" 
+             @click.prevent="navigateTo('chamados')" 
+             :class="{ 'active': currentPage === 'chamados' }"
+             class="header-link">
+            <i class="fas fa-ticket-alt"></i> Chamados
+          </a>
+        </li>
+        <li>
+          <a href="#" 
+             @click.prevent="navigateTo('calculadora')" 
+             :class="{ 'active': currentPage === 'calculadora' }"
+             class="header-link">
+            <i class="fas fa-calculator"></i> Calculadora
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Mobile Menu Toggle -->
+      <button 
+        @click="mobileMenuOpen = !mobileMenuOpen"
+        class="header-menu-toggle"
+        aria-label="Toggle menu">
+        <i x-show="!mobileMenuOpen" class="fas fa-bars"></i>
+        <i x-show="mobileMenuOpen" class="fas fa-times"></i>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.header {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+}
+
+.logo-text {
+  color: var(--color-primary);
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.header-link:hover {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--color-primary);
+}
+
+.header-link.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.header-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-text);
+  padding: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .header-menu-toggle {
+    display: block;
+  }
+  
+  .header-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+  }
+  
+  .header-menu.mobile-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+  
+  .header-link {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+</style>
+

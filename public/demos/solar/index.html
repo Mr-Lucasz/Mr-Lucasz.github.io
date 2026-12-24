@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demonstração da Prumo7: portal e aplicativos para empresas de energia solar. Marca e dados fictícios.">
+  <link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+  <meta name="robots" content="noindex">
+  <title>Telhado Claro | Demonstração Prumo7</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  
+  <!-- CSS Modular -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/documentos.css">
+  <link rel="stylesheet" href="css/chamados.css">
+  <link rel="stylesheet" href="css/calculadora.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <style>
+    [x-cloak] { display: none !important; }
+    body { font-family: 'Inter', sans-serif; }
+    
+    /* Seletor de Visões */
+    .view-selector {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      border-bottom: 2px solid #E1E8ED;
+      padding: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .view-tabs {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    
+    .view-tab {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      background: #F8F9FA;
+      color: #2C3E50;
+    }
+    
+    .view-tab:hover {
+      background: #E1E8ED;
+    }
+    
+    .view-tab.active {
+      background: #C2571A;
+      color: white;
+      border-color: #C2571A;
+    }
+    
+    /* Mantém o seletor de visões visível em todas as visões */
+    /* Removido: header não some mais nas visões de app */
+    
+    /* Ajusta o layout para ocupar toda a tela nas visões de app */
+    body.view-app-cliente,
+    body.view-app-vendedor {
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body.view-app-cliente #app,
+    body.view-app-vendedor #app {
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* Remove padding e background do container mobile nas visões de app */
+    body.view-app-cliente .app-mobile-container,
+    body.view-app-vendedor .app-mobile-container {
+      padding: 0 !important;
+      margin: 0 !important;
+      background: #F0F0F0 !important;
+      min-height: 100vh !important;
+      height: 100vh !important;
+      width: 100vw !important;
+    }
+    
+    /* Ajusta o mobile-frame para ocupar toda a tela */
+    body.view-app-cliente .mobile-frame,
+    body.view-app-vendedor .mobile-frame {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    
+    /* Esconde dashboard-container nas visões de app */
+    body.view-app-cliente .dashboard-container,
+    body.view-app-vendedor .dashboard-container {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Seletor de Visões -->
+  <div class="view-selector" x-data="{ currentView: 'completa' }">
+    <div class="view-tabs">
+      <button 
+        @click="currentView = 'completa'; window.changeView('completa')"
+        class="view-tab"
+        :class="{ 'active': currentView === 'completa' }">
+        Portal do cliente
+      </button>
+      <button 
+        @click="currentView = 'app-cliente'; window.changeView('app-cliente')"
+        class="view-tab"
+        :class="{ 'active': currentView === 'app-cliente' }">
+        App do cliente
+      </button>
+      <button 
+        @click="currentView = 'app-vendedor'; window.changeView('app-vendedor')"
+        class="view-tab"
+        :class="{ 'active': currentView === 'app-vendedor' }">
+        App da equipe
+      </button>
+      <span style="margin-left: auto; align-self: center; font-size: 0.8125rem; color: #4b5a60;">Marca e dados fictícios. <a href="/" style="color: #9C4312; font-weight: 600; text-decoration: underline;">Feito pela Prumo7</a></span>
+    </div>
+  </div>
+  
+  <!-- Container principal -->
+  <div id="app" x-data="{ currentPage: 'dashboard', currentView: 'completa' }">
+    <!-- Componentes serão carregados aqui via JavaScript -->
+    <div style="text-align: center; padding: 3rem;">
+      <p>Carregando aplicação...</p>
+    </div>
+  </div>
+  
+  <!-- Scripts Modulares -->
+  <script type="module">
+    import { init } from './js/main.js';
+    
+    // Aguarda Alpine.js estar totalmente carregado
+    function waitForAlpine() {
+      if (window.Alpine) {
+        // Alpine está pronto, inicializa
+        setTimeout(() => init(), 50);
+      } else {
+        // Aguarda mais um pouco
+        setTimeout(waitForAlpine, 50);
+      }
+    }
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', waitForAlpine);
+    } else {
+      waitForAlpine();
+    }
+  </script>
+</body>
+</html>
+

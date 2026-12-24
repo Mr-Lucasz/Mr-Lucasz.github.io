@@ -1,0 +1,131 @@
+<!-- Calculadora Component -->
+<section id="calculadora" class="calculadora-container" x-data="calculadoraData()" x-show="currentPage === 'calculadora' && currentView === 'completa'" data-view="completa">
+  <div class="container">
+    <div class="calculadora-header">
+      <h1 class="calculadora-title">Calculadora Solar</h1>
+      <p class="calculadora-subtitle">Simule sua economia com energia solar</p>
+    </div>
+    
+    <!-- Formulário -->
+    <div class="calculadora-form">
+      <form @submit.prevent="calcular">
+        <div class="form-group">
+          <label class="form-label required">Valor da Fatura Mensal (R$)</label>
+          <input 
+            type="number" 
+            class="form-input" 
+            x-model="form.valorFatura"
+            placeholder="Ex: 300.00"
+            step="0.01"
+            min="0"
+            required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label required">Cidade</label>
+          <select class="form-select" x-model="form.cidade" required>
+            <option value="">Selecione...</option>
+            <option value="Porto Claro">Porto Claro</option>
+            <option value="Vila Nova">Vila Nova</option>
+            <option value="Serra Alta">Serra Alta</option>
+            <option value="Outra">Outra</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label required">Tipo de Ligação</label>
+          <select class="form-select" x-model="form.tipoLigacao" required>
+            <option value="">Selecione...</option>
+            <option value="monofasico">Monofásico</option>
+            <option value="bifasico">Bifásico</option>
+            <option value="trifasico">Trifásico</option>
+          </select>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Calcular Economia
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Resultados -->
+    <div class="calculadora-results" x-show="resultados">
+      <div class="results-header">
+        <h2 class="results-title">Resultado da Simulação</h2>
+        <p class="results-subtitle">Baseado nos dados informados</p>
+      </div>
+      
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="result-icon"><i class="fas fa-sun"></i></div>
+          <div class="result-value" x-text="formatEnergy((resultados?.geracaoEstimada ?? 0))"></div>
+          <div class="result-label">Geração Mensal Estimada</div>
+        </div>
+        
+        <div class="result-card">
+          <div class="result-icon"><i class="fas fa-dollar-sign"></i></div>
+          <div class="result-value" x-text="formatCurrency((resultados?.economiaMensal ?? 0))"></div>
+          <div class="result-label">Economia Mensal</div>
+        </div>
+        
+        <div class="result-card">
+          <div class="result-icon">📦</div>
+          <div class="result-value" x-text="(resultados?.modulosNecessarios ?? 0)"></div>
+          <div class="result-label">Módulos Necessários</div>
+        </div>
+        
+        <div class="result-card">
+          <div class="result-icon">💵</div>
+          <div class="result-value" x-text="formatCurrency((resultados?.investimento ?? 0))"></div>
+          <div class="result-label">Investimento Estimado</div>
+        </div>
+        
+        <div class="result-card">
+          <div class="result-icon"><i class="fas fa-clock"></i></div>
+          <div class="result-value" x-text="(resultados?.payback ?? 0) + ' anos'"></div>
+          <div class="result-label">Payback (Retorno)</div>
+        </div>
+        
+        <div class="result-card">
+          <div class="result-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="result-value" x-text="(resultados?.potenciaSistema ?? 0) + ' kWp'"></div>
+          <div class="result-label">Potência do Sistema</div>
+        </div>
+      </div>
+      
+      <!-- Detalhamento -->
+      <div class="results-breakdown">
+        <h3 class="breakdown-title">Detalhamento do Cálculo</h3>
+        <div class="breakdown-item">
+          <span class="breakdown-label">Consumo Mensal Estimado:</span>
+          <span class="breakdown-value" x-text="formatEnergy((resultados?.consumoMensal ?? 0))"></span>
+        </div>
+        <div class="breakdown-item">
+          <span class="breakdown-label">Tarifa da concessionária (Porto Claro):</span>
+          <span class="breakdown-value" x-text="formatCurrency((resultados?.tarifa ?? 0)) + ' / kWh'"></span>
+        </div>
+        <div class="breakdown-item">
+          <span class="breakdown-label">Irradiação Solar (Porto Claro):</span>
+          <span class="breakdown-value" x-text="(resultados?.irradiacao ?? 0) + ' kWh/m²/dia'"></span>
+        </div>
+        <div class="breakdown-item">
+          <span class="breakdown-label">Economia Anual:</span>
+          <span class="breakdown-value" x-text="formatCurrency((resultados?.economiaAnual ?? 0))"></span>
+        </div>
+      </div>
+      
+      <!-- Informações Adicionais -->
+      <div class="calculadora-info">
+        <h3 class="calculadora-info-title"><i class="fas fa-info-circle"></i> Informações Importantes</h3>
+        <p class="calculadora-info-text">
+          Os valores apresentados são estimativas baseadas em dados médios. 
+          A geração real pode variar conforme condições climáticas, sombreamento e orientação das placas. 
+          Consulte um técnico da Telhado Claro para uma análise personalizada.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+

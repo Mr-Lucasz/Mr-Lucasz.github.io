@@ -1,0 +1,351 @@
+<!-- Navegação para Visão Portal Completo -->
+<nav class="nav-completa" x-data="{ mobileMenuOpen: false }" x-show="currentView === 'completa'" data-view="completa">
+  <div class="nav-completa-container">
+    <!-- Logo -->
+    <div class="nav-completa-brand">
+      <a href="#" @click.prevent="navigateTo('dashboard')" class="nav-completa-logo">
+        <i class="fas fa-sun nav-logo-icon"></i>
+        <span class="nav-logo-text">Telhado Claro</span>
+      </a>
+    </div>
+    
+    <!-- Menu Desktop -->
+    <ul class="nav-completa-menu">
+      <!-- Abas sempre visíveis -->
+      <li>
+        <a href="#" 
+           @click.prevent="navigateTo('dashboard')" 
+           :class="{ 'active': currentPage === 'dashboard' }"
+           class="nav-completa-link">
+          <i class="fas fa-chart-line nav-icon"></i>
+          <span class="nav-text">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" 
+           @click.prevent="navigateTo('timeline')" 
+           :class="{ 'active': currentPage === 'timeline' }"
+           class="nav-completa-link">
+          <i class="fas fa-calendar nav-icon"></i>
+          <span class="nav-text">Instalação</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" 
+           @click.prevent="navigateTo('documentos')" 
+           :class="{ 'active': currentPage === 'documentos' }"
+           class="nav-completa-link">
+          <i class="fas fa-folder nav-icon"></i>
+          <span class="nav-text">Documentos</span>
+        </a>
+      </li>
+      
+      <!-- Abas do Portal Completo -->
+      <li x-show="currentView === 'completa'">
+        <a href="#" 
+           @click.prevent="navigateTo('chamados')" 
+           :class="{ 'active': currentPage === 'chamados' }"
+           class="nav-completa-link">
+          <i class="fas fa-ticket-alt nav-icon"></i>
+          <span class="nav-text">Chamados</span>
+        </a>
+      </li>
+      <li x-show="currentView === 'completa'">
+        <a href="#" 
+           @click.prevent="navigateTo('clube-indicacoes')" 
+           :class="{ 'active': currentPage === 'clube-indicacoes' }"
+           class="nav-completa-link">
+          <i class="fas fa-gift nav-icon"></i>
+          <span class="nav-text">Indique e Ganhe</span>
+        </a>
+      </li>
+      <li x-show="currentView === 'completa'">
+        <a href="#" 
+           @click.prevent="navigateTo('faq')" 
+           :class="{ 'active': currentPage === 'faq' }"
+           class="nav-completa-link">
+          <i class="fas fa-question-circle nav-icon"></i>
+          <span class="nav-text">Dúvidas</span>
+        </a>
+      </li>
+    </ul>
+    
+    <!-- Botão Menu Mobile -->
+    <button 
+      @click="mobileMenuOpen = !mobileMenuOpen"
+      class="nav-completa-toggle"
+      aria-label="Toggle menu">
+      <i x-show="!mobileMenuOpen" class="fas fa-bars"></i>
+      <i x-show="mobileMenuOpen" class="fas fa-times"></i>
+    </button>
+  </div>
+  
+  <!-- Menu Mobile -->
+  <div class="nav-completa-mobile" :class="{ 'open': mobileMenuOpen }" x-show="mobileMenuOpen" x-cloak>
+    <!-- Abas sempre visíveis -->
+    <a href="#" 
+       @click.prevent="navigateTo('dashboard'); mobileMenuOpen = false" 
+       :class="{ 'active': currentPage === 'dashboard' }"
+       class="nav-completa-mobile-link">
+      <i class="fas fa-chart-line"></i> Dashboard
+    </a>
+    <a href="#" 
+       @click.prevent="navigateTo('timeline'); mobileMenuOpen = false" 
+       :class="{ 'active': currentPage === 'timeline' }"
+       class="nav-completa-mobile-link">
+      <i class="fas fa-calendar"></i> Instalação
+    </a>
+    <a href="#" 
+       @click.prevent="navigateTo('documentos'); mobileMenuOpen = false" 
+       :class="{ 'active': currentPage === 'documentos' }"
+       class="nav-completa-mobile-link">
+      <i class="fas fa-folder"></i> Documentos
+    </a>
+    
+    <!-- Abas do Portal Completo -->
+    <a href="#" 
+       x-show="currentView === 'completa'"
+       @click.prevent="navigateTo('chamados'); mobileMenuOpen = false" 
+       :class="{ 'active': currentPage === 'chamados' }"
+       class="nav-completa-mobile-link">
+      <i class="fas fa-ticket-alt"></i> Chamados
+    </a>
+    <a href="#" 
+       x-show="currentView === 'completa'"
+       @click.prevent="navigateTo('clube-indicacoes'); mobileMenuOpen = false" 
+       :class="{ 'active': currentPage === 'clube-indicacoes' }"
+       class="nav-completa-mobile-link">
+      <i class="fas fa-gift"></i> Indique e Ganhe
+    </a>
+    <a href="#" 
+       x-show="currentView === 'completa'"
+       @click.prevent="navigateTo('faq'); mobileMenuOpen = false" 
+       :class="{ 'active': currentPage === 'faq' }"
+       class="nav-completa-mobile-link">
+      <i class="fas fa-question-circle"></i> Dúvidas
+    </a>
+  </div>
+</nav>
+
+<style>
+.nav-completa {
+  background: white;
+  border-bottom: 2px solid #E1E8ED;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Garante que não haja duplicação */
+body #app > nav.nav-completa:not(:first-of-type) {
+  display: none !important;
+}
+
+.nav-completa-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-completa-brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-completa-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: #2C3E50;
+  transition: opacity 0.2s;
+}
+
+.nav-completa-logo:hover {
+  opacity: 0.8;
+}
+
+.nav-logo-icon {
+  font-size: 1.5rem;
+}
+
+.nav-logo-text {
+  color: var(--color-primary);
+}
+
+.nav-completa-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-completa-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: #2C3E50;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.nav-completa-link:hover {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--color-primary);
+}
+
+.nav-completa-link.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.nav-icon {
+  font-size: 1.125rem;
+}
+
+.nav-text {
+  display: inline;
+}
+
+.nav-completa-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #2C3E50;
+  padding: 0.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.nav-completa-toggle:hover {
+  background: rgba(255, 107, 53, 0.1);
+}
+
+.nav-completa-mobile {
+  display: none;
+  flex-direction: column;
+  background: white;
+  border-top: 1px solid #E1E8ED;
+  padding: 0.5rem 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.nav-completa-mobile.open {
+  max-height: 500px;
+}
+
+.nav-completa-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  color: #2C3E50;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.nav-completa-mobile-link:hover {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+}
+
+.nav-completa-mobile-link.active {
+  background: rgba(255, 107, 53, 0.15);
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+}
+
+.nav-completa-mobile-link span {
+  font-size: 1.25rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .nav-completa-menu {
+    gap: 0.125rem;
+  }
+  
+  .nav-completa-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+  
+  .nav-text {
+    display: none;
+  }
+  
+  .nav-icon {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-completa-container {
+    padding: 0 1rem;
+    height: 56px;
+  }
+  
+  .nav-completa-menu {
+    display: none;
+  }
+  
+  .nav-completa-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .nav-completa-mobile {
+    display: flex;
+  }
+  
+  .nav-logo-text {
+    font-size: 1.125rem;
+  }
+}
+
+/* Ajuste de espaçamento para o conteúdo quando a nav está fixa */
+body.view-completa #app {
+  padding-top: 0;
+}
+
+body.view-completa section[id] {
+  scroll-margin-top: 64px;
+}
+
+@media (max-width: 768px) {
+  body.view-minimalista section[id],
+  body.view-tecnica section[id],
+  body.view-completa section[id] {
+    scroll-margin-top: 56px;
+  }
+}
+</style>
+

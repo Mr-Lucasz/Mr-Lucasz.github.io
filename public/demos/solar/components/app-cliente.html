@@ -1,0 +1,934 @@
+<!-- App Cliente - Visão Mobile Realista -->
+<section id="app-cliente" class="app-mobile-container" x-data="appClienteData()" x-show="currentView === 'app-cliente'" data-view="app-cliente">
+  <div class="mobile-frame">
+    <!-- Header do App -->
+    <div class="mobile-header">
+      <div class="mobile-header-content">
+        <div class="mobile-logo">
+          <i class="fas fa-sun" style="font-size: 1.5rem;"></i>
+          <span style="font-weight: 700; color: white;">Telhado Claro</span>
+        </div>
+          <button class="mobile-menu-btn" @click="showMenu = !showMenu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Menu Lateral (Drawer) -->
+    <template x-if="showMenu">
+      <div class="mobile-drawer" @click.away="showMenu = false">
+        <div class="mobile-drawer-backdrop" @click="showMenu = false"></div>
+        <div class="mobile-drawer-content" @click.stop>
+          <div class="mobile-drawer-header">
+            <h3>Menu</h3>
+            <button @click="showMenu = false"><i class="fas fa-times"></i></button>
+          </div>
+          <nav class="mobile-drawer-nav">
+            <div class="nav-section">
+              <div class="nav-section-title">Principal</div>
+              <a @click.prevent="navigateTo('dashboard'); showMenu = false" :class="{ 'active': currentPage === 'dashboard' }">
+                <i class="fas fa-chart-line"></i> Dashboard
+              </a>
+              <a @click.prevent="navigateTo('timeline'); showMenu = false" :class="{ 'active': currentPage === 'timeline' }">
+                <i class="fas fa-calendar"></i> Instalação
+              </a>
+            </div>
+            <div class="nav-section">
+              <div class="nav-section-title">Documentos</div>
+              <a @click.prevent="navigateTo('documentos'); showMenu = false" :class="{ 'active': currentPage === 'documentos' }">
+                <i class="fas fa-folder"></i> Meus Documentos
+              </a>
+            </div>
+            <div class="nav-section">
+              <div class="nav-section-title">Suporte</div>
+              <a @click.prevent="navigateTo('chamados'); showMenu = false" :class="{ 'active': currentPage === 'chamados' }">
+                <i class="fas fa-ticket-alt"></i> Chamados
+              </a>
+              <a @click.prevent="navigateTo('faq'); showMenu = false" :class="{ 'active': currentPage === 'faq' }">
+                <i class="fas fa-question-circle"></i> Dúvidas
+              </a>
+            </div>
+            <div class="nav-section">
+              <div class="nav-section-title">Benefícios</div>
+              <a @click.prevent="navigateTo('clube-indicacoes'); showMenu = false" :class="{ 'active': currentPage === 'clube-indicacoes' }">
+                <i class="fas fa-gift"></i> Indique e Ganhe
+              </a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </template>
+    
+    <!-- Conteúdo Principal -->
+    <div class="mobile-content">
+      <!-- Dashboard -->
+      <div x-show="currentPage === 'dashboard'" class="mobile-page">
+        <div class="mobile-card-hero">
+          <div style="text-align: center; padding: 2rem 1rem;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;"><i class="fas fa-dollar-sign icon-2xl"></i></div>
+            <div style="font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 0.5rem;" x-text="formatCurrency(data.economiaMes)"></div>
+            <div style="color: white; font-size: 0.875rem; font-weight: var(--font-weight-regular);">Economia este mês</div>
+          </div>
+        </div>
+        
+        <div class="mobile-stats-grid">
+          <div class="mobile-stat-card" @click="navigateTo('dashboard')">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-sun icon-xl"></i></div>
+            <div style="font-size: 1.25rem; font-weight: var(--font-weight-bold);" x-text="formatEnergy(data.geracaoHoje)"></div>
+            <div style="font-size: 0.75rem; color: var(--color-text-light); font-weight: var(--font-weight-regular);">Hoje</div>
+          </div>
+          
+          <div class="mobile-stat-card" @click="navigateTo('dashboard')">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><i class="fas fa-chart-line icon-xl"></i></div>
+            <div style="font-size: 1.25rem; font-weight: var(--font-weight-bold);" x-text="formatEnergy(data.geracaoMes)"></div>
+            <div style="font-size: 0.75rem; color: var(--color-text-light); font-weight: var(--font-weight-regular);">Este mês</div>
+          </div>
+        </div>
+        
+        <div class="mobile-section-title">Ações Rápidas</div>
+        
+        <div class="mobile-actions">
+          <button class="mobile-action-btn" @click="navigateTo('chamados')">
+            <i class="fas fa-ticket-alt"></i>
+            <div>
+              <strong>Abrir Chamado</strong>
+              <small>Solicitar suporte</small>
+            </div>
+          </button>
+          
+          <button class="mobile-action-btn" @click="navigateTo('documentos')">
+            <i class="fas fa-folder"></i>
+            <div>
+              <strong>Meus Documentos</strong>
+              <small>Contratos e garantias</small>
+            </div>
+          </button>
+          
+          <button class="mobile-action-btn" @click="navigateTo('timeline')">
+            <i class="fas fa-calendar"></i>
+            <div>
+              <strong>Acompanhar Instalação</strong>
+              <small>Status do projeto</small>
+            </div>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Timeline -->
+      <div x-show="currentPage === 'timeline'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Acompanhamento</h2>
+        </div>
+        
+        <div class="mobile-timeline">
+          <template x-for="(step, index) in steps" :key="step.id">
+            <div class="mobile-timeline-item" :class="step.status">
+              <div class="mobile-timeline-dot"></div>
+              <div class="mobile-timeline-content">
+                <h3 x-text="step.title"></h3>
+                <p x-text="step.description"></p>
+                <div class="mobile-timeline-status" :class="step.status" x-text="getStatusText(step.status)"></div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Documentos -->
+      <div x-show="currentPage === 'documentos'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Documentos</h2>
+        </div>
+        
+        <div class="mobile-docs-list">
+          <template x-for="doc in documentos" :key="doc.id">
+            <div class="mobile-doc-item" @click="viewDocument(doc)">
+              <div class="mobile-doc-icon" x-text="doc.icon"></div>
+              <div class="mobile-doc-info">
+                <strong x-text="doc.title"></strong>
+                <small x-text="formatDate(doc.date) + ' • ' + doc.size"></small>
+              </div>
+              <span>›</span>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <!-- Chamados -->
+      <div x-show="currentPage === 'chamados'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Chamados</h2>
+          <button class="mobile-add-btn" @click="showForm = true">+</button>
+        </div>
+        
+        <div x-show="!showForm" class="mobile-chamados-list">
+          <template x-for="chamado in chamados" :key="chamado.id">
+            <div class="mobile-chamado-card">
+              <div class="mobile-chamado-header">
+                <strong x-text="chamado.titulo"></strong>
+                <span class="mobile-chamado-status" :class="chamado.status.replace('-', '')" x-text="getStatusText(chamado.status)"></span>
+              </div>
+              <p x-text="chamado.descricao"></p>
+              <small x-text="formatDateTime(chamado.dataAbertura)"></small>
+            </div>
+          </template>
+        </div>
+        
+        <!-- Formulário Mobile -->
+        <div x-show="showForm" class="mobile-form">
+          <div class="mobile-page-header">
+            <button class="mobile-back-btn" @click="showForm = false"><i class="fas fa-arrow-left"></i></button>
+            <h2>Novo Chamado</h2>
+          </div>
+          
+          <form @submit.prevent="submitChamado" class="mobile-form-content">
+            <div class="mobile-form-group">
+              <label>Tipo</label>
+              <select x-model="form.tipo" required>
+                <option value="">Selecione...</option>
+                <option value="Falha Técnica">Falha Técnica</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Limpeza">Limpeza</option>
+                <option value="Dúvida">Dúvida</option>
+              </select>
+            </div>
+            
+            <div class="mobile-form-group">
+              <label>Título</label>
+              <input type="text" x-model="form.titulo" placeholder="Descreva o problema" required>
+            </div>
+            
+            <div class="mobile-form-group">
+              <label>Descrição</label>
+              <textarea x-model="form.descricao" rows="4" required></textarea>
+            </div>
+            
+            <button type="submit" class="mobile-btn-primary">Enviar Chamado</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Clube de Indicações -->
+      <div x-show="currentPage === 'clube-indicacoes'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Indique e Ganhe</h2>
+        </div>
+        
+        <div class="mobile-card">
+          <h3>Seu Link de Indicação</h3>
+          <div class="mobile-link-box">
+            <input type="text" :value="linkIndicacao" readonly>
+            <button @click="copiarLink" class="mobile-btn-secondary">Copiar</button>
+          </div>
+        </div>
+        
+        <div class="mobile-stats-grid">
+          <div class="mobile-stat-card">
+            <div style="font-size: 2rem;" x-text="indicacoes.length"></div>
+            <div style="font-size: 0.75rem; color: #7F8C8D;">Indicações</div>
+          </div>
+          <div class="mobile-stat-card">
+            <div style="font-size: 2rem;" x-text="indicacoesConvertidas"></div>
+            <div style="font-size: 0.75rem; color: #7F8C8D;">Convertidas</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FAQ -->
+      <div x-show="currentPage === 'faq'" class="mobile-page">
+        <div class="mobile-page-header">
+          <button class="mobile-back-btn" @click="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Dúvidas Frequentes</h2>
+        </div>
+        
+        <div class="mobile-faq-list">
+          <template x-for="faq in faqs" :key="faq.id">
+            <div class="mobile-faq-item" x-data="{ open: false }">
+              <button @click="open = !open" class="mobile-faq-question">
+                <span x-text="faq.pergunta"></span>
+                <span x-text="open ? '−' : '+'"></span>
+              </button>
+              <div x-show="open" x-collapse class="mobile-faq-answer">
+                <p x-text="faq.resposta"></p>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom Navigation Bar -->
+    <div class="mobile-bottom-nav">
+      <button @click="navigateTo('dashboard')" :class="{ 'active': currentPage === 'dashboard' }">
+        <i class="fas fa-chart-line"></i>
+        <small>Início</small>
+      </button>
+      <button @click="navigateTo('timeline')" :class="{ 'active': currentPage === 'timeline' }">
+        <i class="fas fa-calendar"></i>
+        <small>Instalação</small>
+      </button>
+      <button @click="navigateTo('documentos')" :class="{ 'active': currentPage === 'documentos' }">
+        <i class="fas fa-folder"></i>
+        <small>Documentos</small>
+      </button>
+      <button @click="navigateTo('chamados')" :class="{ 'active': currentPage === 'chamados' }">
+        <i class="fas fa-ticket-alt"></i>
+        <small>Suporte</small>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+.app-mobile-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background: #F0F0F0;
+  min-height: 100vh;
+}
+
+.mobile-frame {
+  width: 100%;
+  max-width: 414px;
+  height: 896px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* REGRA CRÍTICA: Header sempre visível em todas as abas */
+#app-cliente .mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-shrink: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+}
+
+/* Conteúdo com scroll independente */
+#app-cliente .mobile-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-header {
+  color: white;
+  padding: 1rem;
+}
+
+.mobile-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.mobile-menu-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+}
+
+.mobile-drawer-backdrop {
+  flex: 1;
+  background: rgba(0,0,0,0.5);
+}
+
+.mobile-drawer-content {
+  width: 280px;
+  background: white;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E1E8ED;
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  letter-spacing: 0.5px;
+  padding: 0 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.mobile-drawer-nav a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--color-text-main);
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.mobile-drawer-nav a:hover {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--color-accent);
+}
+
+.mobile-drawer-nav a.active {
+  background: rgba(255, 107, 53, 0.15);
+  color: var(--color-accent);
+  border-left: 3px solid #C2571A;
+  padding-left: calc(1rem - 3px);
+}
+
+.mobile-content {
+  padding-bottom: 80px;
+}
+
+.mobile-page {
+  padding: 1rem;
+}
+
+.mobile-page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E1E8ED;
+}
+
+.mobile-back-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-text-main);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-page-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.mobile-card-hero {
+  background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%);
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.mobile-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mobile-stat-card {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-stat-card:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-section-title {
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+.mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-action-btn:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-action-btn span {
+  font-size: 2rem;
+}
+
+.mobile-action-btn strong {
+  display: block;
+  color: var(--color-text-main);
+  margin-bottom: 0.25rem;
+}
+
+.mobile-action-btn small {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.mobile-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+
+.mobile-timeline-item {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.mobile-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: -1.5rem;
+  width: 2px;
+  background: #E1E8ED;
+}
+
+.mobile-timeline-item:last-child::before {
+  display: none;
+}
+
+.mobile-timeline-dot {
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #E1E8ED;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #E1E8ED;
+}
+
+.mobile-timeline-item.completed .mobile-timeline-dot {
+  background: var(--color-success);
+  box-shadow: 0 0 0 2px var(--color-success);
+}
+
+.mobile-timeline-item.active .mobile-timeline-dot {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px #C2571A;
+  animation: pulse 2s infinite;
+}
+
+.mobile-timeline-content {
+  flex: 1;
+}
+
+.mobile-timeline-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+.mobile-timeline-content p {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+.mobile-timeline-status {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mobile-timeline-status.completed {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27AE60;
+}
+
+.mobile-timeline-status.active {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--color-accent);
+}
+
+.mobile-timeline-status.pending {
+  background: rgba(127, 140, 141, 0.1);
+  color: var(--color-text-light);
+}
+
+.mobile-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-doc-item:active {
+  transform: scale(0.98);
+  background: #F8F9FA;
+}
+
+.mobile-doc-icon {
+  font-size: 2rem;
+}
+
+.mobile-doc-info {
+  flex: 1;
+}
+
+.mobile-doc-info strong {
+  display: block;
+  color: var(--color-text-main);
+  margin-bottom: 0.25rem;
+}
+
+.mobile-doc-info small {
+  color: var(--color-text-light);
+  font-size: 0.75rem;
+}
+
+.mobile-chamados-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-chamado-card {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.mobile-chamado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.mobile-chamado-header strong {
+  flex: 1;
+  color: var(--color-text-main);
+}
+
+.mobile-chamado-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mobile-chamado-status.aberto {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498DB;
+}
+
+.mobile-chamado-status.em-andamento {
+  background: rgba(243, 156, 18, 0.1);
+  color: #F39C12;
+}
+
+.mobile-chamado-status.resolvido {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27AE60;
+}
+
+.mobile-chamado-card p {
+  margin: 0.5rem 0;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.mobile-chamado-card small {
+  color: var(--color-text-light);
+  font-size: 0.75rem;
+}
+
+.mobile-form {
+  padding: 1rem;
+}
+
+.mobile-form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-form-group label {
+  font-weight: 500;
+  color: var(--color-text-main);
+  font-size: 0.875rem;
+}
+
+.mobile-form-group input,
+.mobile-form-group select,
+.mobile-form-group textarea {
+  padding: 0.75rem;
+  border: 1px solid #E1E8ED;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.mobile-form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.mobile-btn-primary {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mobile-btn-primary:active {
+  transform: scale(0.98);
+  background: var(--color-accent-dark);
+}
+
+.mobile-btn-secondary {
+  background: #F8F9FA;
+  color: var(--color-text-main);
+  border: 1px solid #E1E8ED;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mobile-card {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-card h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.125rem;
+}
+
+.mobile-link-box {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mobile-link-box input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #E1E8ED;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.mobile-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-faq-item {
+  background: white;
+  border: 1px solid #E1E8ED;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mobile-faq-question {
+  width: 100%;
+  padding: 1rem;
+  background: white;
+  border: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.mobile-faq-answer {
+  padding: 0 1rem 1rem;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.mobile-add-btn {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #E1E8ED;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem 0;
+  z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+}
+
+.mobile-bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  padding: 0.5rem;
+  flex: 1;
+  transition: color 0.2s;
+}
+
+.mobile-bottom-nav button span {
+  font-size: 1.5rem;
+}
+
+.mobile-bottom-nav button small {
+  font-size: 0.75rem;
+}
+
+.mobile-bottom-nav button.active {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .app-mobile-container {
+    padding: 0;
+  }
+  
+  .mobile-frame {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* Nas visões de app, sempre ocupa toda a tela */
+body.view-app-cliente .app-mobile-container,
+body.view-app-vendedor .app-mobile-container {
+  padding: 0 !important;
+}
+
+body.view-app-cliente .mobile-frame,
+body.view-app-vendedor .mobile-frame {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+</style>
+

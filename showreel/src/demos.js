@@ -25,8 +25,8 @@ export const DEMOS = {
     { file: "agendaqui-0.jpg", line: "Reserva de quadra sem troca de mensagem" },
     { file: "agendaqui-0.jpg", line: "O que a arena ganha", from: 950, to: 2250 },
   ] },
-  solar: { name: "Portal Solar", steps: [
-    { file: "solar-0.jpg", line: "Geração e economia do cliente", to: 200 },
+  solar: { name: "Telhado Claro", steps: [
+    { file: "solar-0.jpg", line: "Geração e economia do cliente" },
     { file: "solar-1.jpg", line: "Visão do cliente no aplicativo" },
     { file: "solar-2.jpg", line: "Visão do vendedor e do gestor" },
   ] },
