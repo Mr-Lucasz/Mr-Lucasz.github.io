@@ -80,6 +80,12 @@ export const DEMOS = {
     { file: "portal-2.jpg", line: "A empresa responde em um lugar só" },
     { file: "portal-3.jpg", line: "O mesmo portal, com a cara do seu ramo" },
   ] },
+  obra: { name: "Chão Batido", steps: [
+    { file: "obra-0.jpg", line: "Quanto da obra já está pronto" },
+    { file: "obra-1.jpg", line: "O campo registra o dia pelo celular" },
+    { file: "obra-2.jpg", line: "Fechou o dia, a obra atualiza" },
+    { file: "obra-3.jpg", line: "E a medição já sai calculada" },
+  ] },
   clinica: { name: "Já Te Chamo", steps: [
     { file: "clinica-0.jpg", line: "O paciente acompanha a fila no celular" },
     { file: "clinica-1.jpg", line: "A recepção chama e prioriza" },

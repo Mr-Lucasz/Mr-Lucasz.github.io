@@ -97,6 +97,12 @@ const SHOTS = {
     { fixed: true, run: press("[data-view=empresa]") },
     { fixed: true, run: all(press("[data-view=cliente]"), press("[data-kind=coleta]", 1500)) },
   ],
+  obra: [
+    { fixed: true, run: demo("obra") },
+    { fixed: true, run: press("#go") },
+    { fixed: true, run: all(press("[data-does=asfalto]"), press("[data-amount='1']"), press("[data-amount='1']"), press("#day .dock .btn", 4500)) },
+    { fixed: true, run: press("[data-view=medicao]") },
+  ],
   clinica: [
     { fixed: true, run: demo("clinica") },
     { fixed: true, run: press("[data-view=recepcao]") },

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Diário de obra e medição para construtoras, terraplenagem e engenharia: equipe, horas de máquina, fotos, avanço e boletim. Demonstração da Prumo7, com dados fictícios.">
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Chão Batido | Demonstração Prumo7</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+:root { --ink: #261a15; --clay: #a83c22; --deep: #7d2915; --cat: #ffc91f; --sky: #cde8f1; --soft: #f3f0ed; --line: #ddd5cf; --ok: #17633f; --nav: #fff; --nav-ink: #64544c; --nav-on: #261a15; --nav-on-ink: #fff; }
+body { background: #fff; color: var(--ink); font: 400 17px/1.45 Overpass, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; } header strong { font-size: 27px; font-weight: 900; letter-spacing: -.04em; }
+.btn { min-height: 54px; padding: 3px 24px 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.15; } .btn:hover { background: #49362d; } .btn.alt { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); } .btn.alt:hover { background: var(--soft); } .btn:disabled { background: var(--line); color: #64544c; cursor: default; }
+.sky { position: relative; background: var(--sky); overflow: hidden; } .sky .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: start; min-height: 380px; padding-top: 40px; } .sky h1 { max-width: 9em; font-size: clamp(48px, 6.2vw, 84px); line-height: .95; } .sky .wrap p { margin-top: 10px; font-size: 19px; } .sky .btn { background: var(--clay); } .sky .btn:hover { background: var(--deep); }
+.hill { position: absolute; inset: auto 0 0; width: 100%; height: 150px; } .digger { position: absolute; bottom: -3px; left: clamp(0px, calc(var(--at) - 130px), calc(100% - 270px)); width: 270px; transition: left 1.2s cubic-bezier(.4, 0, .2, 1); }
+.road { background: #30221c; color: #fff; } .layer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding-inline: max(clamp(16px, 4vw, 48px), calc((100vw - 1240px) / 2 + 48px)); border-bottom: 2px solid #30221c; font-weight: 700; font-size: 19px; line-height: 1.1; } .layer::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); transition: width 1.2s cubic-bezier(.4, 0, .2, 1); } .layer span { position: relative; padding-top: 3px; } .layer span:last-child { white-space: nowrap; text-align: right; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px 64px; align-items: start; padding-block: 48px 90px; } .work h2 { font-size: 38px; margin-bottom: 12px; }
+.log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); } .log time { font-weight: 800; font-size: 19px; line-height: 1.2; } .log h3 { font-size: 21px; margin-bottom: 4px; } .log p { overflow-wrap: anywhere; } .log img { width: 150px; height: 104px; margin-top: 10px; object-fit: cover; border-radius: 8px; } .log .new { background: linear-gradient(90deg, #fff3c4, transparent); }
+.fleet li { padding: 16px 0; border-bottom: 1px solid var(--line); } .fleet h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 20px; } .fleet i { display: block; height: 14px; margin: 8px 0 6px; border-radius: 4px; background: var(--soft); overflow: hidden; } .fleet i::before { content: ""; display: block; width: var(--w); height: 100%; background: var(--ink); } .fleet .hot i::before { background: var(--clay); } .fleet .hot p { color: var(--clay); font-weight: 700; }
+.field { max-width: 860px; margin: 0 auto; padding: 36px 16px 90px; } .field h1 { font-size: clamp(42px, 6vw, 62px); } .field > p { margin: 8px 0 26px; font-size: 19px; } .field h2 { font-size: 26px; margin-bottom: 10px; } .part { padding: 24px 0; border-top: 1px solid var(--line); }
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pick button { min-height: 54px; padding: 3px 8px 0; border-radius: 10px; background: var(--soft); font-weight: 700; line-height: 1.15; } .pick button:hover { background: #e8e1db; } .pick [aria-pressed=true], .pick [aria-pressed=true]:hover { background: var(--cat); } #does { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.count { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: center; min-height: 66px; } .count b { display: block; font-size: 19px; line-height: 1.15; } .step { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; text-align: center; } .step output { padding-top: 3px; font-size: 21px; font-weight: 800; white-space: nowrap; } .step button { height: 52px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 27px; font-weight: 600; line-height: 1; } .step button:disabled { background: var(--soft); color: #8b7d75; cursor: default; }
+.amount { margin-top: 14px; } .amount .step { grid-template-columns: 64px 1fr 64px; } .amount output { font-size: 38px; letter-spacing: -.03em; } .amount .step button { height: 64px; } .amount p { margin-top: 8px; text-align: center; }
+.extra { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; } .extra label { font-weight: 600; } .snap { position: relative; display: grid; place-items: center; min-height: 130px; border: 2px dashed var(--ink); border-radius: 12px; overflow: hidden; text-align: center; cursor: pointer; } .snap:focus-within { outline: 3px solid #1a5fd0; outline-offset: 2px; } .snap input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; } .snap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } textarea { display: block; width: 100%; height: 130px; padding: 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+.field .dock { background: #fff; } .field .dock .btn { width: 100%; background: var(--clay); } .field .dock .btn:hover { background: var(--deep); }
+.sheet { padding-block: 40px 90px; } .headline { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: 26px; } .headline h1 { font-size: clamp(42px, 5vw, 62px); } .headline p { margin-top: 6px; font-size: 19px; } .headline div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+table { width: 100%; border-collapse: collapse; } th, td { padding: 17px 12px 14px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; } th { font-weight: 600; } thead th { background: var(--soft); } th:first-child { text-align: left; white-space: normal; } tbody th { font-size: 20px; font-weight: 800; line-height: 1.15; } tbody small { display: block; font-size: 15px; font-weight: 400; } td.now { background: #fff3c4; font-weight: 800; font-size: 19px; }
+.sum { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: 26px; padding: 26px 28px 22px; border-radius: 14px; background: var(--clay); color: #fff; } .sum b { font-size: clamp(38px, 5vw, 60px); font-weight: 900; line-height: 1; letter-spacing: -.04em; white-space: nowrap; } .sum p { font-size: 18px; } .past { margin-top: 44px; } .past h2 { font-size: 32px; margin-bottom: 8px; } .past li { display: flex; justify-content: space-between; gap: 16px; max-width: 620px; padding: 14px 0 11px; border-bottom: 1px solid var(--line); }
+@media (max-width: 1000px) { .work { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  header .wrap { min-height: 60px; }
+  .sky .wrap { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; min-height: 380px; padding-top: 26px; } .sky h1 { font-size: clamp(42px, 13vw, 56px); } .sky .wrap p { font-size: 17px; } .sky .btn { justify-self: start; } .digger { left: clamp(0px, calc(var(--at) - 90px), calc(100% - 190px)); width: 190px; } .hill { height: 100px; } .layer { min-height: 52px; font-size: 16px; }
+  .work { gap: 40px; padding-block: 32px 48px; } .work h2 { font-size: 33px; } .log li { grid-template-columns: 70px minmax(0, 1fr); gap: 4px 12px; } .log time { font-size: 17px; }
+  .field { padding: 24px 16px 104px; } .field > p { margin-bottom: 18px; font-size: 17px; } .count { grid-template-columns: minmax(0, 1fr) 160px; } .count b { font-size: 17px; } .count .step { grid-template-columns: 48px 1fr 48px; } #does { grid-template-columns: repeat(2, minmax(0, 1fr)); } .extra { grid-template-columns: minmax(0, 1fr); }
+  .sheet { padding-block: 24px 48px; } .headline .btn { padding-inline: 18px; } thead { display: none; } tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px 0; border-bottom: 1px solid var(--line); } tbody th { grid-column: 1 / -1; padding: 0 0 8px; border: 0; } td { padding: 8px 6px 5px; border: 0; text-align: left; font-size: 16px; } td.now { border-radius: 8px; font-size: 16px; } td::before { content: attr(data-l); display: block; font-size: 14px; font-weight: 400; } td:nth-last-child(1) { grid-column: 1 / -1; font-weight: 700; } td:nth-last-child(1)::before { display: inline; margin-right: 6px; font-size: 16px; } .sum { flex-direction: column; align-items: start; padding: 22px 20px 18px; }
+}
+@media print { .demo-bar, header, .demo-toast, .headline div:last-child, .past { display: none !important; } .sheet { padding: 0; } .sum { color: #000; background: none; border: 2px solid #000; } }
+</style>
+</head>
+<body class="has-views" data-demo="Chão Batido, obra e medição">
+<header><div class="wrap"><strong>Chão Batido</strong><nav class="views" aria-label="Visões"><button data-view="andamento" data-icon="truck">Obra</button><button data-view="campo" data-icon="phone">Campo</button><button data-view="medicao" data-icon="doc">Medição</button></nav></div></header>
+<main>
+<section id="andamento">
+<div class="sky" id="sky"><svg class="hill" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C180 20 330 34 520 82s380 14 680-52v120H0z" fill="#8fbfa2"/><path d="M0 128c240-52 420-30 640-8s340-22 560-36v66H0z" fill="#4f8a68"/></svg>
+<div class="wrap"><div><h1 id="ready" aria-live="polite"></h1><p>Estrada vicinal, 1 km de pista</p></div><button class="btn" id="go">Registrar o dia</button></div>
+<svg class="digger" viewBox="0 0 270 170" role="img" aria-label="Escavadeira na frente de serviço"><path d="M118 84 176 22l16 9-52 70z" fill="#ffc91f"/><path d="M176 22l16 9 38 62-15 7z" fill="#e0a800"/><path d="M206 90l34 4c4 20-6 38-26 42l-18-10c10-8 14-20 10-36z" fill="#3b2c25"/><path d="M196 126l-4 11M205 131l-3 11M214 136l-1 11" stroke="#3b2c25" stroke-width="6"/><path d="M24 78h104l12 44H18z" fill="#ffc91f"/><path d="M18 122l3-14h115l4 14z" fill="#e0a800"/><path d="M66 36h46l18 46H66z" fill="#3b2c25"/><path d="M73 43h34l13 34H73z" fill="#e8f6fb"/><path d="M36 60h12v18H36z" fill="#3b2c25"/><rect x="4" y="126" width="156" height="40" rx="20" fill="#261a15"/><g fill="#8a7468"><circle cx="26" cy="146" r="11"/><circle cx="54" cy="149" r="9"/><circle cx="82" cy="149" r="9"/><circle cx="110" cy="149" r="9"/><circle cx="138" cy="146" r="11"/></g></svg></div>
+<div class="road" id="road"></div>
+<div class="wrap work"><div><h2>Diário de obra</h2><ul class="log" id="log"></ul></div><div><h2>Máquinas</h2><ul class="fleet" id="fleet"></ul></div></div>
+</section>
+<section id="campo" hidden><form class="field" id="day"><h1>Como foi hoje?</h1><p id="today"></p>
+<div class="part"><h2>Tempo</h2><div class="pick" id="weather" role="group" aria-label="Tempo"></div></div>
+<div class="part"><h2>O que andou</h2><div class="pick" id="does" role="group" aria-label="Serviço"></div><div class="amount"><div class="step"><button type="button" data-amount="-1" aria-label="Diminuir a quantidade">−</button><output id="amount"></output><button type="button" data-amount="1" aria-label="Aumentar a quantidade">+</button></div><p id="left"></p></div></div>
+<div class="part"><h2>Equipe e máquinas</h2><div id="counts"></div></div>
+<div class="part extra"><label class="snap"><span id="snaptext">Tirar foto</span><input id="photo" type="file" accept="image/*" capture="environment"><img id="shot" alt="Foto escolhida" hidden></label><textarea id="note" maxlength="200" aria-label="Observação" placeholder="Alguma observação?"></textarea></div>
+<div class="dock"><button class="btn">Fechar o dia</button></div></form></section>
+<section id="medicao" hidden><div class="wrap sheet"><div class="headline"><div><h1 id="sheetname"></h1><p id="period"></p></div><div><button class="btn alt" id="print">Imprimir ou salvar PDF</button><button class="btn" id="close">Fechar medição</button></div></div>
+<table><thead><tr><th scope="col">Serviço</th><th scope="col">Contrato</th><th scope="col">Já medido</th><th scope="col">Agora</th><th scope="col">Valor agora</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="sum"><p id="saldo"></p><b id="value" aria-live="polite"></b></div>
+<div class="past"><h2>Medições fechadas</h2><ul id="past"></ul></div></div></section>
+</main>
+<script type="module">
+import { $, $$, money, toast, views } from "../kit/kit.js";
+
+const number = (value) => value.toLocaleString("pt-BR");
+const safe = (text) => text.replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const plural = (value, one, many) => `${number(value)} ${value === 1 ? one : many}`;
+// Últimos dias úteis antes de hoje, do mais antigo para o mais novo.
+const lastDays = (count) => { const days = []; const day = new Date(); while (days.length < count) { day.setDate(day.getDate() - 1); if (day.getDay()) days.unshift(new Date(day)); } return days; };
+const label = (date) => date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+
+// Camadas da estrada, de cima para baixo. `measured` já entrou em medição fechada; o resto sai do diário.
+const LAYERS = [
+  { id: "asfalto", name: "Asfalto", unit: "m²", total: 8000, measured: 0, price: 46, step: 100, color: "#4b4a4f" },
+  { id: "base", name: "Base de brita", unit: "m³", total: 1200, measured: 240, price: 138, step: 10, color: "#77706b" },
+  { id: "subbase", name: "Sub-base", unit: "m³", total: 1600, measured: 800, price: 92, step: 20, color: "#8a5a34" },
+  { id: "aterro", name: "Corte e aterro", unit: "m³", total: 4200, measured: 3360, price: 18.5, step: 20, color: "#a83c22" },
+];
+const FLEET = [
+  { id: "escavadeira", name: "Escavadeira", hours: 1475, service: 1500 },
+  { id: "rolo", name: "Rolo compactador", hours: 848, service: 1000 },
+  { id: "caminhao", name: "Caminhão basculante", hours: 2104, service: 2250 },
+];
+const WEATHER = ["Sol", "Chuva", "Parou por chuva"];
+const [d1, d2, d3, d4] = lastDays(4);
+const diary = [
+  { date: d1, weather: 0, does: { aterro: 140 }, crew: 9, hours: { escavadeira: 7, rolo: 4, caminhao: 8 }, note: "Corte liberado até a estaca 38." },
+  { date: d2, weather: 1, does: { aterro: 140, subbase: 120 }, crew: 9, hours: { escavadeira: 5, rolo: 4, caminhao: 6 }, note: "Chuva fraca no fim da tarde." },
+  { date: d3, weather: 0, does: { aterro: 140, subbase: 120 }, crew: 10, hours: { escavadeira: 6, rolo: 7, caminhao: 8 }, note: "Equipe reforçada na sub-base." },
+  { date: d4, weather: 0, does: { base: 180 }, crew: 11, hours: { escavadeira: 0, rolo: 8, caminhao: 8 }, note: "Brita chegou cedo." },
+];
+let closed = [{ number: 3, value: 64250 }, { number: 2, value: 49980 }, { number: 1, value: 54650 }];
+let measureNow = 4;
+const form = { weather: 0, does: "base", amount: 40, crew: 10, hours: { escavadeira: 6, rolo: 7, caminhao: 8 }, photo: "" };
+
+const open = (id) => diary.reduce((total, day) => total + (day.closed ? 0 : day.does[id] ?? 0), 0);
+const done = (layer) => layer.measured + open(layer.id);
+const layerOf = (id) => LAYERS.find((layer) => layer.id === id);
+const contract = LAYERS.reduce((total, layer) => total + layer.total * layer.price, 0);
+const nowValue = () => LAYERS.reduce((total, layer) => total + open(layer.id) * layer.price, 0);
+
+function render() {
+  const built = LAYERS.reduce((total, layer) => total + done(layer) * layer.price, 0);
+  $("#ready").textContent = `${Math.round((built / contract) * 100)}% da estrada pronta`;
+  $("#sky").style.setProperty("--at", `${(done(layerOf("base")) / layerOf("base").total) * 100}%`);
+  if (!$("#road").children.length) $("#road").innerHTML = LAYERS.map((layer) => `<div class="layer" data-layer="${layer.id}" style="--c:${layer.color}"><span>${layer.name}</span><span></span></div>`).join("");
+  LAYERS.forEach((layer) => {
+    const row = $(`[data-layer=${layer.id}]`);
+    row.style.setProperty("--w", `${(done(layer) / layer.total) * 100}%`);
+    row.lastElementChild.textContent = done(layer) ? `${number(done(layer))} de ${number(layer.total)} ${layer.unit}` : "Ainda não começou";
+  });
+  $("#log").innerHTML = [...diary].reverse().map((day) => `<li class="${day.fresh ? "new" : ""}"><time>${day.fresh ? "Hoje" : label(day.date)}</time><div><h3>${Object.entries(day.does).map(([id, amount]) => `${layerOf(id).name}: ${number(amount)} ${layerOf(id).unit}`).join(" e ") || "Sem produção"}</h3><p>${WEATHER[day.weather]}, ${plural(day.crew, "pessoa", "pessoas")}, ${plural(Object.values(day.hours).reduce((a, b) => a + b, 0), "hora", "horas")} de máquina.${day.note ? ` ${safe(day.note)}` : ""}</p>${day.photo ? `<img src="${day.photo}" alt="Foto do dia">` : ""}</div></li>`).join("");
+  $("#fleet").innerHTML = FLEET.map((machine) => {
+    const hours = machine.hours + diary.reduce((total, day) => total + day.hours[machine.id], 0);
+    const left = machine.service - hours;
+    return `<li class="${left <= 20 ? "hot" : ""}"><h3><span>${machine.name}</span><span>${number(hours)} h</span></h3><i style="--w:${Math.min(100, (hours / machine.service) * 100)}%"></i><p>${left > 0 ? `Revisão em ${plural(left, "hora", "horas")}` : "Revisão vencida"}</p></li>`;
+  }).join("");
+  renderForm();
+  const value = nowValue();
+  $("#sheetname").textContent = `Medição ${measureNow}`;
+  const days = diary.filter((day) => !day.closed);
+  $("#period").textContent = days.length ? `${plural(days.length, "dia registrado", "dias registrados")}, desde ${label(days[0].date)}` : "Nenhum dia registrado ainda";
+  $("#rows").innerHTML = LAYERS.map((layer) => `<tr><th scope="row">${layer.name}<small>${money(layer.price)} por ${layer.unit}</small></th><td data-l="Contrato">${number(layer.total)} ${layer.unit}</td><td data-l="Já medido">${number(layer.measured)} ${layer.unit}</td><td data-l="Agora" class="now">${number(open(layer.id))} ${layer.unit}</td><td data-l="Valor agora:">${money(open(layer.id) * layer.price)}</td></tr>`).join("");
+  $("#value").textContent = money(value);
+  $("#saldo").textContent = `Depois desta, faltam ${money(contract - built, 0)} do contrato.`;
+  $("#close").disabled = !value;
+  $("#past").innerHTML = closed.map((item) => `<li><b>Medição ${item.number}</b><span>${money(item.value)}</span></li>`).join("");
+}
+
+function renderForm() {
+  const layer = layerOf(form.does);
+  const left = layer.total - done(layer);
+  const stopped = form.weather === 2;
+  form.amount = Math.min(form.amount, left);
+  $("#today").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, (first) => first.toUpperCase());
+  $("#weather").innerHTML = WEATHER.map((name, i) => `<button type="button" data-weather="${i}" aria-pressed="${i === form.weather}">${name}</button>`).join("");
+  $("#does").innerHTML = LAYERS.map((item) => `<button type="button" data-does="${item.id}" aria-pressed="${item.id === form.does}">${item.name}</button>`).join("");
+  $("#amount").textContent = `${number(stopped ? 0 : form.amount)} ${layer.unit}`;
+  $("[data-amount='-1']").disabled = stopped || !form.amount;
+  $("[data-amount='1']").disabled = stopped || form.amount >= left;
+  $("#left").textContent = stopped ? "Dia parado não soma produção." : left ? `Faltam ${number(left)} ${layer.unit} no contrato.` : "Serviço concluído.";
+  $("#counts").innerHTML = [["crew", "Pessoas na obra", form.crew, ""], ...FLEET.map((machine) => [machine.id, machine.name, form.hours[machine.id], " h"])].map(([id, name, amount, unit]) => `<div class="count"><b>${name}</b><div class="step"><button type="button" data-count="${id}" data-by="-1" aria-label="Diminuir ${name}" ${amount ? "" : "disabled"}>−</button><output>${amount}${unit}</output><button type="button" data-count="${id}" data-by="1" aria-label="Aumentar ${name}" ${amount < (id === "crew" ? 60 : 24) ? "" : "disabled"}>+</button></div></div>`).join("");
+}
+const refocus = (selector) => { const button = $(selector); if (button && !button.disabled) button.focus({ preventScroll: true }); };
+$("#day").addEventListener("click", (event) => {
+  const { weather, does, amount, count, by } = event.target.dataset;
+  if (weather) form.weather = +weather;
+  else if (does) { form.does = does; form.amount = layerOf(does).step * 2; }
+  else if (amount) form.amount = Math.max(0, form.amount + layerOf(form.does).step * amount);
+  else if (count === "crew") form.crew += +by;
+  else if (count) form.hours[count] += +by;
+  else return;
+  renderForm();
+  if (weather) refocus(`[data-weather="${weather}"]`);
+  if (does) refocus(`[data-does="${does}"]`);
+  if (count) refocus(`[data-count="${count}"][data-by="${by}"]`);
+});
+// A foto fica só neste aparelho.
+$("#photo").addEventListener("change", (event) => {
+  const [file] = event.target.files;
+  if (!file?.type.startsWith("image/")) return;
+  form.photo = URL.createObjectURL(file);
+  $("#shot").src = form.photo;
+  $("#shot").hidden = false;
+});
+const show = views();
+$("#go").addEventListener("click", () => show("campo"));
+$("#day").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const stopped = form.weather === 2;
+  if (!stopped && !form.amount) { toast("Informe quanto andou ou marque dia parado."); return; }
+  diary.push({ date: new Date(), fresh: true, weather: form.weather, does: stopped ? {} : { [form.does]: form.amount }, crew: form.crew, hours: { ...form.hours }, note: $("#note").value.trim(), photo: form.photo });
+  $("#day").reset();
+  $("#shot").hidden = true;
+  form.photo = "";
+  form.weather = 0;
+  show("andamento");
+  requestAnimationFrame(() => requestAnimationFrame(render));
+  toast("Dia fechado. A obra e a medição já mudaram.");
+});
+$("#close").addEventListener("click", () => {
+  const value = nowValue();
+  LAYERS.forEach((layer) => { layer.measured += open(layer.id); });
+  diary.forEach((day) => { day.closed = true; });
+  closed = [{ number: measureNow, value }, ...closed];
+  measureNow += 1;
+  render();
+  toast(`Medição ${measureNow - 1} fechada. Aqui ninguém recebe nada.`);
+});
+$("#print").addEventListener("click", () => print());
+render();
+</script>
+</body>
+</html>
