@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/prumo7.svg">
+<title>Áurea Moda | Demonstração Prumo7</title>
+<meta name="description" content="Loja de roupa de luxo com provador privativo. Demonstração da Prumo7 com marca e dados fictícios." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root { --ink: #1d140c; --umber: #2b1c0f; --gold: #c98a22; --gold-ink: #8a5a0d; --paper: #fff; --mist: #f3f3f1; --line: #d9d7d2; --soft: #665d54; --display: "Bodoni Moda", "Didot", serif; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { font: 400 1rem/1.6 "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+img { display: block; width: 100%; object-fit: cover; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(1360px, 100% - 3rem); margin-inline: auto; }
+
+.demo { background: var(--ink); color: #e9e2d8; font-size: .88rem; }
+.demo .wrap { display: flex; align-items: center; gap: .4rem 1.4rem; min-height: 44px; overflow-x: auto; white-space: nowrap; }
+.demo a { padding-block: .65rem; text-decoration: none; }
+.demo a:hover, .demo a[aria-current] { color: #f0c069; }
+.demo .ask { margin-left: auto; color: #f0c069; text-decoration: underline; text-underline-offset: 4px; }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 68px; }
+header nav { display: flex; gap: 1.8rem; }
+header nav a { text-decoration: none; padding-block: .7rem; }
+header nav a:hover, .bag:hover { color: var(--gold-ink); }
+.mark { font: 400 1.75rem/1 var(--display); letter-spacing: .12em; text-decoration: none; margin-right: -.12em; }
+.bag { justify-self: end; min-height: 44px; padding-inline: .4rem; }
+
+.hero { position: relative; background: #7b5f3b; color: #fff; overflow: hidden; }
+.hero img { height: min(84vh, 860px); object-position: 50% 24%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 20 12 / .72), rgb(29 20 12 / .1) 62%); }
+.hero div { position: absolute; z-index: 1; left: max(1.5rem, calc(50vw - 680px)); bottom: clamp(2rem, 7vw, 5.5rem); width: min(38rem, 100% - 3rem); }
+.hero h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: .95; }
+.hero p { margin: 1.4rem 0 2rem; font-size: 1.15rem; max-width: 27rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .7rem 1.9rem; font-weight: 500; text-decoration: none; background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+.btn:hover { background: var(--gold-ink); border-color: var(--gold-ink); }
+.btn.light { background: #fff; color: var(--ink); border-color: #fff; }
+.btn.light:hover { background: #f0c069; border-color: #f0c069; }
+.btn.ghost { background: none; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+
+.collection { padding-block: clamp(4rem, 9vw, 8rem); }
+.collection > .wrap > p { margin-top: 1rem; max-width: 32rem; color: var(--soft); font-size: 1.08rem; }
+.looks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4.5rem 1.6rem; margin-top: 3.5rem; }
+.look { text-align: left; padding: 0; grid-column: span 4; }
+.look:nth-child(1) { grid-column: 1 / span 7; }
+.look:nth-child(2) { grid-column: 9 / span 4; align-self: end; }
+.look:nth-child(6) { grid-column: 6 / span 7; }
+.look:nth-child(5) { grid-column: 1 / span 4; align-self: end; }
+.look:nth-child(3) { grid-column: 1 / span 5; }
+.look:nth-child(4) { grid-column: 7 / span 6; }
+.look figure { margin: 0; overflow: hidden; background: var(--mist); }
+.look img { aspect-ratio: 4 / 5; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.look:hover img { transform: scale(1.03); }
+.look span { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
+.look strong { font: 400 1.35rem/1.2 var(--display); }
+
+.fitting { background: var(--umber); color: #f1e8dc; }
+.fitting .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(4rem, 8vw, 7rem); }
+.fitting p { margin-top: 1.2rem; max-width: 30rem; color: #dccfbd; }
+.fitting form { background: #fff; color: var(--ink); padding: clamp(1.4rem, 3vw, 2.6rem); }
+fieldset { border: 0; padding: 0; margin-bottom: 1.6rem; }
+legend { font-weight: 600; margin-bottom: .7rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips label { position: relative; }
+.chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.chips span { display: grid; place-items: center; min-width: 52px; min-height: 46px; padding: .3rem .95rem; border: 1px solid #b6afa6; }
+.chips label:hover span { border-color: var(--ink); }
+.chips input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chips input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+form .btn { width: 100%; }
+.done { font: 400 1.7rem/1.25 var(--display); }
+
+.atelier .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(4rem, 9vw, 8rem); }
+.atelier img { aspect-ratio: 5 / 4; }
+.atelier p { margin-top: 1.3rem; max-width: 31rem; color: var(--soft); font-size: 1.08rem; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 2rem; align-items: center; justify-content: space-between; padding-block: 2.2rem; color: var(--soft); }
+
+dialog { color: var(--ink); background: #fff; border: 0; padding: 0; }
+dialog::backdrop { background: rgb(29 20 12 / .62); }
+#sheet { margin: auto; width: min(1040px, 94vw); max-height: 92dvh; }
+#sheet[open] { display: grid; grid-template-columns: 1fr 1fr; }
+#sheet img { height: 100%; max-height: 92dvh; min-height: 540px; }
+.info { display: flex; flex-direction: column; padding: clamp(1.5rem, 3.5vw, 3rem); }
+.info h3 { font-size: 2.4rem; }
+.info .price { margin: .7rem 0 1.3rem; font-size: 1.15rem; }
+.info p { color: var(--soft); }
+.info fieldset { margin-top: 1.6rem; }
+.info .btn + .btn { margin-top: .7rem; }
+.close { align-self: flex-end; min-height: 44px; padding-inline: .5rem; margin: -.8rem -.5rem .6rem; text-decoration: underline; text-underline-offset: 4px; }
+#cart { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(430px, 100vw); }
+#cart[open] { display: flex; flex-direction: column; padding: 1.8rem; }
+#cart h3 { font-size: 2rem; margin-bottom: 1.2rem; }
+#cart ul { list-style: none; padding: 0; flex: 1; overflow: auto; }
+#cart li { display: grid; grid-template-columns: 78px 1fr auto; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+#cart li img { height: 98px; }
+#cart li button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--soft); }
+.total { display: flex; justify-content: space-between; padding-block: 1.2rem; border-top: 1px solid var(--ink); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .wrap { width: calc(100% - 2.4rem); }
+  .demo .ask { margin-left: 0; }
+  header nav { gap: 1rem; font-size: .95rem; }
+  header nav a + a { display: none; }
+  .mark { font-size: 1.4rem; }
+  .hero img { height: 78vh; object-position: 62% 20%; }
+  .hero::after { background: linear-gradient(0deg, rgb(29 20 12 / .82), rgb(29 20 12 / .05) 75%); }
+  .looks { gap: 2.4rem .9rem; }
+  .look:nth-child(n) { grid-column: span 6; align-self: start; }
+  .look:nth-child(1), .look:nth-child(6) { grid-column: 1 / -1; }
+  .look span { display: block; }
+  .look strong { display: block; font-size: 1.15rem; }
+  .fitting .wrap, .atelier .wrap { grid-template-columns: 1fr; }
+  #sheet { overflow: auto; }
+  #sheet[open] { display: block; }
+  #sheet img { min-height: 0; height: 46vh; object-position: 50% 15%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .look img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap">
+  <a href="./" aria-current="page">Loja</a>
+  <a href="sistema/#cliente">App da cliente</a>
+  <a href="sistema/#vendedora">App da vendedora</a>
+  <a href="sistema/#painel">Painel</a>
+  <a class="ask" target="_blank" rel="noopener" href="https://wa.me/5594981183574?text=Ol%C3%A1!%20Vi%20a%20demo%20%C3%81urea%20Moda%20da%20Prumo7%20e%20quero%20uma%20loja%20assim.">Quero uma loja assim</a>
+</div></div>
+
+<header><div class="wrap">
+  <nav aria-label="Principal"><a href="#colecao">Coleção</a><a href="#provador">Provador</a><a href="#atelie">Ateliê</a></nav>
+  <a class="mark" href="#topo">ÁUREA</a>
+  <button class="bag" type="button" id="openCart">Sacola (<span id="count">0</span>)</button>
+</div></header>
+
+<main id="topo">
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1571513800374-df1bbe650e56?auto=format&fit=crop&w=2000&q=80" alt="Mulher de perfil com casaco longo cor de ocre" fetchpriority="high" />
+    <div>
+      <h1>O casaco que fica</h1>
+      <p>Seis looks de alfaiataria para usar por muitos invernos. Prove na loja, com hora marcada.</p>
+      <a class="btn light" href="#colecao">Ver a coleção</a>
+    </div>
+  </section>
+
+  <section class="collection" id="colecao"><div class="wrap">
+    <h2>Coleção de inverno</h2>
+    <p>Toque em um look para ver tecido, tamanhos e disponibilidade.</p>
+    <div class="looks" id="looks"></div>
+  </div></section>
+
+  <section class="fitting" id="provador"><div class="wrap">
+    <div>
+      <h2>Um provador só para você</h2>
+      <p>Escolha o dia e o horário. As peças ficam separadas no seu tamanho e uma consultora espera por você.</p>
+    </div>
+    <form id="book">
+      <fieldset><legend>Dia</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend>Horário</legend><div class="chips" id="hours"></div></fieldset>
+      <button class="btn" type="submit">Reservar o provador</button>
+    </form>
+  </div></section>
+
+  <section class="atelier" id="atelie"><div class="wrap">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1300&q=80" alt="Arara com tricôs e casacos em tons de areia" />
+    <div>
+      <h2>Poucas peças, bem feitas</h2>
+      <p>Cada modelo sai em tiragem pequena, com ajuste de barra e manga incluído na compra.</p>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>Áurea Moda é uma marca fictícia. Fotos do Unsplash.</span><a href="/">Feito pela Prumo7</a></div></footer>
+
+<dialog id="sheet" aria-labelledby="sheetName"></dialog>
+<dialog id="cart" aria-labelledby="cartTitle"></dialog>
+
+<script>
+const looks = [
+  { name: "Conjunto Noite", price: 3290, photo: "1550639525-c97d455acf70", alt: "Mulher com gola alta preta e saia xadrez escura", text: "Gola alta em malha fina e saia evasê com faixa na cintura. Lã fria com forro de cetim." },
+  { name: "Casaco Babado", price: 5490, photo: "1554412933-514a83d2f3c8", alt: "Mulher com casaco escuro de babados e chapéu", text: "Casaco reto com babado na frente e botões perolados. Lã batida, forro em viscose." },
+  { name: "Chemise Areia", price: 2690, photo: "1617019114583-affb34d1b3cd", alt: "Mulher com chemise clara e óculos escuros", text: "Chemise longa com faixa. Linho lavado, para usar aberta ou fechada." },
+  { name: "Blusa Névoa", price: 1890, photo: "1524504388940-b1c1722653e1", alt: "Mulher com blusa preta transparente", text: "Blusa em musseline de seda, manga ampla e punho estreito." },
+  { name: "Blazer Longo", price: 3980, photo: "1485968579580-b6d095142e6e", alt: "Mulher de costas com blazer xadrez longo", text: "Blazer alongado em xadrez discreto. Lã italiana e ombro natural." },
+  { name: "Casaco Azul Milão", price: 5980, photo: "1539109136881-3be0616acf4b", alt: "Mulher com casaco azul claro diante de uma catedral", text: "Sobretudo com lapela larga e cinto. Lã com cashmere, comprimento abaixo do joelho." },
+];
+const sizes = ["PP", "P", "M", "G", "GG"];
+const $ = (id) => document.getElementById(id);
+const money = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const photo = (look, width) => `https://images.unsplash.com/photo-${look.photo}?auto=format&fit=crop&w=${width}&q=80`;
+const chips = (name, options, checked = 0) => options.map((o, i) => `<label><input type="radio" name="${name}" value="${o}" ${i === checked ? "checked" : ""}><span>${o}</span></label>`).join("");
+let bag = [];
+
+$("looks").innerHTML = looks.map((look, i) => `
+  <button class="look" type="button" data-look="${i}">
+    <figure><img loading="lazy" src="${photo(look, 1000)}" alt="${look.alt}"></figure>
+    <span><strong>${look.name}</strong><span style="margin:0">${money(look.price)}</span></span>
+  </button>`).join("");
+
+function openSheet(i) {
+  const look = looks[i];
+  $("sheet").innerHTML = `
+    <img src="${photo(look, 1000)}" alt="${look.alt}">
+    <form class="info" method="dialog">
+      <button class="close" value="close" formnovalidate>Fechar</button>
+      <h3 id="sheetName">${look.name}</h3>
+      <div class="price">${money(look.price)}, em até 6 vezes</div>
+      <p>${look.text}</p>
+      <fieldset><legend>Tamanho</legend><div class="chips">${chips("size", sizes, 2)}</div></fieldset>
+      <button class="btn" value="bag">Adicionar à sacola</button>
+      <button class="btn ghost" value="fit">Provar na loja</button>
+    </form>`;
+  $("sheet").returnValue = "";
+  $("sheet").onclose = () => {
+    const action = $("sheet").returnValue;
+    if (action === "bag") {
+      bag.push({ ...look, size: $("sheet").querySelector("input[name=size]:checked").value });
+      renderCart();
+      $("cart").showModal();
+    }
+    if (action === "fit") $("provador").scrollIntoView();
+  };
+  $("sheet").showModal();
+}
+
+function renderCart() {
+  $("count").textContent = bag.length;
+  $("cart").innerHTML = `
+    <button class="close" type="button" data-close>Fechar</button>
+    <h3 id="cartTitle">Sua sacola</h3>
+    ${bag.length ? "" : "<p>Ainda vazia. Escolha um look da coleção.</p>"}
+    <ul>${bag.map((item, i) => `<li><img src="${photo(item, 200)}" alt=""><div><strong>${item.name}</strong><br>Tamanho ${item.size}<br><button type="button" data-remove="${i}">Remover</button></div><span>${money(item.price)}</span></li>`).join("")}</ul>
+    ${bag.length ? `<div class="total"><span>Total</span><span>${money(bag.reduce((sum, item) => sum + item.price, 0))}</span></div><button class="btn" type="button" data-pay>Finalizar compra</button>` : ""}`;
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  const look = target.closest("[data-look]");
+  if (look) openSheet(Number(look.dataset.look));
+  if (target.closest("#openCart")) { renderCart(); $("cart").showModal(); }
+  if (target.matches("[data-close]") || target === $("cart")) $("cart").close();
+  if (target === $("sheet")) $("sheet").close("close");
+  if (target.matches("[data-remove]")) { bag.splice(Number(target.dataset.remove), 1); renderCart(); }
+  if (target.matches("[data-pay]")) {
+    bag = [];
+    renderCart();
+    $("cart").querySelector("p").textContent = "Pedido de demonstração concluído. Nada foi cobrado.";
+  }
+});
+
+const days = [];
+for (const day = new Date(); days.length < 5;) {
+  day.setDate(day.getDate() + 1);
+  if (day.getDay()) days.push(day.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric" }).replace(".", ""));
+}
+$("days").innerHTML = chips("day", days);
+$("hours").innerHTML = chips("hour", ["10h", "11h30", "14h", "16h", "18h30"], 2);
+$("book").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  event.target.innerHTML = `<p class="done" role="status" tabindex="-1" style="color:inherit;margin:0">Provador reservado: ${data.get("day")}, às ${data.get("hour")}.</p><p style="color:var(--soft)">Na loja real, a consultora recebe o aviso e separa as peças. Aqui é só demonstração.</p>`;
+  event.target.querySelector(".done").focus();
+});
+</script>
+</body>
+</html>

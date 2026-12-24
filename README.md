@@ -36,6 +36,22 @@ npm run poster   # gera a imagem de espera do vídeo
 npm run social   # gera a imagem de compartilhamento (og-prumo7.png)
 ```
 
+## Vídeos curtos dos produtos
+
+O roteiro fica em `showreel/src/demos.js` e as telas a fotografar, em `showreel/capture.mjs`.
+
+```powershell
+cd showreel
+npm run capture -- alpendre   # fotografa as telas de um produto
+npm run demo -- alpendre      # gera public/showcase/demo-alpendre.mp4
+```
+
+Sem o nome do produto, os comandos fazem todos. As telas do RCA e do Palavra foram salvas à mão em `showreel/captures/`.
+
+## Demo Áurea Moda
+
+Loja fictícia em `public/demos/aurea/`. A loja é o `index.html`; aplicativos e painel ficam em `sistema/`.
+
 ## Deploy
 
 Um push na `master` publica no GitHub Pages. O formulário do currículo usa EmailJS e lê

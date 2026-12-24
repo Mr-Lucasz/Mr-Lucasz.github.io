@@ -33,6 +33,7 @@ function VideoDialog({ item, onClose }) {
   return (
     <dialog
       ref={ref}
+      className={item.wide ? "wide" : undefined}
       aria-label={`Vídeo: ${item.name}`}
       onClose={onClose}
       onClick={(event) => event.target === ref.current && ref.current.close()}
@@ -51,13 +52,15 @@ VideoDialog.propTypes = {
   onClose: PropTypes.func.isRequired,
 };
 
+function PlayIcon() {
+  return <svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 4l14 8-14 8z" fill="currentColor" /></svg>;
+}
+
 function Poster({ item, onPlay }) {
   return (
     <button type="button" className="case-poster" onClick={() => onPlay(item)} aria-label={`Assistir ao vídeo ${item.name}`}>
       <img src={media(item.poster)} alt="" width="540" height="960" loading="lazy" />
-      <span className="play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 4l14 8-14 8z" fill="currentColor" /></svg>
-      </span>
+      <span className="play" aria-hidden="true"><PlayIcon /></span>
     </button>
   );
 }
@@ -124,7 +127,14 @@ Case.propTypes = { item: PropTypes.object.isRequired, onPlay: PropTypes.func.isR
 function Product({ item, onPlay }) {
   return (
     <article className={item.featured ? "product featured" : "product"}>
-      <img src={media(item.cover)} alt={`Tela do ${item.name}`} width="960" height="600" loading="lazy" />
+      {item.video ? (
+        <button type="button" className="cover" onClick={() => onPlay(item)} aria-label={`Assistir ao vídeo: ${item.name}`}>
+          <img src={media(item.cover)} alt="" width="960" height="600" loading="lazy" />
+          <span className="play" aria-hidden="true"><PlayIcon /></span>
+        </button>
+      ) : (
+        <img src={media(item.cover)} alt={`Tela: ${item.name}`} width="960" height="600" loading="lazy" />
+      )}
       <div className="product-body">
         <p className="status"><b>{item.status}</b> {item.audience}</p>
         <h3>{item.name}</h3>
@@ -132,8 +142,7 @@ function Product({ item, onPlay }) {
         {item.hint && <p className="hint">{item.hint}</p>}
         <div className="actions">
           {item.demo && <a className="button dark" href={item.demo} {...external}>Testar a demo</a>}
-          {item.video && <button type="button" className="button dark" onClick={() => onPlay(item)}>Assistir ao vídeo</button>}
-          {item.site && <a className={item.demo || item.video ? "button line" : "button dark"} href={item.site} {...external}>Visitar o site</a>}
+          {item.site && <a className={item.demo ? "button line" : "button dark"} href={item.site} {...external}>{item.siteLabel ?? "Visitar o site"}</a>}
           <a className="text-link" href={whatsappLink(item.name)} {...external}>Quero algo assim</a>
         </div>
       </div>
