@@ -9,6 +9,11 @@ module.exports = {
   ],
   ignorePatterns: ['dist', '.eslintrc.cjs'],
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+  overrides: [
+    { files: ['vite.config.js'], env: { node: true } },
+    // Composição do Remotion: não passa pelo Fast Refresh do Vite
+    { files: ['showreel/**'], rules: { 'react-refresh/only-export-components': 'off' } },
+  ],
   settings: { react: { version: '18.2' } },
   plugins: ['react-refresh'],
   rules: {

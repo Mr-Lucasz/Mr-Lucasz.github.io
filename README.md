@@ -1,64 +1,43 @@
-# MyResume
+# Prumo7: portfólio
 
-Um portfólio profissional moderno, desenvolvido em React + Vite, focado em apresentar habilidades, experiências e certificações de QA de forma visual, responsiva e animada.
+Site comercial da Prumo7 e currículo do Lucas Rodrigues, em React e Vite.
 
-![Preview](public/vite.svg)
+| Endereço | O que é | Código |
+|---|---|---|
+| `/` | Home comercial: cases, demos, serviços e contato | `index.html`, `src/prumo7/` |
+| `/lucas/` | Currículo em modo jogo | `lucas/index.html`, `src/Global.jsx` |
 
-## ✨ Demonstração
+## Rodar
 
-Acesse a versão online: [https://seu-link-vercel.vercel.app](https://seu-link-vercel.vercel.app)
+```powershell
+yarn install
+yarn dev
+```
 
-## 🚀 Tecnologias Utilizadas
-- React 18
-- Vite
-- Framer Motion (animações)
-- Chart.js & react-chartjs-2 (gráficos)
-- CSS Modules
-- React Router DOM
-- Styled Components
-- EmailJS (formulário de contato)
+`yarn build` gera a versão de produção, `yarn preview` abre essa versão e `yarn lint` confere o código.
 
-## 📁 Estrutura do Projeto
-- `src/components/` — Componentes reutilizáveis
-- `src/pages/sections/` — Seções principais da página
-- `src/data/` — Dados de skills e experiências
-- `public/` — Arquivos estáticos
+## Publicar um produto novo
 
-## 🛠️ Scripts
-- `yarn dev` — Inicia o ambiente de desenvolvimento
-- `yarn build` — Gera build de produção
-- `yarn preview` — Visualiza build localmente
-- `yarn lint` — Executa análise de lint
+1. Salve a capa em `public/showcase/` (WebP, 960 x 600). Vídeo é opcional (MP4, 540 x 960).
+2. Acrescente um item em `PRODUCTS`, no arquivo `src/prumo7/content.js`.
 
-## 💻 Como rodar localmente
-1. Clone o repositório
-2. Instale as dependências:
-   ```powershell
-   yarn install
-   ```
-3. Inicie o projeto:
-   ```powershell
-   yarn dev
-   ```
-4. Acesse `http://localhost:5173` no navegador.
+Use só telas com dados fictícios e links públicos que funcionam. Cases com nome de cliente dependem da autorização dele.
 
-## 🌐 Deploy
-O deploy pode ser feito facilmente na [Vercel](https://vercel.com/) ou [Netlify](https://www.netlify.com/). Lembre-se de configurar as variáveis de ambiente no painel da plataforma:
-- `VITE_EMAILJS_SERVICE_ID`
-- `VITE_EMAILJS_TEMPLATE_ID`
-- `VITE_EMAILJS_PUBLIC_KEY`
-- `VITE_CONTACT_EMAIL`
+## Vídeo de abertura
 
-## 🔒 Segurança
-- Nunca exponha dados sensíveis (senhas, secrets) no front-end ou em variáveis com prefixo `VITE_`.
-- Apenas chaves públicas e dados não sensíveis devem ser usados no front-end.
+Feito com Remotion na pasta `showreel/`, a partir das capas de `public/showcase/`.
 
-## 📬 Contato
-O formulário de contato envia mensagens diretamente para o seu email usando EmailJS. Os dados do formulário não são armazenados em banco de dados.
+```powershell
+cd showreel
+npm install
+npm run studio   # editar com pré-visualização
+npm run render   # gera public/showcase/showreel.mp4
+npm run poster   # gera a imagem de espera do vídeo
+npm run social   # gera a imagem de compartilhamento (og-prumo7.png)
+```
 
-## 📄 Licença
-Este projeto é open-source, sob a licença MIT. Sinta-se à vontade para usar, modificar e compartilhar!
+## Deploy
 
----
-
-> **Nota:** Durante o build, pode aparecer um warning relacionado ao uso de `eval` no pacote `lottie-web`. Isso ocorre porque a biblioteca `lottie-react` (usada para animações Lottie) depende internamente do `lottie-web`, que utiliza `eval` em sua implementação. Esse aviso não impede o funcionamento do projeto e não é um erro, apenas um alerta de segurança/compressão. Caso precise de um ambiente totalmente livre de `eval`, considere alternativas de animação ou acompanhe atualizações dessas bibliotecas.
+Um push na `master` publica no GitHub Pages. O formulário do currículo usa EmailJS e lê
+`VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` e `VITE_CONTACT_EMAIL`.
+Variáveis `VITE_` ficam visíveis no navegador, então não coloque segredos nelas.

@@ -25,3 +25,6 @@ dist-ssr
 *.sw?
 *.lock
 
+
+showreel/node_modules
+showreel/out
